@@ -12,19 +12,28 @@ import {
   Coins,
   GraduationCap
 } from '@/components/common/Icons';
-import { CircularData } from '@/lib/data-store';
+import { Job } from '@/types';
 import { getDaysRemaining, getOrgTypeBadge } from '@/lib/utils';
 import BookmarkButton from './BookmarkButton';
 
 export default function CircularCard({
   circular,
-  isBookmarked = false,
+  isBookmarked,
 }: {
-  circular: CircularData;
+  circular: Job;
   isBookmarked?: boolean;
 }) {
-  const deadlineInfo = getDaysRemaining(circular.applicationDeadline);
-  const orgBadge = getOrgTypeBadge(circular.organization.type);
+  const deadlineInfo = getDaysRemaining(circular.deadline);
+  const primaryCategory = circular.categories?.[0]?.name || 'General';
+  const primaryLocation = circular.locations?.[0]?.name || 'Bangladesh';
+  const primaryEducation = circular.educationLevels?.[0]?.name;
+  const isGovt = circular.categories?.some((c) => c.slug.toLowerCase().includes('govt') || c.slug.toLowerCase().includes('government')) ||
+    circular.organization?.type === 'GOVERNMENT' ||
+    circular.organization?.name?.toLowerCase().includes('bangladesh') ||
+    circular.organization?.name?.toLowerCase().includes('bpsc');
+
+  const orgBadge = getOrgTypeBadge(circular.organization?.type || (isGovt ? 'GOVERNMENT' : 'PRIVATE'));
+  const bookmarked = isBookmarked !== undefined ? isBookmarked : !!circular.isSaved;
 
   return (
     <div className="glass-card-interactive" style={{
@@ -46,15 +55,20 @@ export default function CircularCard({
         }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
             <span className={`badge ${orgBadge.className}`}>
-              {circular.isGovernment && <ShieldCheck size={12} />} {orgBadge.label}
+              {isGovt && <ShieldCheck size={12} />} {orgBadge.label}
             </span>
             <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
-              {circular.category.name}
+              {primaryCategory}
             </span>
+            {circular.featured && (
+              <span className="badge badge-tech" style={{ fontSize: '0.75rem', background: 'rgba(56, 189, 248, 0.15)', color: '#38BDF8', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
+                Featured
+              </span>
+            )}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <BookmarkButton circularId={circular.id} initialBookmarked={isBookmarked} />
+            <BookmarkButton circularId={circular.id} initialBookmarked={bookmarked} />
           </div>
         </div>
 
@@ -69,8 +83,8 @@ export default function CircularCard({
           marginBottom: '0.4rem',
         }}>
           <Building size={14} style={{ color: 'var(--text-muted)' }} />
-          <span>{circular.organization.name}</span>
-          {circular.organization.verified && (
+          <span>{circular.organization?.name || 'Recruiting Authority'}</span>
+          {circular.organization?.verified && (
             <span title="Verified Recruiter / Official Body">
               <ShieldCheck size={14} color="#10B981" />
             </span>
@@ -107,20 +121,31 @@ export default function CircularCard({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--text-secondary)' }}>
             <Users size={14} color="#10B981" />
             <span>
-              <strong>{circular.vacancies.toLocaleString()}</strong> Vacanc{circular.vacancies > 1 ? 'ies' : 'y'}
+              <strong>{circular.vacancy ? circular.vacancy.toLocaleString() : '1+'}</strong> Vacanc{circular.vacancy && circular.vacancy > 1 ? 'ies' : 'y'}
             </span>
           </div>
+
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--text-secondary)' }}>
             <MapPin size={14} color="#6366F1" />
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {circular.location.split(',')[0]}
+              {primaryLocation}
             </span>
           </div>
-          {circular.salaryRange && (
+
+          {circular.salary && (
             <div style={{ gridColumn: 'span 2', display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--text-secondary)' }}>
               <Coins size={14} color="#F59E0B" />
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {circular.salaryRange}
+                {circular.salary}
+              </span>
+            </div>
+          )}
+
+          {primaryEducation && !circular.salary && (
+            <div style={{ gridColumn: 'span 2', display: 'flex', alignItems: 'center', gap: '0.45rem', color: 'var(--text-secondary)' }}>
+              <GraduationCap size={14} color="#818CF8" />
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {primaryEducation}
               </span>
             </div>
           )}
@@ -152,18 +177,14 @@ export default function CircularCard({
           </span>
         </div>
 
-        {/* View Details / Action Link */}
+        {/* Action Link */}
         <Link
           href={`/circulars/${circular.slug}`}
-          className="btn btn-ghost btn-sm"
-          style={{
-            gap: '0.25rem',
-            color: '#10B981',
-            fontWeight: 700,
-            padding: '0.35rem 0.65rem',
-          }}
+          className="btn btn-outline btn-sm"
+          style={{ gap: '0.25rem', padding: '0.4rem 0.75rem' }}
         >
-          View Circular <ArrowUpRight size={15} />
+          <span>View Notice</span>
+          <ArrowUpRight size={14} />
         </Link>
       </div>
     </div>

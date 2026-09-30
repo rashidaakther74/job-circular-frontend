@@ -11,23 +11,31 @@ import {
   Sparkles,
   AlertCircle
 } from '@/components/common/Icons';
-import { getCurrentUser } from '@/lib/auth';
-import { getPersonalApplications, getSavedBookmarks, getAllCirculars } from '@/lib/data-store';
+import { getCurrentUser, getAccessToken } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
 import { formatDate, getStatusBadge } from '@/lib/utils';
 import CircularCard from '@/components/public/CircularCard';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function UserDashboardPage() {
-  const user = await getCurrentUser() || {
-    id: 'user-demo',
-    name: 'Rahim Ahmed',
-    email: 'seeker@careerpulse.com',
-    role: 'USER',
-  };
+  const user = await getCurrentUser();
+  const token = await getAccessToken();
 
-  const applications = await getPersonalApplications(user.id);
-  const bookmarks = await getSavedBookmarks(user.id);
-  const allCirculars = await getAllCirculars();
-  const recommendedCirculars = allCirculars.slice(0, 2);
+  if (!user || !token) {
+    redirect('/login?redirect=/user');
+  }
+
+  const [appsRes, savedRes, jobsRes] = await Promise.all([
+    apiClient.getUserApplications({ limit: 10 }, token).catch(() => ({ data: [] })),
+    apiClient.getUserSavedJobs({ limit: 10 }, token).catch(() => ({ data: [] })),
+    apiClient.getJobs({ limit: 2 }, token).catch(() => ({ data: [] })),
+  ]);
+
+  const applications = appsRes.data || [];
+  const savedJobs = savedRes.data || [];
+  const recommendedCirculars = jobsRes.data || [];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -90,7 +98,7 @@ export default async function UserDashboardPage() {
             <Bookmark size={18} color="#6366F1" />
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#6366F1' }}>
-            {bookmarks.length}
+            {savedJobs.length}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
             Active circular notices
@@ -103,7 +111,7 @@ export default async function UserDashboardPage() {
             <Calendar size={18} color="#F59E0B" />
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#F59E0B' }}>
-            {applications.filter((a: any) => a.examDate).length}
+            {applications.filter((a) => a.examDate).length}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
             Scheduled exam dates
@@ -150,7 +158,7 @@ export default async function UserDashboardPage() {
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            {applications.slice(0, 3).map((app: any) => {
+            {applications.slice(0, 3).map((app) => {
               const statusBadge = getStatusBadge(app.status);
               return (
                 <div
@@ -172,19 +180,19 @@ export default async function UserDashboardPage() {
                       <span className={`badge ${statusBadge.className}`}>
                         {statusBadge.label}
                       </span>
-                      {app.rollNumber && (
+                      {app.job?.organization?.name && (
                         <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
-                          ID / Roll: {app.rollNumber}
+                          <Building2 size={12} /> {app.job.organization.name}
                         </span>
                       )}
                     </div>
 
                     <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-                      {app.circular?.title || 'Job Circular Application'}
+                      {app.job?.title || 'Job Circular Application'}
                     </h3>
 
                     <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                      <span>Applied: {formatDate(app.appliedDate)}</span>
+                      <span>Tracked: {formatDate(app.createdAt)}</span>
                       {app.examDate && (
                         <span style={{ color: '#FBBF24', fontWeight: 600 }}>
                           Exam: {formatDate(app.examDate)}
@@ -194,9 +202,9 @@ export default async function UserDashboardPage() {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    {app.circular?.applicationLink && (
+                    {app.job?.applicationUrl && (
                       <a
-                        href={app.circular.applicationLink}
+                        href={app.job.applicationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-outline btn-sm"
@@ -204,9 +212,9 @@ export default async function UserDashboardPage() {
                         Official Portal <ExternalLink size={13} />
                       </a>
                     )}
-                    {app.circular?.slug && (
-                      <Link href={`/circulars/${app.circular.slug}`} className="btn btn-primary btn-sm">
-                        View Circular
+                    {app.job?.slug && (
+                      <Link href={`/circulars/${app.job.slug}`} className="btn btn-primary btn-sm">
+                        View Notice
                       </Link>
                     )}
                   </div>
@@ -218,22 +226,24 @@ export default async function UserDashboardPage() {
       </div>
 
       {/* Recommended Circulars */}
-      <div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-          <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }}>
-            Recommended For You
-          </h2>
-          <Link href="/circulars" style={{ color: '#10B981', fontSize: '0.875rem', fontWeight: 600 }}>
-            Explore All →
-          </Link>
-        </div>
+      {recommendedCirculars.length > 0 && (
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }}>
+              Recommended For You
+            </h2>
+            <Link href="/circulars" style={{ color: '#10B981', fontSize: '0.875rem', fontWeight: 600 }}>
+              Explore All →
+            </Link>
+          </div>
 
-        <div className="grid-responsive">
-          {recommendedCirculars.map((circ) => (
-            <CircularCard key={circ.id} circular={circ} />
-          ))}
+          <div className="grid-responsive">
+            {recommendedCirculars.map((circ) => (
+              <CircularCard key={circ.id} circular={circ} />
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -1,10 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { jwtVerify } from 'jose';
-
-const SECRET_KEY = new TextEncoder().encode(
-  process.env.JWT_SECRET || 'careerpulse-secret-key-super-secure-token-2026'
-);
+import { decodeJwt } from 'jose';
 
 const COOKIE_NAME = 'careerpulse_session';
 
@@ -28,10 +24,20 @@ export async function middleware(request: NextRequest) {
   }
 
   try {
-    const { payload } = await jwtVerify(token, SECRET_KEY);
-    const userRole = (payload as { role?: string }).role;
+    const payload = decodeJwt(token) as { role?: string; exp?: number };
 
-    if (isAdminRoute && userRole !== 'ADMIN' && userRole !== 'PUBLISHER') {
+    // Check expiration if present
+    if (payload.exp && Date.now() >= payload.exp * 1000) {
+      const loginUrl = new URL('/login', request.url);
+      loginUrl.searchParams.set('redirect', pathname);
+      const res = NextResponse.redirect(loginUrl);
+      res.cookies.delete(COOKIE_NAME);
+      return res;
+    }
+
+    const userRole = payload.role;
+
+    if (isAdminRoute && userRole !== 'ADMIN' && userRole !== 'EDITOR' && userRole !== 'PUBLISHER') {
       return NextResponse.redirect(new URL('/user', request.url));
     }
 

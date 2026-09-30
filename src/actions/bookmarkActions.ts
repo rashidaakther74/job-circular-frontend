@@ -1,37 +1,30 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import prisma from '@/lib/prisma';
-import { getCurrentUser } from '@/lib/auth';
-import { toggleBookmarkInStore } from '@/lib/data-store';
+import { getAccessToken } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
 
-export async function toggleBookmarkAction(circularId: string) {
+export async function toggleBookmarkAction(jobId: string, currentlyBookmarked = false) {
   try {
-    const user = await getCurrentUser();
-    const userId = user ? user.id : 'user-demo';
+    const token = await getAccessToken();
 
-    const isBookmarked = toggleBookmarkInStore(userId, circularId);
-
-    try {
-      if (isBookmarked) {
-        await prisma.bookmark.create({
-          data: { userId, circularId },
-        });
-      } else {
-        await prisma.bookmark.deleteMany({
-          where: { userId, circularId },
-        });
-      }
-    } catch {
-      // fallback
+    if (!token) {
+      return { success: false, error: 'Please log in to save bookmarks.' };
     }
 
+    if (currentlyBookmarked) {
+      await apiClient.removeJobBookmark(jobId, token);
+    } else {
+      await apiClient.saveJobBookmark(jobId, token);
+    }
+
+    revalidatePath('/user');
     revalidatePath('/user/bookmarks');
     revalidatePath('/');
     revalidatePath('/circulars');
 
-    return { success: true, isBookmarked };
+    return { success: true, isBookmarked: !currentlyBookmarked };
   } catch (error: any) {
-    return { success: false, error: error.message };
+    return { success: false, error: error.message || 'Failed to update bookmark.' };
   }
 }

@@ -1,13 +1,20 @@
 import { User, Mail, Phone, MapPin, GraduationCap, Award, ShieldCheck } from '@/components/common/Icons';
-import { getCurrentUser } from '@/lib/auth';
+import { getCurrentUser, getAccessToken } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function UserProfilePage() {
-  const user = await getCurrentUser() || {
-    id: 'user-demo',
-    name: 'Rahim Ahmed',
-    email: 'seeker@careerpulse.com',
-    role: 'USER',
-  };
+  const token = await getAccessToken();
+  const sessionUser = await getCurrentUser();
+
+  if (!token || !sessionUser) {
+    redirect('/login?redirect=/user/profile');
+  }
+
+  const profileRes = await apiClient.getProfile(token).catch(() => ({ data: sessionUser }));
+  const user = profileRes.data || sessionUser;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -44,13 +51,13 @@ export default async function UserProfilePage() {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Contact Phone</label>
-              <input type="tel" className="form-input" defaultValue="+8801712345678" />
+              <label className="form-label">Account Role</label>
+              <input type="text" className="form-input" defaultValue={user.role} readOnly style={{ opacity: 0.8 }} />
             </div>
 
             <div className="form-group">
-              <label className="form-label">National ID / Passport</label>
-              <input type="text" className="form-input" defaultValue="1995829104820192" />
+              <label className="form-label">Account Status</label>
+              <input type="text" className="form-input" defaultValue={'isActive' in user && user.isActive === false ? 'Inactive' : 'Active & Verified'} readOnly style={{ opacity: 0.8 }} />
             </div>
           </div>
 
@@ -102,7 +109,7 @@ export default async function UserProfilePage() {
             fontWeight: 800,
             margin: '0 auto 1rem auto',
           }}>
-            {user.name[0]}
+            {user.name?.[0] || 'U'}
           </div>
 
           <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '0.2rem' }}>

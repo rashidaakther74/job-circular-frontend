@@ -12,6 +12,7 @@ export default async function UserDashboardLayout({
     name: 'Rahim Ahmed',
     email: 'seeker@careerpulse.com',
     role: 'USER',
+    accessToken: '',
   };
 
   return (

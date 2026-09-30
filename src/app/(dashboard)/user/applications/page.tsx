@@ -7,21 +7,27 @@ import {
   PlusCircle, 
   CheckCircle2, 
   ShieldCheck, 
-  Building2 
+  Building2,
+  Trash2
 } from '@/components/common/Icons';
-import { getCurrentUser } from '@/lib/auth';
-import { getPersonalApplications } from '@/lib/data-store';
+import { getCurrentUser, getAccessToken } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
 import { formatDate, getStatusBadge } from '@/lib/utils';
+import { deleteTrackingAction } from '@/actions/trackerActions';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function UserApplicationsPage() {
-  const user = await getCurrentUser() || {
-    id: 'user-demo',
-    name: 'Rahim Ahmed',
-    email: 'seeker@careerpulse.com',
-    role: 'USER',
-  };
+  const user = await getCurrentUser();
+  const token = await getAccessToken();
 
-  const applications = await getPersonalApplications(user.id);
+  if (!user || !token) {
+    redirect('/login?redirect=/user/applications');
+  }
+
+  const res = await apiClient.getUserApplications({ limit: 50 }, token).catch(() => ({ data: [] }));
+  const applications = res.data || [];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -64,7 +70,7 @@ export default async function UserApplicationsPage() {
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          {applications.map((app: any) => {
+          {applications.map((app) => {
             const statusBadge = getStatusBadge(app.status);
             return (
               <div
@@ -85,25 +91,25 @@ export default async function UserApplicationsPage() {
                       <span className={`badge ${statusBadge.className}`}>
                         {statusBadge.label}
                       </span>
-                      {app.circular?.organization?.name && (
+                      {app.job?.organization?.name && (
                         <span className="badge badge-neutral">
-                          <Building2 size={12} /> {app.circular.organization.name}
+                          <Building2 size={12} /> {app.job.organization.name}
                         </span>
                       )}
                       <span className="badge badge-neutral">
-                        Applied on: {formatDate(app.appliedDate)}
+                        Recorded on: {formatDate(app.createdAt)}
                       </span>
                     </div>
 
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                      {app.circular?.title || 'Job Circular Position'}
+                      {app.job?.title || 'Job Circular Position'}
                     </h2>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    {app.circular?.applicationLink && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    {app.job?.applicationUrl && (
                       <a
-                        href={app.circular.applicationLink}
+                        href={app.job.applicationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-outline btn-sm"
@@ -111,11 +117,24 @@ export default async function UserApplicationsPage() {
                         Official Portal <ExternalLink size={13} />
                       </a>
                     )}
-                    {app.circular?.slug && (
-                      <Link href={`/circulars/${app.circular.slug}`} className="btn btn-primary btn-sm">
-                        View Circular
+                    {app.job?.slug && (
+                      <Link href={`/circulars/${app.job.slug}`} className="btn btn-primary btn-sm">
+                        View Notice
                       </Link>
                     )}
+                    <form action={async () => {
+                      'use server';
+                      await deleteTrackingAction(app.id);
+                    }}>
+                      <button
+                        type="submit"
+                        className="btn btn-danger btn-sm"
+                        title="Remove from diary"
+                        style={{ padding: '0.4rem 0.6rem' }}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </form>
                   </div>
                 </div>
 
@@ -132,10 +151,10 @@ export default async function UserApplicationsPage() {
                 }}>
                   <div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
-                      Roll / User ID
+                      Current Status
                     </div>
-                    <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
-                      {app.rollNumber || 'Not recorded'}
+                    <div style={{ fontSize: '1rem', fontWeight: 700, color: '#10B981', marginTop: '0.2rem' }}>
+                      {app.status}
                     </div>
                   </div>
 
@@ -148,25 +167,18 @@ export default async function UserApplicationsPage() {
                     </div>
                   </div>
 
-                  {app.admitCardUrl && (
-                    <div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
-                        Admit Card Download
-                      </div>
-                      <a
-                        href={app.admitCardUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ fontSize: '0.9rem', color: '#10B981', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.2rem' }}
-                      >
-                        Download Admit Card <ExternalLink size={13} />
-                      </a>
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
+                      Job Deadline
                     </div>
-                  )}
+                    <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
+                      {app.job?.deadline ? formatDate(app.job.deadline) : 'N/A'}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Tracking Notes */}
-                {app.trackingNotes && (
+                {app.notes && (
                   <div style={{
                     fontSize: '0.85rem',
                     color: 'var(--text-secondary)',
@@ -175,7 +187,7 @@ export default async function UserApplicationsPage() {
                     borderRadius: 'var(--radius-sm)',
                     borderLeft: '3px solid #10B981',
                   }}>
-                    <strong>Diary Notes:</strong> {app.trackingNotes}
+                    <strong>Diary Notes / Credentials:</strong> {app.notes}
                   </div>
                 )}
               </div>

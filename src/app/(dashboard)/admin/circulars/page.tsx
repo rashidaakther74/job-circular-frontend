@@ -6,14 +6,33 @@ import {
   ExternalLink, 
   Edit3, 
   ShieldCheck, 
-  Building2 
+  Building2,
+  CheckCircle2,
+  Clock
 } from '@/components/common/Icons';
-import { getAllCirculars } from '@/lib/data-store';
+import { getAccessToken, getCurrentUser } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
 import { formatDate, getDaysRemaining } from '@/lib/utils';
-import { deleteCircularAction } from '@/actions/circularActions';
+import { 
+  deleteCircularAction, 
+  publishCircularAction, 
+  unpublishCircularAction, 
+  closeCircularAction 
+} from '@/actions/circularActions';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function AdminCircularsListPage() {
-  const circulars = await getAllCirculars();
+  const token = await getAccessToken();
+  const user = await getCurrentUser();
+
+  if (!token || !user) {
+    redirect('/login?redirect=/admin/circulars');
+  }
+
+  const jobsRes = await apiClient.getAdminJobs({ limit: 100 }, token).catch(() => ({ data: [] }));
+  const circulars = jobsRes.data || [];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -31,7 +50,7 @@ export default async function AdminCircularsListPage() {
             Manage Published Circulars
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-            Add, update, or remove job notices from the public notice board.
+            Add, update, publish, or remove job notices on the backend API.
           </p>
         </div>
 
@@ -47,38 +66,68 @@ export default async function AdminCircularsListPage() {
               <tr style={{ borderBottom: '1px solid var(--border-strong)', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem' }}>Title</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Recruiting Body</th>
+                <th style={{ padding: '0.75rem 1rem' }}>Status</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Vacancies</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Deadline</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Sector</th>
                 <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
               {circulars.map((circ) => {
-                const deadlineInfo = getDaysRemaining(circ.applicationDeadline);
+                const deadlineInfo = getDaysRemaining(circ.deadline);
                 return (
                   <tr key={circ.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                    <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-primary)', maxWidth: '320px' }}>
+                    <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-primary)', maxWidth: '280px' }}>
                       <Link href={`/circulars/${circ.slug}`} style={{ color: 'inherit' }} target="_blank">
                         {circ.title}
                       </Link>
                     </td>
                     <td style={{ padding: '1rem', color: 'var(--text-secondary)' }}>
-                      {circ.organization.name}
-                    </td>
-                    <td style={{ padding: '1rem', fontWeight: 700, color: '#10B981' }}>
-                      {circ.vacancies.toLocaleString()}
-                    </td>
-                    <td style={{ padding: '1rem', color: deadlineInfo.isExpired ? '#F43F5E' : 'var(--text-secondary)' }}>
-                      {formatDate(circ.applicationDeadline)}
+                      {circ.organization?.name}
                     </td>
                     <td style={{ padding: '1rem' }}>
-                      <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
-                        {circ.organization.type}
+                      <span className={`badge ${circ.status === 'PUBLISHED' ? 'badge-govt' : circ.status === 'DRAFT' ? 'badge-neutral' : 'badge-urgent'}`} style={{ fontSize: '0.75rem' }}>
+                        {circ.status}
                       </span>
                     </td>
+                    <td style={{ padding: '1rem', fontWeight: 700, color: '#10B981' }}>
+                      {circ.vacancy ? circ.vacancy.toLocaleString() : '1+'}
+                    </td>
+                    <td style={{ padding: '1rem', color: deadlineInfo.isExpired ? '#F43F5E' : 'var(--text-secondary)' }}>
+                      {formatDate(circ.deadline)}
+                    </td>
                     <td style={{ padding: '1rem', textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                        {circ.status === 'DRAFT' ? (
+                          <form action={async () => {
+                            'use server';
+                            await publishCircularAction(circ.id);
+                          }}>
+                            <button
+                              type="submit"
+                              className="btn btn-ghost btn-sm"
+                              title="Publish Circular"
+                              style={{ color: '#10B981' }}
+                            >
+                              <CheckCircle2 size={15} />
+                            </button>
+                          </form>
+                        ) : circ.status === 'PUBLISHED' ? (
+                          <form action={async () => {
+                            'use server';
+                            await unpublishCircularAction(circ.id);
+                          }}>
+                            <button
+                              type="submit"
+                              className="btn btn-ghost btn-sm"
+                              title="Unpublish (Move to Draft)"
+                              style={{ color: '#F59E0B' }}
+                            >
+                              <Clock size={15} />
+                            </button>
+                          </form>
+                        ) : null}
+
                         <Link
                           href={`/circulars/${circ.slug}`}
                           className="btn btn-ghost btn-sm"

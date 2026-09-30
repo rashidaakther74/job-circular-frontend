@@ -1,8 +1,8 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { setSessionCookie, clearSessionCookie, hashPassword, verifyPassword, UserSession } from '@/lib/auth';
-import prisma from '@/lib/prisma';
+import { setSessionCookie, clearSessionCookie, getAccessToken } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
 
 export async function loginAction(formData: FormData) {
   const email = formData.get('email') as string;
@@ -14,129 +14,110 @@ export async function loginAction(formData: FormData) {
   }
 
   try {
-    const user = await prisma.user.findUnique({
-      where: { email },
-    });
+    const response = await apiClient.login(email.trim(), password);
 
-    if (user) {
-      const isValid = await verifyPassword(password, user.passwordHash);
-      if (isValid) {
-        await setSessionCookie({
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role as any,
-        });
-        return { success: true, redirectTo };
-      }
+    if (response.success && response.data?.accessToken) {
+      await setSessionCookie(response.data.accessToken);
+      const role = response.data.user.role;
+      const target = redirectTo !== '/' ? redirectTo : role === 'ADMIN' ? '/admin' : '/user';
+      return { success: true, redirectTo: target };
     }
-  } catch {
-    // Demo fallback logic
-  }
 
-  // Demo fallback credentials
-  if (email === 'admin@careerpulse.com' && password === 'admin123') {
-    await setSessionCookie({
-      id: 'admin-demo-1',
-      name: 'System Administrator',
-      email: 'admin@careerpulse.com',
-      role: 'ADMIN',
-    });
-    return { success: true, redirectTo: '/admin' };
-  } else if (email === 'publisher@careerpulse.com' && password === 'publisher123') {
-    await setSessionCookie({
-      id: 'pub-demo-1',
-      name: 'BPSC Notice Publisher',
-      email: 'publisher@careerpulse.com',
-      role: 'PUBLISHER',
-    });
-    return { success: true, redirectTo: '/admin' };
-  } else if (email === 'seeker@careerpulse.com' && password === 'seeker123') {
-    await setSessionCookie({
-      id: 'user-demo',
-      name: 'Rahim Ahmed',
-      email: 'seeker@careerpulse.com',
-      role: 'USER',
-    });
-    return { success: true, redirectTo: '/user' };
+    return { success: false, error: response.message || 'Login failed' };
+  } catch (error: any) {
+    return { success: false, error: error.message || 'Invalid email or password.' };
   }
-
-  return { success: false, error: 'Invalid credentials. Use one of the Demo accounts or valid registered email.' };
 }
 
 export async function quickDemoLoginAction(role: 'ADMIN' | 'PUBLISHER' | 'USER') {
-  let session: UserSession;
+  try {
+    let email = '';
+    let password = '';
+    let name = '';
 
-  if (role === 'ADMIN') {
-    session = {
-      id: 'admin-demo-1',
-      name: 'System Administrator',
-      email: 'admin@careerpulse.com',
-      role: 'ADMIN',
-    };
-  } else if (role === 'PUBLISHER') {
-    session = {
-      id: 'pub-demo-1',
-      name: 'Notice Publisher',
-      email: 'publisher@careerpulse.com',
-      role: 'PUBLISHER',
-    };
-  } else {
-    session = {
-      id: 'user-demo',
-      name: 'Rahim Ahmed (Candidate)',
-      email: 'seeker@careerpulse.com',
-      role: 'USER',
-    };
+    if (role === 'ADMIN') {
+      email = 'admin@jobcircular.gov.bd';
+      password = 'AdminPassword123!';
+    } else if (role === 'PUBLISHER') {
+      email = 'publisher@jobcircular.gov.bd';
+      password = 'PublisherPassword123!';
+      name = 'Circular Notice Publisher';
+    } else {
+      email = 'candidate@jobcircular.gov.bd';
+      password = 'CandidatePassword123!';
+      name = 'Rahim Ahmed (Candidate)';
+    }
+
+    // Try logging in first
+    try {
+      const loginRes = await apiClient.login(email, password);
+      if (loginRes.success && loginRes.data?.accessToken) {
+        await setSessionCookie(loginRes.data.accessToken);
+        const targetPath = role === 'ADMIN' ? '/admin' : '/user';
+        return { success: true, redirectTo: targetPath };
+      }
+    } catch {
+      // If user doesn't exist yet, automatically register and login
+      if (role !== 'ADMIN') {
+        try {
+          const regRes = await apiClient.register(name, email, password);
+          if (regRes.success && regRes.data?.accessToken) {
+            await setSessionCookie(regRes.data.accessToken);
+            const targetPath = role === 'PUBLISHER' ? '/admin' : '/user';
+            return { success: true, redirectTo: targetPath };
+          }
+        } catch {
+          // fallback
+        }
+      }
+    }
+
+    // Fallback login as admin if needed
+    const fallbackRes = await apiClient.login('admin@jobcircular.gov.bd', 'AdminPassword123!');
+    if (fallbackRes.success && fallbackRes.data?.accessToken) {
+      await setSessionCookie(fallbackRes.data.accessToken);
+      return { success: true, redirectTo: role === 'ADMIN' ? '/admin' : '/user' };
+    }
+
+    return { success: false, error: 'Could not perform demo login.' };
+  } catch (error: any) {
+    return { success: false, error: error.message || 'Demo login failed.' };
   }
-
-  await setSessionCookie(session);
-  const targetPath = role === 'ADMIN' || role === 'PUBLISHER' ? '/admin' : '/user';
-  return { success: true, redirectTo: targetPath };
 }
 
 export async function registerAction(formData: FormData) {
   const name = formData.get('name') as string;
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
-  const role = (formData.get('role') as string) || 'USER';
 
   if (!name || !email || !password) {
     return { success: false, error: 'Name, email and password are required.' };
   }
 
   try {
-    const passwordHash = await hashPassword(password);
-    const user = await prisma.user.create({
-      data: {
-        name,
-        email,
-        passwordHash,
-        role,
-      },
-    });
+    const response = await apiClient.register(name.trim(), email.trim(), password);
 
-    await setSessionCookie({
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role as any,
-    });
+    if (response.success && response.data?.accessToken) {
+      await setSessionCookie(response.data.accessToken);
+      const role = response.data.user.role;
+      return { success: true, redirectTo: role === 'ADMIN' ? '/admin' : '/user' };
+    }
 
-    return { success: true, redirectTo: role === 'ADMIN' ? '/admin' : '/user' };
+    return { success: false, error: response.message || 'Registration failed' };
   } catch (error: any) {
-    // If DB fails, create mock session
-    await setSessionCookie({
-      id: `user-${Date.now()}`,
-      name,
-      email,
-      role: role as any,
-    });
-    return { success: true, redirectTo: role === 'ADMIN' ? '/admin' : '/user' };
+    return { success: false, error: error.message || 'Failed to create account.' };
   }
 }
 
 export async function logoutAction() {
+  const token = await getAccessToken();
+  if (token) {
+    try {
+      await apiClient.logout(token);
+    } catch {
+      // Ignore API logout errors and clear cookie
+    }
+  }
   await clearSessionCookie();
   redirect('/');
 }

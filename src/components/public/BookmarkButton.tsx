@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Bookmark } from '@/components/common/Icons';
 import { toggleBookmarkAction } from '@/actions/bookmarkActions';
 import confetti from 'canvas-confetti';
@@ -17,12 +17,19 @@ export default function BookmarkButton({
   const [isBookmarked, setIsBookmarked] = useState(initialBookmarked);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    setIsBookmarked(initialBookmarked);
+  }, [initialBookmarked]);
+
   const handleToggle = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
+    if (loading) return;
+
     setLoading(true);
-    const newStatus = !isBookmarked;
+    const prevStatus = isBookmarked;
+    const newStatus = !prevStatus;
     setIsBookmarked(newStatus);
 
     if (newStatus && typeof window !== 'undefined') {
@@ -34,9 +41,15 @@ export default function BookmarkButton({
     }
 
     try {
-      await toggleBookmarkAction(circularId);
+      const res = await toggleBookmarkAction(circularId, prevStatus);
+      if (!res.success) {
+        setIsBookmarked(prevStatus); // rollback
+        if (res.error?.toLowerCase().includes('log in')) {
+          alert('Please log in to save circulars to your bookmarks.');
+        }
+      }
     } catch {
-      setIsBookmarked(!newStatus); // rollback
+      setIsBookmarked(prevStatus); // rollback
     } finally {
       setLoading(false);
     }

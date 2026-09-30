@@ -10,16 +10,46 @@ import {
   ArrowRight, 
   ExternalLink,
   ShieldCheck,
-  Flame
+  Flame,
+  CheckCircle2,
+  Bookmark
 } from '@/components/common/Icons';
-import { getAllCirculars, INITIAL_CATEGORIES, INITIAL_ORGANIZATIONS } from '@/lib/data-store';
-import { formatDate, getDaysRemaining, getOrgTypeBadge } from '@/lib/utils';
+import { getAccessToken, getCurrentUser } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
+import { formatDate, getDaysRemaining } from '@/lib/utils';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function AdminDashboardPage() {
-  const circulars = await getAllCirculars();
-  const totalVacancies = circulars.reduce((sum, c) => sum + c.vacancies, 0);
-  const totalViews = circulars.reduce((sum, c) => sum + c.viewsCount, 0);
-  const totalDownloads = circulars.reduce((sum, c) => sum + c.downloadsCount, 0);
+  const token = await getAccessToken();
+  const user = await getCurrentUser();
+
+  if (!token || !user) {
+    redirect('/login?redirect=/admin');
+  }
+
+  const [overviewRes, jobsRes] = await Promise.all([
+    apiClient.getAdminOverview(token).catch(() => ({ data: undefined })),
+    apiClient.getAdminJobs({ limit: 10 }, token).catch(() => ({ data: [] })),
+  ]);
+
+  const overview = overviewRes.data || {
+    totalJobs: 0,
+    publishedJobs: 0,
+    draftJobs: 0,
+    closedJobs: 0,
+    totalVacancies: 0,
+    totalUsers: 0,
+    totalApplications: 0,
+    totalSavedJobs: 0,
+    totalOrganizations: 0,
+    totalCategories: 0,
+    recentJobs: [],
+    popularJobs: [],
+  };
+
+  const circulars = jobsRes.data || [];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -47,7 +77,7 @@ export default async function AdminDashboardPage() {
               Job Circular Publishing Operations
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-              Monitor circular views, verify official notices, and manage recruitment postings.
+              Logged in as <strong>{user.name}</strong> ({user.role}) — Connected to live backend database.
             </p>
           </div>
 
@@ -65,14 +95,14 @@ export default async function AdminDashboardPage() {
       }}>
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Active Circulars</span>
+            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Active Published</span>
             <FileText size={18} color="#10B981" />
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#10B981' }}>
-            {circulars.length}
+            {overview.publishedJobs}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Published notices live
+            {overview.draftJobs} drafts / {overview.closedJobs} closed
           </div>
         </div>
 
@@ -82,36 +112,36 @@ export default async function AdminDashboardPage() {
             <Users size={18} color="#38BDF8" />
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#38BDF8' }}>
-            {totalVacancies.toLocaleString()}
+            {overview.totalVacancies.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Across all active circulars
+            Across all active positions
           </div>
         </div>
 
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Circular Views</span>
-            <Eye size={18} color="#818CF8" />
+            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Tracked Applications</span>
+            <CheckCircle2 size={18} color="#818CF8" />
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#818CF8' }}>
-            {totalViews.toLocaleString()}
+            {overview.totalApplications.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Candidate readership
+            Candidate diary entries
           </div>
         </div>
 
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>PDF Downloads</span>
-            <Download size={18} color="#F59E0B" />
+            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Saved Bookmarks</span>
+            <Bookmark size={18} color="#F59E0B" />
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#F59E0B' }}>
-            {totalDownloads.toLocaleString()}
+            {overview.totalSavedJobs.toLocaleString()}
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Official notices fetched
+            User bookmarks
           </div>
         </div>
       </div>
@@ -131,7 +161,7 @@ export default async function AdminDashboardPage() {
               Live Published Circulars
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.825rem' }}>
-              Manage, edit, or delete circular notices published on the public portal.
+              Manage, edit, or delete circular notices published on the backend API.
             </p>
           </div>
 
@@ -146,16 +176,15 @@ export default async function AdminDashboardPage() {
               <tr style={{ borderBottom: '1px solid var(--border-strong)', color: 'var(--text-muted)' }}>
                 <th style={{ padding: '0.75rem 1rem' }}>Position / Title</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Organization</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Category</th>
+                <th style={{ padding: '0.75rem 1rem' }}>Status</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Vacancies</th>
                 <th style={{ padding: '0.75rem 1rem' }}>Deadline</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Views</th>
                 <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Action</th>
               </tr>
             </thead>
             <tbody>
               {circulars.map((circ) => {
-                const deadlineInfo = getDaysRemaining(circ.applicationDeadline);
+                const deadlineInfo = getDaysRemaining(circ.deadline);
                 return (
                   <tr key={circ.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                     <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-primary)', maxWidth: '280px' }}>
@@ -164,21 +193,18 @@ export default async function AdminDashboardPage() {
                       </Link>
                     </td>
                     <td style={{ padding: '1rem', color: 'var(--text-secondary)' }}>
-                      {circ.organization.name}
+                      {circ.organization?.name}
                     </td>
                     <td style={{ padding: '1rem' }}>
-                      <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
-                        {circ.category.name}
+                      <span className={`badge ${circ.status === 'PUBLISHED' ? 'badge-govt' : circ.status === 'DRAFT' ? 'badge-neutral' : 'badge-urgent'}`} style={{ fontSize: '0.75rem' }}>
+                        {circ.status}
                       </span>
                     </td>
                     <td style={{ padding: '1rem', fontWeight: 700, color: '#10B981' }}>
-                      {circ.vacancies.toLocaleString()}
+                      {circ.vacancy ? circ.vacancy.toLocaleString() : '1+'}
                     </td>
                     <td style={{ padding: '1rem', color: deadlineInfo.isExpired ? '#F43F5E' : 'var(--text-secondary)' }}>
-                      {formatDate(circ.applicationDeadline)}
-                    </td>
-                    <td style={{ padding: '1rem', color: 'var(--text-muted)' }}>
-                      {circ.viewsCount.toLocaleString()}
+                      {formatDate(circ.deadline)}
                     </td>
                     <td style={{ padding: '1rem', textAlign: 'right' }}>
                       <Link href={`/circulars/${circ.slug}`} className="btn btn-ghost btn-sm" target="_blank">

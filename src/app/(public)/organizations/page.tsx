@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import { Building2, ShieldCheck, ExternalLink, ArrowRight, MapPin, Globe } from '@/components/common/Icons';
-import { INITIAL_ORGANIZATIONS, getAllCirculars } from '@/lib/data-store';
+import { apiClient } from '@/lib/api-client';
 import { getOrgTypeBadge } from '@/lib/utils';
 
+export const revalidate = 0;
+
 export default async function OrganizationsPage() {
-  const circulars = await getAllCirculars();
+  const res = await apiClient.getOrganizations({ limit: 50 }).catch(() => ({ data: [] }));
+  const organizations = res.data || [];
 
   return (
     <div style={{ padding: '3.5rem 0 5rem 0' }}>
@@ -32,10 +35,9 @@ export default async function OrganizationsPage() {
         </div>
 
         <div className="grid-responsive">
-          {INITIAL_ORGANIZATIONS.map((org) => {
-            const orgBadge = getOrgTypeBadge(org.type);
-            const orgCirculars = circulars.filter((c) => c.organization.id === org.id);
-            const vacancies = orgCirculars.reduce((sum, c) => sum + c.vacancies, 0);
+          {organizations.map((org) => {
+            const orgBadge = getOrgTypeBadge(org.type || 'GOVERNMENT');
+            const count = org._count?.jobs ?? 0;
 
             return (
               <div
@@ -87,7 +89,7 @@ export default async function OrganizationsPage() {
                   </div>
 
                   <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                    {org.description}
+                    {org.description || 'Appointing authority for circular recruitment notices.'}
                   </p>
                 </div>
 
@@ -119,11 +121,11 @@ export default async function OrganizationsPage() {
                     justifyContent: 'space-between',
                   }}>
                     <span style={{ fontSize: '0.85rem', color: '#10B981', fontWeight: 700 }}>
-                      {orgCirculars.length} Active Circular{orgCirculars.length === 1 ? '' : 's'}
+                      {count} Active Circular{count === 1 ? '' : 's'}
                     </span>
 
                     <Link
-                      href={`/circulars?q=${encodeURIComponent(org.name)}`}
+                      href={`/circulars?organization=${org.slug}`}
                       className="btn btn-ghost btn-sm"
                       style={{ color: '#10B981', fontWeight: 600, gap: '0.25rem' }}
                     >

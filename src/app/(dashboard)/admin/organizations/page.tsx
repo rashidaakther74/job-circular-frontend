@@ -1,9 +1,21 @@
 import { Building2, ShieldCheck, Globe, MapPin } from '@/components/common/Icons';
-import { INITIAL_ORGANIZATIONS, getAllCirculars } from '@/lib/data-store';
+import { apiClient } from '@/lib/api-client';
+import { getAccessToken, getCurrentUser } from '@/lib/auth';
 import { getOrgTypeBadge } from '@/lib/utils';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function AdminOrganizationsPage() {
-  const circulars = await getAllCirculars();
+  const token = await getAccessToken();
+  const user = await getCurrentUser();
+
+  if (!token || !user) {
+    redirect('/login?redirect=/admin/organizations');
+  }
+
+  const res = await apiClient.getOrganizations({ limit: 100 }).catch(() => ({ data: [] }));
+  const organizations = res.data || [];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -21,7 +33,7 @@ export default async function AdminOrganizationsPage() {
             Recruiting Authorities & Ministries
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-            Manage verified appointing bodies and public portal links.
+            Manage verified appointing bodies and public portal links on the backend API.
           </p>
         </div>
       </div>
@@ -32,15 +44,13 @@ export default async function AdminOrganizationsPage() {
             <tr style={{ borderBottom: '1px solid var(--border-strong)', color: 'var(--text-muted)' }}>
               <th style={{ padding: '0.75rem 1rem' }}>Organization Name</th>
               <th style={{ padding: '0.75rem 1rem' }}>Sector</th>
-              <th style={{ padding: '0.75rem 1rem' }}>Location</th>
               <th style={{ padding: '0.75rem 1rem' }}>Website</th>
               <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Active Circulars</th>
             </tr>
           </thead>
           <tbody>
-            {INITIAL_ORGANIZATIONS.map((org) => {
-              const count = circulars.filter((c) => c.organization.id === org.id).length;
-              const orgBadge = getOrgTypeBadge(org.type);
+            {organizations.map((org) => {
+              const orgBadge = getOrgTypeBadge(org.type || 'GOVERNMENT');
               return (
                 <tr key={org.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                   <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
@@ -55,14 +65,17 @@ export default async function AdminOrganizationsPage() {
                       {orgBadge.label}
                     </span>
                   </td>
-                  <td style={{ padding: '1rem', color: 'var(--text-muted)' }}>
-                    {org.location || 'Dhaka'}
-                  </td>
                   <td style={{ padding: '1rem', color: '#10B981' }}>
-                    {org.website || 'N/A'}
+                    {org.website ? (
+                      <a href={org.website} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+                        {org.website.replace('https://', '').replace('http://', '')}
+                      </a>
+                    ) : (
+                      'N/A'
+                    )}
                   </td>
                   <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 700, color: '#10B981' }}>
-                    {count}
+                    {org._count?.jobs ?? 0}
                   </td>
                 </tr>
               );

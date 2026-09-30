@@ -1,18 +1,23 @@
 import Link from 'next/link';
 import { Bookmark, PlusCircle, Search } from '@/components/common/Icons';
-import { getCurrentUser } from '@/lib/auth';
-import { getSavedBookmarks } from '@/lib/data-store';
+import { getCurrentUser, getAccessToken } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
 import CircularCard from '@/components/public/CircularCard';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function UserBookmarksPage() {
-  const user = await getCurrentUser() || {
-    id: 'user-demo',
-    name: 'Rahim Ahmed',
-    email: 'seeker@careerpulse.com',
-    role: 'USER',
-  };
+  const user = await getCurrentUser();
+  const token = await getAccessToken();
 
-  const bookmarks = await getSavedBookmarks(user.id);
+  if (!user || !token) {
+    redirect('/login?redirect=/user/bookmarks');
+  }
+
+  const res = await apiClient.getUserSavedJobs({ limit: 50 }, token).catch(() => ({ data: [] }));
+  const savedEntries = res.data || [];
+  const bookmarks = savedEntries.map((s) => s.job).filter(Boolean);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>

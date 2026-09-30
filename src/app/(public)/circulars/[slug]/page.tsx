@@ -16,12 +16,16 @@ import {
   Share2,
   AlertCircle
 } from '@/components/common/Icons';
-import { getCircularBySlug, getAllCirculars } from '@/lib/data-store';
+import { apiClient } from '@/lib/api-client';
+import { getAccessToken } from '@/lib/auth';
 import { formatDate, getDaysRemaining, getOrgTypeBadge } from '@/lib/utils';
+import { Job } from '@/types';
 import BookmarkButton from '@/components/public/BookmarkButton';
 import PersonalTrackerModal from '@/components/public/PersonalTrackerModal';
 import OfficialNoticeModal from '@/components/public/OfficialNoticeModal';
 import CircularCard from '@/components/public/CircularCard';
+
+export const revalidate = 0;
 
 export default async function CircularDetailPage({
   params,
@@ -29,19 +33,34 @@ export default async function CircularDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const circular = await getCircularBySlug(slug);
+  const token = await getAccessToken();
+
+  let circular;
+  try {
+    const res = await apiClient.getJobBySlug(slug, token);
+    circular = res.data;
+  } catch {
+    notFound();
+  }
 
   if (!circular) {
     notFound();
   }
 
-  const allCirculars = await getAllCirculars();
-  const relatedCirculars = allCirculars
-    .filter((c) => c.category.slug === circular.category.slug && c.id !== circular.id)
-    .slice(0, 3);
+  let relatedCirculars: Job[] = [];
+  try {
+    const relatedRes = await apiClient.getRelatedJobs(circular.id);
+    relatedCirculars = (relatedRes.data || []) as Job[];
+  } catch {
+    // fallback
+  }
 
-  const deadlineInfo = getDaysRemaining(circular.applicationDeadline);
-  const orgBadge = getOrgTypeBadge(circular.organization.type);
+  const deadlineInfo = getDaysRemaining(circular.deadline);
+  const primaryCategory = circular.categories?.[0];
+  const primaryLocation = circular.locations?.[0]?.name || 'Bangladesh';
+  const orgBadge = getOrgTypeBadge(circular.organization?.type || 'GOVERNMENT');
+  const officialAttachment = circular.attachments?.find((a) => a.type === 'CIRCULAR') || circular.attachments?.[0];
+  const officialNoticeUrl = officialAttachment?.url || circular.officialUrl || undefined;
 
   return (
     <div style={{ padding: '2.5rem 0 5rem 0' }}>
@@ -59,10 +78,14 @@ export default async function CircularDetailPage({
           <span>/</span>
           <Link href="/circulars" style={{ color: 'inherit' }}>Circulars</Link>
           <span>/</span>
-          <Link href={`/circulars?category=${circular.category.slug}`} style={{ color: 'inherit' }}>
-            {circular.category.name}
-          </Link>
-          <span>/</span>
+          {primaryCategory && (
+            <>
+              <Link href={`/circulars?category=${primaryCategory.slug}`} style={{ color: 'inherit' }}>
+                {primaryCategory.name}
+              </Link>
+              <span>/</span>
+            </>
+          )}
           <span style={{ color: 'var(--text-secondary)' }}>{circular.title}</span>
         </div>
 
@@ -79,20 +102,24 @@ export default async function CircularDetailPage({
             <div className="glass-card" style={{ padding: '2rem' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', alignItems: 'center' }}>
                 <span className={`badge ${orgBadge.className}`}>
-                  {circular.isGovernment && <ShieldCheck size={13} />} {orgBadge.label}
+                  {circular.organization?.verified && <ShieldCheck size={13} />} {orgBadge.label}
                 </span>
-                <span className="badge badge-neutral">
-                  {circular.category.name}
-                </span>
-                <span className="badge badge-neutral">
-                  Published: {formatDate(circular.publishedAt)}
-                </span>
+                {circular.categories?.map((cat) => (
+                  <span key={cat.id} className="badge badge-neutral">
+                    {cat.name}
+                  </span>
+                ))}
+                {circular.publishedAt && (
+                  <span className="badge badge-neutral">
+                    Published: {formatDate(circular.publishedAt)}
+                  </span>
+                )}
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                 <Building2 size={18} color="#10B981" />
-                <span style={{ fontSize: '1.05rem' }}>{circular.organization.name}</span>
-                {circular.organization.verified && (
+                <span style={{ fontSize: '1.05rem' }}>{circular.organization?.name}</span>
+                {circular.organization?.verified && (
                   <span title="Verified Official Body">
                     <ShieldCheck size={16} color="#10B981" />
                   </span>
@@ -124,7 +151,7 @@ export default async function CircularDetailPage({
                     Total Vacancies
                   </div>
                   <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#10B981', marginTop: '0.2rem' }}>
-                    {circular.vacancies.toLocaleString()} Positions
+                    {circular.vacancy ? `${circular.vacancy.toLocaleString()} Positions` : 'Multiple Positions'}
                   </div>
                 </div>
 
@@ -133,7 +160,7 @@ export default async function CircularDetailPage({
                     Application Deadline
                   </div>
                   <div style={{ fontSize: '1.1rem', fontWeight: 700, color: deadlineInfo.isExpired ? '#F43F5E' : '#FBBF24', marginTop: '0.2rem' }}>
-                    {formatDate(circular.applicationDeadline)}
+                    {formatDate(circular.deadline)}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     ({deadlineInfo.label})
@@ -151,232 +178,275 @@ export default async function CircularDetailPage({
                   </div>
                 )}
 
-                {circular.salaryRange && (
-                  <div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
-                      Salary Scale / Pay Grade
-                    </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
-                      {circular.salaryRange}
-                    </div>
-                  </div>
-                )}
-
-                {circular.ageLimit && (
-                  <div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
-                      Age Limit
-                    </div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
-                      {circular.ageLimit}
-                    </div>
-                  </div>
-                )}
-
                 <div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
-                    Job Location
+                    Location / Posting
                   </div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
-                    {circular.location}
+                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
+                    {circular.locations?.map((l) => l.name).join(', ') || primaryLocation}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Circular Details Content */}
+            {/* Description & Official Details */}
             <div className="glass-card" style={{ padding: '2rem' }}>
-              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '1rem', color: '#10B981' }}>
-                Circular Overview & Scope
+              <h2 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '1rem', color: '#10B981' }}>
+                Job Overview & Description
               </h2>
               <div style={{
                 color: 'var(--text-secondary)',
-                fontSize: '0.95rem',
                 lineHeight: 1.8,
+                fontSize: '0.95rem',
                 whiteSpace: 'pre-line',
-                marginBottom: '2rem',
               }}>
                 {circular.description}
               </div>
 
-              {circular.educationRequirements && (
-                <div style={{ marginBottom: '2rem' }}>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
-                    Educational & Academic Qualifications
+              {circular.responsibilities && (
+                <>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginTop: '2rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
+                    Key Responsibilities
                   </h3>
                   <div style={{
-                    background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    padding: '1.25rem',
-                    borderRadius: 'var(--radius-md)',
                     color: 'var(--text-secondary)',
-                    lineHeight: 1.6,
+                    lineHeight: 1.7,
+                    fontSize: '0.95rem',
+                    whiteSpace: 'pre-line',
                   }}>
-                    {circular.educationRequirements}
+                    {circular.responsibilities}
                   </div>
-                </div>
+                </>
               )}
 
               {circular.requirements && (
-                <div style={{ marginBottom: '2rem' }}>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
-                    Key Requirements & Eligibility
+                <>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginTop: '2rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
+                    Requirements & Qualifications
                   </h3>
                   <div style={{
                     color: 'var(--text-secondary)',
-                    lineHeight: 1.8,
+                    lineHeight: 1.7,
+                    fontSize: '0.95rem',
                     whiteSpace: 'pre-line',
                   }}>
                     {circular.requirements}
                   </div>
-                </div>
+                </>
               )}
 
-              {circular.howToApply && (
-                <div style={{ marginBottom: '1.5rem' }}>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
-                    Step-by-Step Application Procedure
+              {circular.eligibility && (
+                <>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginTop: '2rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
+                    Eligibility & Quotas
                   </h3>
                   <div style={{
-                    background: 'rgba(16, 185, 129, 0.05)',
-                    border: '1px solid rgba(16, 185, 129, 0.2)',
-                    padding: '1.5rem',
-                    borderRadius: 'var(--radius-md)',
                     color: 'var(--text-secondary)',
-                    lineHeight: 1.8,
+                    lineHeight: 1.7,
+                    fontSize: '0.95rem',
                     whiteSpace: 'pre-line',
                   }}>
-                    {circular.howToApply}
+                    {circular.eligibility}
                   </div>
-                </div>
+                </>
+              )}
+
+              {circular.applicationProcess && (
+                <>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginTop: '2rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
+                    Application Process & Guidelines
+                  </h3>
+                  <div style={{
+                    color: 'var(--text-secondary)',
+                    lineHeight: 1.7,
+                    fontSize: '0.95rem',
+                    whiteSpace: 'pre-line',
+                  }}>
+                    {circular.applicationProcess}
+                  </div>
+                </>
               )}
             </div>
 
-            {/* Official Notice Document Modal Section */}
-            <div className="glass-card" style={{ padding: '1.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-                <div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-                    Official Circular Document & Scan
-                  </h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                    View the authentic official notice published by {circular.organization.name}.
-                  </p>
-                </div>
-                <div style={{ width: '100%', maxWidth: '300px' }}>
-                  <OfficialNoticeModal
-                    circularTitle={circular.title}
-                    organizationName={circular.organization.name}
-                    officialNoticeUrl={circular.officialCircularUrl}
-                  />
+            {/* Official Attachments List */}
+            {circular.attachments && circular.attachments.length > 0 && (
+              <div className="glass-card" style={{ padding: '1.75rem' }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <FileText size={18} color="#10B981" /> Official Notice Files & Scans
+                </h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {circular.attachments.map((att) => (
+                    <div
+                      key={att.id}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '0.75rem 1rem',
+                        background: 'var(--bg-surface)',
+                        border: '1px solid var(--border-subtle)',
+                        borderRadius: 'var(--radius-md)',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <FileText size={16} color="#10B981" />
+                        <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>{att.title}</span>
+                        <span className="badge badge-neutral" style={{ fontSize: '0.7rem' }}>{att.type}</span>
+                      </div>
+                      <a
+                        href={att.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-outline btn-sm"
+                        style={{ gap: '0.35rem' }}
+                      >
+                        <ExternalLink size={13} /> Open
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
-          {/* Right Action Sidebar */}
-          <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', position: 'sticky', top: '5.5rem' }}>
+          {/* Right Action Sidebar (Sticky) */}
+          <aside style={{ position: 'sticky', top: '5.5rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {/* Primary Action Card */}
             <div className="glass-card" style={{ padding: '1.75rem' }}>
-              <div style={{
-                textAlign: 'center',
-                paddingBottom: '1.25rem',
-                borderBottom: '1px solid var(--border-subtle)',
-                marginBottom: '1.5rem',
-              }}>
-                <div style={{
-                  fontSize: '0.8rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  color: deadlineInfo.isExpired ? '#F43F5E' : '#10B981',
-                  marginBottom: '0.35rem',
-                }}>
-                  {deadlineInfo.isExpired ? 'Application Closed' : 'Official Application Window'}
+              <div style={{ marginBottom: '1.5rem' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+                  Official Gateway
                 </div>
-                <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  {deadlineInfo.label}
+                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
+                  {circular.organization?.name}
                 </div>
               </div>
 
-              {/* Direct Official Link Button */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <a
-                  href={circular.applicationLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-lg"
-                  style={{ width: '100%', gap: '0.5rem', fontSize: '1rem' }}
-                >
-                  Apply on Official Portal <ExternalLink size={18} />
-                </a>
+                {circular.applicationUrl ? (
+                  <a
+                    href={circular.applicationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-lg"
+                    style={{ width: '100%', gap: '0.6rem' }}
+                  >
+                    <ExternalLink size={18} /> Apply on Official Website
+                  </a>
+                ) : circular.officialUrl ? (
+                  <a
+                    href={circular.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-lg"
+                    style={{ width: '100%', gap: '0.6rem' }}
+                  >
+                    <ExternalLink size={18} /> Visit Official Portal
+                  </a>
+                ) : null}
 
-                {/* Personal Application Diary Button */}
+                {/* Mark as Applied Modal Trigger */}
                 <PersonalTrackerModal
                   circularId={circular.id}
                   circularTitle={circular.title}
-                  applicationLink={circular.applicationLink}
+                  applicationLink={circular.applicationUrl || circular.officialUrl}
                 />
 
-                {/* Bookmark Button Full */}
-                <BookmarkButton circularId={circular.id} variant="full" />
+                {/* View Official Notice Modal */}
+                <OfficialNoticeModal
+                  circularTitle={circular.title}
+                  officialNoticeUrl={officialNoticeUrl}
+                  organizationName={circular.organization?.name || 'Recruiting Body'}
+                />
+
+                {/* Bookmark Button */}
+                <div style={{ marginTop: '0.5rem' }}>
+                  <BookmarkButton
+                    circularId={circular.id}
+                    initialBookmarked={circular.isSaved}
+                    variant="full"
+                  />
+                </div>
               </div>
 
-              {/* Advisory Disclaimer */}
+              {/* Deadline countdown reminder */}
               <div style={{
                 marginTop: '1.5rem',
-                paddingTop: '1.25rem',
-                borderTop: '1px solid var(--border-subtle)',
-                fontSize: '0.775rem',
-                color: 'var(--text-muted)',
-                lineHeight: 1.5,
+                padding: '0.85rem',
+                background: deadlineInfo.isExpired ? 'rgba(244, 63, 94, 0.1)' : 'rgba(245, 158, 11, 0.1)',
+                border: `1px solid ${deadlineInfo.isExpired ? 'rgba(244, 63, 94, 0.3)' : 'rgba(245, 158, 11, 0.3)'}`,
+                borderRadius: 'var(--radius-md)',
                 display: 'flex',
-                gap: '0.5rem',
+                alignItems: 'center',
+                gap: '0.6rem',
+                fontSize: '0.825rem',
+                color: deadlineInfo.isExpired ? '#FB7185' : '#FBBF24',
               }}>
-                <AlertCircle size={16} color="#FBBF24" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <Clock size={16} style={{ flexShrink: 0 }} />
                 <span>
-                  All forms and fees must be submitted directly through the official recruiting body’s portal. CareerPulse does not charge any application fees.
+                  {deadlineInfo.isExpired
+                    ? 'The deadline for this circular has passed.'
+                    : `Application closes on ${formatDate(circular.deadline)} (${deadlineInfo.label}).`}
                 </span>
               </div>
             </div>
 
-            {/* Recruiter Details Card */}
-            <div className="glass-card" style={{ padding: '1.5rem' }}>
-              <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
-                About the Organization
-              </h4>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1rem' }}>
-                {circular.organization.description || 'Official recruiting authority.'}
-              </p>
-              {circular.organization.website && (
-                <a
-                  href={circular.organization.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontSize: '0.85rem',
-                    color: '#10B981',
-                    fontWeight: 600,
-                    display: 'inline-flex',
+            {/* Organization Identity Card */}
+            {circular.organization && (
+              <div className="glass-card" style={{ padding: '1.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                  <div style={{
+                    width: '3rem',
+                    height: '3rem',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-subtle)',
+                    display: 'flex',
                     alignItems: 'center',
-                    gap: '0.35rem',
-                  }}
-                >
-                  Visit Official Website <ExternalLink size={13} />
-                </a>
-              )}
-            </div>
+                    justifyContent: 'center',
+                    color: '#10B981',
+                  }}>
+                    <Building2 size={22} />
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 800 }}>{circular.organization.name}</h3>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      {circular.organization.website || 'Official Appointing Authority'}
+                    </div>
+                  </div>
+                </div>
+
+                {circular.organization.description && (
+                  <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1rem' }}>
+                    {circular.organization.description}
+                  </p>
+                )}
+
+                {circular.organization.website && (
+                  <a
+                    href={circular.organization.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline btn-sm"
+                    style={{ width: '100%', gap: '0.4rem', fontSize: '0.8rem' }}
+                  >
+                    <span>Visit Official Website</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+              </div>
+            )}
           </aside>
         </div>
 
-        {/* Similar Circulars Recommendation */}
+        {/* Related Circulars */}
         {relatedCirculars.length > 0 && (
-          <div style={{ marginTop: '5rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '3rem' }}>
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1.5rem' }}>
-              Related {circular.category.name} Circulars
-            </h3>
+          <div style={{ marginTop: '4rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '3rem' }}>
+            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '1.5rem' }}>
+              Similar & Related Circulars
+            </h2>
             <div className="grid-responsive">
-              {relatedCirculars.map((circ) => (
-                <CircularCard key={circ.id} circular={circ} />
+              {relatedCirculars.slice(0, 3).map((rel) => (
+                <CircularCard key={rel.id} circular={rel} />
               ))}
             </div>
           </div>

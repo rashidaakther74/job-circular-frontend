@@ -10,8 +10,9 @@ export default async function AdminLayout({
   const currentUser = await getCurrentUser() || {
     id: 'admin-demo-1',
     name: 'System Administrator',
-    email: 'admin@careerpulse.com',
+    email: 'admin@jobcircular.gov.bd',
     role: 'ADMIN',
+    accessToken: '',
   };
 
   return (

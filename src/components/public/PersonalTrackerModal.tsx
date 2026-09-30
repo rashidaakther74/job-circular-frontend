@@ -12,11 +12,12 @@ export default function PersonalTrackerModal({
 }: {
   circularId: string;
   circularTitle: string;
-  applicationLink: string;
+  applicationLink?: string | null;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [rollNumber, setRollNumber] = useState('');
   const [trackingNotes, setTrackingNotes] = useState('');
   const [status, setStatus] = useState('APPLIED');
@@ -26,6 +27,7 @@ export default function PersonalTrackerModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage('');
 
     const formData = new FormData();
     formData.append('circularId', circularId);
@@ -51,6 +53,8 @@ export default function PersonalTrackerModal({
         setIsOpen(false);
         setSuccess(false);
       }, 2000);
+    } else {
+      setErrorMessage(res.error || 'Failed to save application');
     }
   };
 
@@ -126,106 +130,98 @@ export default function PersonalTrackerModal({
                   <div style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.4rem',
-                    color: '#10B981',
-                    fontSize: '0.775rem',
+                    gap: '0.35rem',
+                    fontSize: '0.75rem',
                     fontWeight: 700,
+                    color: '#10B981',
                     textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    marginBottom: '0.25rem',
+                    marginBottom: '0.35rem',
                   }}>
-                    <FileText size={14} /> Personal Tracking Diary
+                    <FileText size={14} /> Candidate Tracker & Diary
                   </div>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    Record Your Official Application
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                    Track Application Submission
                   </h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.825rem', marginTop: '0.25rem' }}>
-                    Keep track of your roll number, application fee SMS pin, and exam schedule for <strong>{circularTitle}</strong>.
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+                    Record your application tracking details for <strong>{circularTitle}</strong>
                   </p>
                 </div>
 
-                {/* Important notice banner */}
-                <div style={{
-                  background: 'rgba(99, 102, 241, 0.1)',
-                  border: '1px solid rgba(99, 102, 241, 0.25)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '0.75rem 1rem',
-                  fontSize: '0.825rem',
-                  color: 'var(--text-secondary)',
-                  marginBottom: '1.25rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.5rem',
-                }}>
-                  <span>Applied on the official employer site?</span>
-                  <a
-                    href={applicationLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.25rem',
-                      color: '#818CF8',
-                      fontWeight: 600,
-                    }}
-                  >
-                    Open Portal <ExternalLink size={12} />
-                  </a>
-                </div>
-
-                <form onSubmit={handleSubmit}>
-                  <div className="form-group">
-                    <label className="form-label">
-                      Application Roll / User ID (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g., BCS-948210 or User ID 7382"
-                      value={rollNumber}
-                      onChange={(e) => setRollNumber(e.target.value)}
-                    />
+                {errorMessage && (
+                  <div style={{
+                    background: 'rgba(244, 63, 94, 0.1)',
+                    border: '1px solid rgba(244, 63, 94, 0.3)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '0.75rem',
+                    fontSize: '0.85rem',
+                    color: '#FB7185',
+                    marginBottom: '1rem',
+                  }}>
+                    {errorMessage}
                   </div>
+                )}
 
+                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   <div className="form-group">
-                    <label className="form-label">Current Progress Stage</label>
+                    <label className="form-label">Application Status</label>
                     <select
-                      className="form-select"
                       value={status}
                       onChange={(e) => setStatus(e.target.value)}
+                      className="form-select"
                     >
-                      <option value="APPLIED">Submitted & Fee Paid</option>
-                      <option value="EXAM_PENDING">Exam Scheduled / Waiting Admit Card</option>
-                      <option value="VIVA_SCHEDULED">Viva / Interview Stage</option>
-                      <option value="PASSED">Passed / Final Recommendation</option>
-                      <option value="REJECTED">Not Selected</option>
+                      <option value="APPLIED">Applied & Submitted</option>
+                      <option value="EXAM_SCHEDULED">Exam Scheduled</option>
+                      <option value="EXAM_COMPLETED">Exam Completed</option>
+                      <option value="RESULT_PUBLISHED">Result Published</option>
+                      <option value="SELECTED">Selected / Recommended</option>
+                      <option value="SAVED">Saved in Plan</option>
                     </select>
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Exam Date (If Announced)</label>
+                    <label className="form-label">User ID / Roll Number / Application Serial</label>
                     <input
-                      type="date"
+                      type="text"
+                      value={rollNumber}
+                      onChange={(e) => setRollNumber(e.target.value)}
+                      placeholder="e.g., BPSC-2026-98124 or Tel-98210"
                       className="form-input"
-                      value={examDate}
-                      onChange={(e) => setExamDate(e.target.value)}
                     />
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Personal Notes / Remarks</label>
-                    <textarea
-                      className="form-textarea"
-                      placeholder="Notes: Cadre choices, payment transaction ID, center preference..."
-                      style={{ minHeight: '75px' }}
-                      value={trackingNotes}
-                      onChange={(e) => setTrackingNotes(e.target.value)}
+                    <label className="form-label">Exam / Viva Date (If Announced)</label>
+                    <input
+                      type="date"
+                      value={examDate}
+                      onChange={(e) => setExamDate(e.target.value)}
+                      className="form-input"
                     />
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem' }}>
+                  <div className="form-group">
+                    <label className="form-label">Admit Card or Portal Link</label>
+                    <input
+                      type="url"
+                      value={admitCardUrl}
+                      onChange={(e) => setAdmitCardUrl(e.target.value)}
+                      placeholder="https://teletalk.com.bd/admit"
+                      className="form-input"
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Diary Notes / Payment Transaction ID</label>
+                    <textarea
+                      rows={2}
+                      value={trackingNotes}
+                      onChange={(e) => setTrackingNotes(e.target.value)}
+                      placeholder="e.g., Paid via bKash TrxID 9K201FA. Exam center requested: Dhaka."
+                      className="form-textarea"
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}
@@ -240,7 +236,7 @@ export default function PersonalTrackerModal({
                       className="btn btn-primary"
                       style={{ flex: 2 }}
                     >
-                      {loading ? 'Saving...' : 'Save to My Tracker'}
+                      {loading ? 'Saving...' : 'Save in My Diary'}
                     </button>
                   </div>
                 </form>

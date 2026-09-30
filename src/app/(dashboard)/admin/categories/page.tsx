@@ -1,8 +1,20 @@
 import { Layers, Briefcase, PlusCircle } from '@/components/common/Icons';
-import { INITIAL_CATEGORIES, getAllCirculars } from '@/lib/data-store';
+import { apiClient } from '@/lib/api-client';
+import { getAccessToken, getCurrentUser } from '@/lib/auth';
+import { redirect } from 'next/navigation';
+
+export const revalidate = 0;
 
 export default async function AdminCategoriesPage() {
-  const circulars = await getAllCirculars();
+  const token = await getAccessToken();
+  const user = await getCurrentUser();
+
+  if (!token || !user) {
+    redirect('/login?redirect=/admin/categories');
+  }
+
+  const res = await apiClient.getCategories().catch(() => ({ data: [] }));
+  const categories = res.data || [];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -17,10 +29,10 @@ export default async function AdminCategoriesPage() {
       }}>
         <div>
           <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.35rem' }}>
-            Job Categories & Sectors
+            Job Categories & Taxonomies
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-            Manage category taxonomies and circular associations.
+            Manage category taxonomies and circular associations on the backend API.
           </p>
         </div>
       </div>
@@ -36,28 +48,25 @@ export default async function AdminCategoriesPage() {
             </tr>
           </thead>
           <tbody>
-            {INITIAL_CATEGORIES.map((cat) => {
-              const count = circulars.filter((c) => c.category.slug === cat.slug).length;
-              return (
-                <tr key={cat.slug} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                  <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Briefcase size={16} color="#10B981" />
-                      {cat.name}
-                    </div>
-                  </td>
-                  <td style={{ padding: '1rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-                    {cat.slug}
-                  </td>
-                  <td style={{ padding: '1rem', color: 'var(--text-secondary)', maxWidth: '300px' }}>
-                    {cat.description}
-                  </td>
-                  <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 700, color: '#10B981' }}>
-                    {count}
-                  </td>
-                </tr>
-              );
-            })}
+            {categories.map((cat) => (
+              <tr key={cat.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <Briefcase size={16} color="#10B981" />
+                    {cat.name}
+                  </div>
+                </td>
+                <td style={{ padding: '1rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
+                  {cat.slug}
+                </td>
+                <td style={{ padding: '1rem', color: 'var(--text-secondary)', maxWidth: '300px' }}>
+                  {cat.description || 'No description provided'}
+                </td>
+                <td style={{ padding: '1rem', textAlign: 'right', fontWeight: 700, color: '#10B981' }}>
+                  {cat._count?.jobs ?? 0}
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

@@ -1,0 +1,353 @@
+import {
+  Job,
+  Category,
+  Organization,
+  EducationLevel,
+  Location,
+  ApplicationTracker,
+  SavedJob,
+  ApiResponse,
+  AdminAnalyticsOverview,
+  JobFilters,
+  User,
+} from '@/types';
+
+const API_BASE_URL =
+  process.env.API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  'http://localhost:5000/api/v1';
+
+export class ApiError extends Error {
+  statusCode: number;
+  errors?: Record<string, string> | unknown[];
+
+  constructor(message: string, statusCode: number, errors?: Record<string, string> | unknown[]) {
+    super(message);
+    this.name = 'ApiError';
+    this.statusCode = statusCode;
+    this.errors = errors;
+  }
+}
+
+interface RequestOptions extends RequestInit {
+  token?: string;
+  params?: Record<string, string | number | boolean | string[] | undefined>;
+}
+
+async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
+  const { token, params, headers, ...customConfig } = options;
+
+  let url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+
+  if (params) {
+    const searchParams = new URLSearchParams();
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        if (Array.isArray(value)) {
+          searchParams.append(key, value.join(','));
+        } else {
+          searchParams.append(key, String(value));
+        }
+      }
+    });
+    const queryString = searchParams.toString();
+    if (queryString) {
+      url += (url.includes('?') ? '&' : '?') + queryString;
+    }
+  }
+
+  const reqHeaders: HeadersInit = {
+    'Content-Type': 'application/json',
+    ...(token && { Authorization: `Bearer ${token}` }),
+    ...headers,
+  };
+
+  try {
+    const response = await fetch(url, {
+      headers: reqHeaders,
+      cache: customConfig.cache || 'no-store',
+      ...customConfig,
+    });
+
+    const data: ApiResponse<T> = await response.json().catch(() => ({
+      success: false,
+      message: 'Failed to parse JSON response',
+    }));
+
+    if (!response.ok || data.success === false) {
+      throw new ApiError(
+        data.message || `Request failed with status ${response.status}`,
+        response.status,
+        data.errors
+      );
+    }
+
+    return data as unknown as T;
+  } catch (error: any) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError(
+      error?.message || 'Network error occurred while contacting backend API',
+      500
+    );
+  }
+}
+
+export const apiClient = {
+  // === PUBLIC JOBS ===
+  async getJobs(filters?: JobFilters, token?: string) {
+    return request<ApiResponse<Job[]>>('/jobs', {
+      params: filters as Record<string, any>,
+      token,
+    });
+  },
+
+  async getJobBySlug(slug: string, token?: string) {
+    return request<ApiResponse<Job>>(`/jobs/${encodeURIComponent(slug)}`, {
+      token,
+    });
+  },
+
+  async getRelatedJobs(id: string) {
+    return request<ApiResponse<Job[]>>(`/jobs/${id}/related`);
+  },
+
+  // === BOOKMARKS ===
+  async saveJobBookmark(jobId: string, token: string) {
+    return request<ApiResponse<{ userId: string; jobId: string }>>(`/jobs/${jobId}/bookmark`, {
+      method: 'POST',
+      token,
+    });
+  },
+
+  async removeJobBookmark(jobId: string, token: string) {
+    return request<ApiResponse<{ removed: boolean }>>(`/jobs/${jobId}/bookmark`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  async getUserSavedJobs(params?: { page?: number; limit?: number }, token?: string) {
+    return request<ApiResponse<SavedJob[]>>('/users/me/saved-jobs', {
+      params,
+      token,
+    });
+  },
+
+  // === CATEGORIES ===
+  async getCategories() {
+    return request<ApiResponse<Category[]>>('/categories');
+  },
+
+  async getCategoryBySlug(slug: string) {
+    return request<ApiResponse<Category>>(`/categories/${encodeURIComponent(slug)}`);
+  },
+
+  // === ORGANIZATIONS ===
+  async getOrganizations(params?: { page?: number; limit?: number; search?: string }) {
+    return request<ApiResponse<Organization[]>>('/organizations', {
+      params,
+    });
+  },
+
+  async getOrganizationBySlug(slug: string) {
+    return request<ApiResponse<Organization>>(`/organizations/${encodeURIComponent(slug)}`);
+  },
+
+  async getOrganizationJobs(
+    slug: string,
+    params?: { page?: number; limit?: number }
+  ) {
+    return request<ApiResponse<Job[]>>(`/organizations/${encodeURIComponent(slug)}/jobs`, {
+      params,
+    });
+  },
+
+  // === EDUCATION & LOCATIONS ===
+  async getEducationLevels() {
+    return request<ApiResponse<EducationLevel[]>>('/education-levels');
+  },
+
+  async getLocations() {
+    return request<ApiResponse<Location[]>>('/locations');
+  },
+
+  // === USER APPLICATIONS (DIARY / TRACKER) ===
+  async getUserApplications(
+    params?: { page?: number; limit?: number; search?: string },
+    token?: string
+  ) {
+    return request<ApiResponse<ApplicationTracker[]>>('/applications', {
+      params,
+      token,
+    });
+  },
+
+  async createApplication(
+    data: {
+      jobId: string;
+      status?: string;
+      notes?: string;
+      examDate?: string;
+    },
+    token: string
+  ) {
+    return request<ApiResponse<ApplicationTracker>>('/applications', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async updateApplication(
+    id: string,
+    data: {
+      status?: string;
+      notes?: string;
+      examDate?: string;
+    },
+    token: string
+  ) {
+    return request<ApiResponse<ApplicationTracker>>(`/applications/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async deleteApplication(id: string, token: string) {
+    return request<ApiResponse<{ id: string; deleted: boolean }>>(`/applications/${id}`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  // === USER PROFILE ===
+  async getProfile(token: string) {
+    return request<ApiResponse<User>>('/users/me', { token });
+  },
+
+  async updateProfile(data: { name?: string; image?: string }, token: string) {
+    return request<ApiResponse<User>>('/users/me', {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  // === AUTH ===
+  async login(email: string, password: string) {
+    return request<ApiResponse<{ user: User; accessToken: string; refreshToken?: string }>>(
+      '/auth/login',
+      {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+      }
+    );
+  },
+
+  async register(name: string, email: string, password: string) {
+    return request<ApiResponse<{ user: User; accessToken: string; refreshToken?: string }>>(
+      '/auth/register',
+      {
+        method: 'POST',
+        body: JSON.stringify({ name, email, password }),
+      }
+    );
+  },
+
+  async getMe(token: string) {
+    return request<ApiResponse<{ user: User }>>('/auth/me', { token });
+  },
+
+  async logout(token?: string) {
+    return request<ApiResponse<{ loggedOut: boolean }>>('/auth/logout', {
+      method: 'POST',
+      token,
+    });
+  },
+
+  // === ADMIN / EDITOR ===
+  async getAdminOverview(token: string) {
+    return request<ApiResponse<AdminAnalyticsOverview>>('/admin/analytics/overview', {
+      token,
+    });
+  },
+
+  async getAdminJobs(filters?: JobFilters, token?: string) {
+    return request<ApiResponse<Job[]>>('/admin/jobs', {
+      params: filters as Record<string, any>,
+      token,
+    });
+  },
+
+  async getAdminJobById(id: string, token: string) {
+    return request<ApiResponse<Job>>(`/admin/jobs/${id}`, {
+      token,
+    });
+  },
+
+  async createJob(data: any, token: string) {
+    return request<ApiResponse<Job>>('/admin/jobs', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async updateJob(id: string, data: any, token: string) {
+    return request<ApiResponse<Job>>(`/admin/jobs/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async deleteJob(id: string, token: string) {
+    return request<ApiResponse<{ id: string; deleted: boolean }>>(`/admin/jobs/${id}`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  async publishJob(id: string, token: string) {
+    return request<ApiResponse<Job>>(`/admin/jobs/${id}/publish`, {
+      method: 'POST',
+      token,
+    });
+  },
+
+  async unpublishJob(id: string, token: string) {
+    return request<ApiResponse<Job>>(`/admin/jobs/${id}/unpublish`, {
+      method: 'POST',
+      token,
+    });
+  },
+
+  async closeJob(id: string, token: string) {
+    return request<ApiResponse<Job>>(`/admin/jobs/${id}/close`, {
+      method: 'POST',
+      token,
+    });
+  },
+
+  async createCategory(data: { name: string; slug?: string; description?: string }, token: string) {
+    return request<ApiResponse<Category>>('/admin/categories', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async createOrganization(
+    data: { name: string; slug?: string; description?: string; logo?: string; website?: string },
+    token: string
+  ) {
+    return request<ApiResponse<Organization>>('/admin/organizations', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+};

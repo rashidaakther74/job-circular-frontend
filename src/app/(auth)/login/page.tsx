@@ -20,7 +20,7 @@ function LoginForm() {
     const res = await quickDemoLoginAction(role);
     setLoading(false);
     if (res.success) {
-      router.push(res.redirectTo);
+      router.push(res.redirectTo || '/');
       router.refresh();
     }
   };

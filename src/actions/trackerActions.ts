@@ -1,68 +1,49 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import prisma from '@/lib/prisma';
-import { getCurrentUser } from '@/lib/auth';
-import { savePersonalApplication } from '@/lib/data-store';
+import { getAccessToken } from '@/lib/auth';
+import { apiClient } from '@/lib/api-client';
 
 export async function markAsAppliedAction(formData: FormData) {
   try {
-    const user = await getCurrentUser();
-    const userId = user ? user.id : 'user-demo';
+    const token = await getAccessToken();
+    if (!token) {
+      return { success: false, error: 'Please log in to track your job application.' };
+    }
 
-    const circularId = formData.get('circularId') as string;
+    const jobId = formData.get('circularId') as string || formData.get('jobId') as string;
     const rollNumber = (formData.get('rollNumber') as string) || '';
     const trackingNotes = (formData.get('trackingNotes') as string) || '';
     const status = (formData.get('status') as string) || 'APPLIED';
-    const examDate = (formData.get('examDate') as string) || '';
+    const examDateStr = (formData.get('examDate') as string) || '';
     const admitCardUrl = (formData.get('admitCardUrl') as string) || '';
 
-    if (!circularId) {
-      return { success: false, error: 'Circular ID is required.' };
+    if (!jobId) {
+      return { success: false, error: 'Job circular ID is required.' };
     }
 
-    savePersonalApplication({
-      userId,
-      circularId,
-      rollNumber,
+    const notesWithExtra = [
+      rollNumber ? `Roll / User ID: ${rollNumber}` : '',
+      admitCardUrl ? `Admit Card URL: ${admitCardUrl}` : '',
       trackingNotes,
-      status,
-      examDate,
-      admitCardUrl,
-    });
+    ]
+      .filter(Boolean)
+      .join(' | ');
 
-    try {
-      await prisma.personalApplication.upsert({
-        where: {
-          userId_circularId: {
-            userId,
-            circularId,
-          },
-        },
-        update: {
-          rollNumber,
-          trackingNotes,
-          status,
-          examDate: examDate ? new Date(examDate) : null,
-          admitCardUrl,
-        },
-        create: {
-          userId,
-          circularId,
-          rollNumber,
-          trackingNotes,
-          status,
-          examDate: examDate ? new Date(examDate) : null,
-          admitCardUrl,
-        },
-      });
-    } catch {
-      // runtime store fallback
-    }
+    const examDate = examDateStr ? new Date(examDateStr).toISOString() : undefined;
+
+    await apiClient.createApplication(
+      {
+        jobId,
+        status,
+        notes: notesWithExtra || undefined,
+        examDate,
+      },
+      token
+    );
 
     revalidatePath('/user');
     revalidatePath('/user/applications');
-    revalidatePath(`/circulars/${circularId}`);
 
     return { success: true, message: 'Saved to your personal application tracker!' };
   } catch (error: any) {
@@ -71,37 +52,46 @@ export async function markAsAppliedAction(formData: FormData) {
 }
 
 export async function updateTrackingStatusAction(
-  circularId: string,
+  applicationId: string,
   status: string,
-  notes?: string
+  notes?: string,
+  examDate?: string
 ) {
   try {
-    const user = await getCurrentUser();
-    const userId = user ? user.id : 'user-demo';
-
-    savePersonalApplication({
-      userId,
-      circularId,
-      status,
-      trackingNotes: notes,
-    });
-
-    try {
-      await prisma.personalApplication.updateMany({
-        where: { userId, circularId },
-        data: {
-          status,
-          ...(notes ? { trackingNotes: notes } : {}),
-        },
-      });
-    } catch {
-      // fallback
+    const token = await getAccessToken();
+    if (!token) {
+      return { success: false, error: 'Authentication required.' };
     }
+
+    await apiClient.updateApplication(
+      applicationId,
+      {
+        status,
+        notes,
+        examDate: examDate ? new Date(examDate).toISOString() : undefined,
+      },
+      token
+    );
 
     revalidatePath('/user');
     revalidatePath('/user/applications');
     return { success: true };
   } catch (error: any) {
     return { success: false, error: error.message || 'Failed to update tracking status.' };
+  }
+}
+
+export async function deleteTrackingAction(applicationId: string) {
+  try {
+    const token = await getAccessToken();
+    if (!token) return { success: false, error: 'Authentication required.' };
+
+    await apiClient.deleteApplication(applicationId, token);
+
+    revalidatePath('/user');
+    revalidatePath('/user/applications');
+    return { success: true };
+  } catch (error: any) {
+    return { success: false, error: error.message || 'Failed to delete application tracking.' };
   }
 }

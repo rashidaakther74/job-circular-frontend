@@ -8,10 +8,14 @@ import {
   Flame, 
   Check, 
   ArrowUpDown, 
-  RefreshCw 
+  RefreshCw,
+  MapPin,
+  GraduationCap
 } from '@/components/common/Icons';
-import { getAllCirculars, INITIAL_CATEGORIES } from '@/lib/data-store';
+import { apiClient } from '@/lib/api-client';
 import CircularCard from '@/components/public/CircularCard';
+
+export const revalidate = 0;
 
 export default async function CircularsPage({
   searchParams,
@@ -19,40 +23,34 @@ export default async function CircularsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const query = typeof params.q === 'string' ? params.q : undefined;
+  const search = typeof params.q === 'string' ? params.q : typeof params.search === 'string' ? params.search : undefined;
   const category = typeof params.category === 'string' ? params.category : undefined;
-  const orgType = typeof params.orgType === 'string' ? params.orgType : undefined;
-  const isGovernment = params.isGovernment === 'true';
-  const sort = typeof params.sort === 'string' ? params.sort : 'newest';
+  const organization = typeof params.organization === 'string' ? params.organization : undefined;
+  const location = typeof params.location === 'string' ? params.location : undefined;
+  const education = typeof params.education === 'string' ? params.education : undefined;
+  const featured = params.featured === 'true';
+  const sort = typeof params.sort === 'string' ? (params.sort as any) : 'newest';
 
-  let circulars = await getAllCirculars({
-    query,
-    category,
-    orgType,
-    isGovernment: isGovernment ? true : undefined,
-  });
+  const [jobsRes, categoriesRes, locationsRes, educationsRes] = await Promise.all([
+    apiClient.getJobs({
+      search,
+      category,
+      organization,
+      location,
+      education,
+      featured: featured ? true : undefined,
+      sort,
+      limit: 50,
+    }).catch(() => ({ data: [], pagination: { total: 0 } })),
+    apiClient.getCategories().catch(() => ({ data: [] })),
+    apiClient.getLocations().catch(() => ({ data: [] })),
+    apiClient.getEducationLevels().catch(() => ({ data: [] })),
+  ]);
 
-  // Sorting
-  if (sort === 'deadline') {
-    circulars = [...circulars].sort(
-      (a, b) => new Date(a.applicationDeadline).getTime() - new Date(b.applicationDeadline).getTime()
-    );
-  } else if (sort === 'vacancies') {
-    circulars = [...circulars].sort((a, b) => b.vacancies - a.vacancies);
-  } else {
-    // Default newest
-    circulars = [...circulars].sort(
-      (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-    );
-  }
-
-  const orgTypes = [
-    { value: '', label: 'All Sectors' },
-    { value: 'GOVERNMENT', label: 'Government & Ministry' },
-    { value: 'BANK', label: 'Banking Sector' },
-    { value: 'PRIVATE', label: 'Private & Corporate' },
-    { value: 'NGO', label: 'NGO & Development' },
-  ];
+  const circulars = jobsRes.data || [];
+  const categories = categoriesRes.data || [];
+  const locations = locationsRes.data || [];
+  const educations = educationsRes.data || [];
 
   return (
     <div style={{ padding: '3rem 0 5rem 0' }}>
@@ -74,8 +72,9 @@ export default async function CircularsPage({
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
               Showing {circulars.length} verified recruitment notice{circulars.length === 1 ? '' : 's'}
-              {query && ` matching "${query}"`}
-              {category && ` in ${category}`}
+              {search && ` matching "${search}"`}
+              {category && ` in category "${category}"`}
+              {location && ` in "${location}"`}
             </p>
           </div>
 
@@ -114,28 +113,11 @@ export default async function CircularsPage({
                 <input
                   type="text"
                   name="q"
-                  defaultValue={query || ''}
-                  placeholder="e.g., BCS, Officer..."
+                  defaultValue={search || ''}
+                  placeholder="e.g., BCS, Officer, Engineer..."
                   className="form-input"
                   style={{ fontSize: '0.875rem' }}
                 />
-              </div>
-
-              {/* Sector / Org Type */}
-              <div className="form-group">
-                <label className="form-label">Sector / Authority</label>
-                <select
-                  name="orgType"
-                  defaultValue={orgType || ''}
-                  className="form-select"
-                  style={{ fontSize: '0.875rem' }}
-                >
-                  {orgTypes.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               {/* Category */}
@@ -148,36 +130,51 @@ export default async function CircularsPage({
                   style={{ fontSize: '0.875rem' }}
                 >
                   <option value="">All Categories</option>
-                  {INITIAL_CATEGORIES.map((cat) => (
-                    <option key={cat.slug} value={cat.slug}>
-                      {cat.name}
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.slug}>
+                      {c.name}
                     </option>
                   ))}
                 </select>
               </div>
 
-              {/* Government Only checkbox */}
-              <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.6rem',
-                margin: '1.25rem 0',
-                fontSize: '0.875rem',
-              }}>
-                <input
-                  type="checkbox"
-                  id="isGovernment"
-                  name="isGovernment"
-                  value="true"
-                  defaultChecked={isGovernment}
-                  style={{ accentColor: '#10B981', width: '16px', height: '16px' }}
-                />
-                <label htmlFor="isGovernment" style={{ cursor: 'pointer', fontWeight: 600 }}>
-                  Government Circulars Only
-                </label>
+              {/* Location */}
+              <div className="form-group">
+                <label className="form-label">Location / District</label>
+                <select
+                  name="location"
+                  defaultValue={location || ''}
+                  className="form-select"
+                  style={{ fontSize: '0.875rem' }}
+                >
+                  <option value="">All Locations</option>
+                  {locations.map((loc) => (
+                    <option key={loc.id} value={loc.slug}>
+                      {loc.name}
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              {/* Sorting */}
+              {/* Education Level */}
+              <div className="form-group">
+                <label className="form-label">Minimum Education</label>
+                <select
+                  name="education"
+                  defaultValue={education || ''}
+                  className="form-select"
+                  style={{ fontSize: '0.875rem' }}
+                >
+                  <option value="">Any Qualification</option>
+                  {educations.map((edu) => (
+                    <option key={edu.id} value={edu.slug}>
+                      {edu.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Sort Order */}
               <div className="form-group">
                 <label className="form-label">Sort Order</label>
                 <select
@@ -187,40 +184,44 @@ export default async function CircularsPage({
                   style={{ fontSize: '0.875rem' }}
                 >
                   <option value="newest">Newest Published</option>
-                  <option value="deadline">Closing Soonest</option>
-                  <option value="vacancies">Highest Vacancies</option>
+                  <option value="deadline">Closing Soonest (Deadline)</option>
+                  <option value="oldest">Oldest Notices</option>
                 </select>
               </div>
 
-              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
+              <button
+                type="submit"
+                className="btn btn-primary btn-sm"
+                style={{ width: '100%', marginTop: '0.5rem' }}
+              >
                 Apply Filters
               </button>
             </form>
           </aside>
 
-          {/* Circulars List Grid */}
-          <section>
+          {/* Circulars Results Grid */}
+          <main>
             {circulars.length === 0 ? (
               <div className="glass-card" style={{ padding: '4rem 2rem', textAlign: 'center' }}>
                 <Search size={48} style={{ color: 'var(--text-muted)', margin: '0 auto 1rem auto' }} />
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>
                   No Circulars Found
                 </h3>
-                <p style={{ color: 'var(--text-secondary)', maxWidth: '400px', margin: '0 auto 1.5rem auto' }}>
-                  No circulars matched your current filter criteria. Try clearing search filters or checking other categories.
+                <p style={{ color: 'var(--text-secondary)', maxWidth: '450px', margin: '0 auto 1.5rem auto' }}>
+                  No active job notices matched your selected filter criteria. Try adjusting your keywords or clearing filters.
                 </p>
                 <Link href="/circulars" className="btn btn-primary">
-                  View All Circulars
+                  Clear All Filters
                 </Link>
               </div>
             ) : (
               <div className="grid-responsive">
-                {circulars.map((circ) => (
-                  <CircularCard key={circ.id} circular={circ} />
+                {circulars.map((circular) => (
+                  <CircularCard key={circular.id} circular={circular} />
                 ))}
               </div>
             )}
-          </section>
+          </main>
         </div>
       </div>
     </div>

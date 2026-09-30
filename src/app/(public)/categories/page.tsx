@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import { Briefcase, ArrowRight, Layers, Sparkles } from '@/components/common/Icons';
-import { INITIAL_CATEGORIES, getAllCirculars } from '@/lib/data-store';
+import { apiClient } from '@/lib/api-client';
+
+export const revalidate = 0;
 
 export default async function CategoriesPage() {
-  const circulars = await getAllCirculars();
+  const res = await apiClient.getCategories().catch(() => ({ data: [] }));
+  const categories = res.data || [];
 
   return (
     <div style={{ padding: '3.5rem 0 5rem 0' }}>
@@ -26,20 +29,17 @@ export default async function CategoriesPage() {
             Explore Circulars by Department & Category
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Browse current recruitment notices categorized by government ministries, autonomous commissions, banking institutions, and private tech companies.
+            Browse current recruitment notices categorized by government ministries, autonomous commissions, banking institutions, and private companies.
           </p>
         </div>
 
         <div className="grid-responsive">
-          {INITIAL_CATEGORIES.map((cat) => {
-            const count = circulars.filter((c) => c.category.slug === cat.slug).length;
-            const vacancies = circulars
-              .filter((c) => c.category.slug === cat.slug)
-              .reduce((sum, c) => sum + c.vacancies, 0);
+          {categories.map((cat) => {
+            const count = cat._count?.jobs ?? 0;
 
             return (
               <Link
-                key={cat.slug}
+                key={cat.id}
                 href={`/circulars?category=${cat.slug}`}
                 className="glass-card-interactive"
                 style={{
@@ -71,7 +71,7 @@ export default async function CategoriesPage() {
                   </h2>
 
                   <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                    {cat.description}
+                    {cat.description || `Browse active job opportunities in ${cat.name}.`}
                   </p>
                 </div>
 
@@ -84,7 +84,6 @@ export default async function CategoriesPage() {
                 }}>
                   <div style={{ fontSize: '0.85rem' }}>
                     <span style={{ color: '#10B981', fontWeight: 700 }}>{count} Circular{count === 1 ? '' : 's'}</span>
-                    <span style={{ color: 'var(--text-muted)', marginLeft: '0.5rem' }}>({vacancies.toLocaleString()} posts)</span>
                   </div>
 
                   <span style={{ color: '#10B981', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.85rem', fontWeight: 600 }}>
