@@ -119,9 +119,12 @@ export default function RegisterPage() {
               type="password"
               name="password"
               required
-              placeholder="Minimum 6 characters"
+              placeholder="e.g., StrongP@ss1"
               className="form-input"
             />
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.4rem', lineHeight: 1.4 }}>
+              Must be at least 8 characters, including 1 uppercase, 1 lowercase, 1 number, and 1 special character.
+            </p>
           </div>
 
           <div className="form-group">
