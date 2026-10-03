@@ -3,34 +3,31 @@
 import { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Briefcase, Shield, User, Sparkles, ArrowRight, Lock, Mail } from '@/components/common/Icons';
-import { loginAction, quickDemoLoginAction } from '@/actions/authActions';
+import { Briefcase, User, Mail, Lock } from '@/components/common/Icons';
+import { loginAction } from '@/actions/authActions';
+import { Logo } from '@/utils/logo';
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirect') || '/';
 
+  const [selectedRole, setSelectedRole] = useState<'USER' | 'PUBLISHER'>('USER');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
-  const handleDemoLogin = async (role: 'ADMIN' | 'PUBLISHER' | 'USER') => {
-    setLoading(true);
-    setError('');
-    const res = await quickDemoLoginAction(role);
-    setLoading(false);
-    if (res.success) {
-      router.push(res.redirectTo || '/');
-      router.refresh();
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
-    const formData = new FormData(e.currentTarget);
+    const formData = new FormData();
+    formData.append('email', email);
+    formData.append('password', password);
+    formData.append('role', selectedRole);
     formData.append('redirectTo', redirectTo);
 
     const res = await loginAction(formData);
@@ -40,173 +37,315 @@ function LoginForm() {
       router.push(res.redirectTo || '/');
       router.refresh();
     } else {
-      setError(res.error || 'Login failed');
+      setError(res.error || 'Invalid email or password');
     }
   };
 
   return (
-    <div className="glass-card animate-fade-in" style={{
-      width: '100%',
-      maxWidth: '480px',
-      padding: '2.5rem',
-      background: 'var(--bg-surface)',
-      border: '1px solid var(--border-strong)',
-    }}>
-      {/* Brand header */}
+    <div
+      style={{
+        width: '100%',
+        maxWidth: '440px',
+        background: '#FFFFFF',
+        border: '1px solid #E2E8F0',
+        boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
+        padding: '2.5rem 2rem',
+      }}
+    >
+      {/* Brand Header */}
       <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-        <Link href="/" style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.6rem',
-          marginBottom: '1rem',
-          textDecoration: 'none',
-        }}>
-          <div style={{
-            width: '2.5rem',
-            height: '2.5rem',
-            borderRadius: 'var(--radius-md)',
-            background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#FFFFFF',
-          }}>
-            <Briefcase size={20} />
-          </div>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 800, color: '#FFFFFF' }}>
-            CareerPulse
-          </span>
-        </Link>
+        <div style={{ display: 'inline-flex', justifyContent: 'center', marginBottom: '1.25rem' }}>
+          <Link href="/" style={{ textDecoration: 'none' }}>
+            <Logo />
+          </Link>
+        </div>
 
-        <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.35rem' }}>
-          Welcome Back
-        </h2>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-          Sign in to access your Candidate Application Diary or Publisher Portal.
+        <p
+          style={{
+            color: '#64748B',
+            fontSize: '0.86rem',
+            marginTop: '0.4rem',
+            lineHeight: 1.4,
+          }}
+        >
+          Sign in to access your Candidate Application Diary or Publisher Portal
         </p>
       </div>
 
-      {/* 1-Click Instant Demo Login Cards */}
-      <div style={{
-        background: 'rgba(16, 185, 129, 0.08)',
-        border: '1px solid rgba(16, 185, 129, 0.25)',
-        borderRadius: 'var(--radius-md)',
-        padding: '1rem',
-        marginBottom: '1.75rem',
-      }}>
-        <div style={{
-          fontSize: '0.75rem',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          color: '#10B981',
-          letterSpacing: '0.05em',
-          marginBottom: '0.65rem',
-          display: 'flex',
-          alignItems: 'center',
+      {/* Role Switcher Tabs (Job Seeker / Publisher) */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
           gap: '0.35rem',
-        }}>
-          <Sparkles size={13} /> 1-Click Instant Demo Access
-        </div>
+          background: '#F8FAFC',
+          padding: '0.3rem',
+          border: '1px solid #E2E8F0',
+          marginBottom: '1.75rem',
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedRole('USER');
+            setError('');
+          }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.45rem',
+            padding: '0.65rem 0.5rem',
+            fontSize: '0.84rem',
+            fontWeight: selectedRole === 'USER' ? 700 : 500,
+            color: selectedRole === 'USER' ? '#FFFFFF' : '#64748B',
+            background:
+              selectedRole === 'USER'
+                ? 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)'
+                : 'transparent',
+            border: 'none',
+            borderRadius: '0px',
+            cursor: 'pointer',
+            transition: 'all 0.15s ease',
+          }}
+        >
+          <User size={15} /> Job Seeker
+        </button>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
-          <button
-            type="button"
-            onClick={() => handleDemoLogin('USER')}
-            disabled={loading}
-            className="btn btn-outline btn-sm"
-            style={{ fontSize: '0.775rem', padding: '0.5rem 0.25rem', flexDirection: 'column', gap: '0.2rem' }}
-          >
-            <User size={15} color="#10B981" />
-            <span>Job Seeker</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleDemoLogin('PUBLISHER')}
-            disabled={loading}
-            className="btn btn-outline btn-sm"
-            style={{ fontSize: '0.775rem', padding: '0.5rem 0.25rem', flexDirection: 'column', gap: '0.2rem' }}
-          >
-            <Briefcase size={15} color="#818CF8" />
-            <span>Publisher</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleDemoLogin('ADMIN')}
-            disabled={loading}
-            className="btn btn-outline btn-sm"
-            style={{ fontSize: '0.775rem', padding: '0.5rem 0.25rem', flexDirection: 'column', gap: '0.2rem' }}
-          >
-            <Shield size={15} color="#F59E0B" />
-            <span>Admin</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedRole('PUBLISHER');
+            setError('');
+          }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '0.45rem',
+            padding: '0.65rem 0.5rem',
+            fontSize: '0.84rem',
+            fontWeight: selectedRole === 'PUBLISHER' ? 700 : 500,
+            color: selectedRole === 'PUBLISHER' ? '#FFFFFF' : '#64748B',
+            background:
+              selectedRole === 'PUBLISHER'
+                ? 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)'
+                : 'transparent',
+            border: 'none',
+            borderRadius: '0px',
+            cursor: 'pointer',
+            transition: 'all 0.15s ease',
+          }}
+        >
+          <Briefcase size={15} /> Publisher
+        </button>
       </div>
 
       {error && (
-        <div style={{
-          background: 'rgba(244, 63, 94, 0.1)',
-          border: '1px solid rgba(244, 63, 94, 0.3)',
-          borderRadius: 'var(--radius-md)',
-          padding: '0.75rem 1rem',
-          fontSize: '0.85rem',
-          color: '#FB7185',
-          marginBottom: '1.25rem',
-        }}>
+        <div
+          style={{
+            background: '#FEF2F2',
+            border: '1px solid #FECACA',
+            padding: '0.75rem 1rem',
+            fontSize: '0.825rem',
+            color: '#DC2626',
+            marginBottom: '1.25rem',
+          }}
+        >
           {error}
         </div>
       )}
 
-      {/* Regular Login Form */}
+      {/* Main Login Form */}
       <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label className="form-label">Email Address</label>
-          <div style={{ position: 'relative' }}>
+        <div style={{ marginBottom: '1.25rem' }}>
+          <label
+            style={{
+              display: 'block',
+              fontSize: '0.82rem',
+              fontWeight: 600,
+              color: '#334155',
+              marginBottom: '0.45rem',
+            }}
+          >
+            Email Address
+          </label>
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <span
+              style={{
+                position: 'absolute',
+                left: '0.9rem',
+                color: '#94A3B8',
+                display: 'flex',
+                pointerEvents: 'none',
+              }}
+            >
+              <Mail size={16} />
+            </span>
             <input
               type="email"
-              name="email"
               required
-              placeholder="seeker@careerpulse.com"
-              defaultValue="seeker@careerpulse.com"
-              className="form-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@example.com"
+              style={{
+                width: '100%',
+                padding: '0.7rem 0.85rem 0.7rem 2.4rem',
+                border: '1px solid #CBD5E1',
+                fontSize: '0.875rem',
+                color: '#0F172A',
+                outline: 'none',
+                background: '#FFFFFF',
+                borderRadius: '0px',
+                transition: 'border-color 0.15s ease',
+              }}
+              onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
+              onBlur={(e) => (e.target.style.borderColor = '#CBD5E1')}
             />
           </div>
         </div>
 
-        <div className="form-group">
-          <label className="form-label">Password</label>
-          <div style={{ position: 'relative' }}>
+        <div style={{ marginBottom: '1.75rem' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '0.45rem',
+            }}
+          >
+            <label
+              style={{
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                color: '#334155',
+              }}
+            >
+              Password
+            </label>
+            <Link
+              href="/forgot-password"
+              style={{
+                fontSize: '0.78rem',
+                color: '#2563EB',
+                textDecoration: 'none',
+                fontWeight: 500,
+              }}
+            >
+              Forgot password?
+            </Link>
+          </div>
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <span
+              style={{
+                position: 'absolute',
+                left: '0.9rem',
+                color: '#94A3B8',
+                display: 'flex',
+                pointerEvents: 'none',
+              }}
+            >
+              <Lock size={16} />
+            </span>
             <input
-              type="password"
-              name="password"
+              type={showPassword ? 'text' : 'password'}
               required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              defaultValue="seeker123"
-              className="form-input"
+              style={{
+                width: '100%',
+                padding: '0.7rem 2.5rem 0.7rem 2.4rem',
+                border: '1px solid #CBD5E1',
+                fontSize: '0.875rem',
+                color: '#0F172A',
+                outline: 'none',
+                background: '#FFFFFF',
+                borderRadius: '0px',
+                transition: 'border-color 0.15s ease',
+              }}
+              onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
+              onBlur={(e) => (e.target.style.borderColor = '#CBD5E1')}
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              style={{
+                position: 'absolute',
+                right: '0.85rem',
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+                color: '#64748B',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 0,
+              }}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              )}
+            </button>
           </div>
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="btn btn-primary btn-lg"
-          style={{ width: '100%', marginTop: '0.75rem' }}
+          style={{
+            width: '100%',
+            padding: '0.75rem',
+            fontSize: '0.88rem',
+            fontWeight: 600,
+            color: '#FFFFFF',
+            background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+            border: 'none',
+            borderRadius: '0px',
+            cursor: loading ? 'not-allowed' : 'pointer',
+            boxShadow: '0 4px 14px rgba(37, 99, 235, 0.28)',
+            transition: 'all 0.2s ease',
+          }}
+          onMouseEnter={(e) => {
+            if (!loading) e.currentTarget.style.boxShadow = '0 6px 20px rgba(37, 99, 235, 0.42)';
+          }}
+          onMouseLeave={(e) => {
+            if (!loading) e.currentTarget.style.boxShadow = '0 4px 14px rgba(37, 99, 235, 0.28)';
+          }}
         >
-          {loading ? 'Authenticating...' : 'Sign In'}
+          {loading
+            ? 'Signing in...'
+            : `Sign In as ${selectedRole === 'USER' ? 'Job Seeker' : 'Publisher'}`}
         </button>
       </form>
 
-      <div style={{
-        textAlign: 'center',
-        marginTop: '1.5rem',
-        fontSize: '0.875rem',
-        color: 'var(--text-secondary)',
-      }}>
+      <div
+        style={{
+          textAlign: 'center',
+          marginTop: '1.75rem',
+          fontSize: '0.85rem',
+          color: '#64748B',
+        }}
+      >
         Don't have an account?{' '}
-        <Link href="/register" style={{ color: '#10B981', fontWeight: 600 }}>
-          Create Candidate Account
+        <Link
+          href="/register"
+          style={{
+            color: '#2563EB',
+            fontWeight: 600,
+            textDecoration: 'none',
+          }}
+        >
+          Create an Account
         </Link>
       </div>
     </div>
@@ -215,14 +354,17 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '2rem 1.5rem',
-    }}>
-      <Suspense fallback={<div style={{ color: 'var(--text-secondary)' }}>Loading login...</div>}>
+    <div
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#F8FAFC',
+        padding: '2rem 1.25rem',
+      }}
+    >
+      <Suspense fallback={<div style={{ color: '#64748B' }}>Loading...</div>}>
         <LoginForm />
       </Suspense>
     </div>

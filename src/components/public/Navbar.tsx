@@ -3,20 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  Briefcase, 
-  Search, 
-  Bookmark, 
-  User, 
-  Shield, 
-  Menu, 
-  X, 
-  PlusCircle,
-  Building,
-  Layers,
-  Sparkles
+import {
+  Search,
+  Bookmark,
+  User,
+  Shield,
+  Menu,
+  X,
 } from '@/components/common/Icons';
 import { UserSession } from '@/lib/auth';
+import { Logo } from '@/utils/logo';
 
 export default function Navbar({ currentUser }: { currentUser?: UserSession | null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,67 +30,42 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
       position: 'sticky',
       top: 0,
       zIndex: 50,
-      background: 'rgba(11, 15, 25, 0.85)',
+      background: 'white',
       backdropFilter: 'blur(16px)',
       WebkitBackdropFilter: 'blur(16px)',
-      borderBottom: '1px solid var(--border-subtle)',
+      borderBottom: '1px solid #E2E8F0',
     }}>
-      <div className="container" style={{
+      <div style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         height: '4.5rem',
+        maxWidth: '1200px',
+        margin: '0 auto',
+        padding: '0 1.25rem'
       }}>
-        {/* Brand Logo */}
-        <Link href="/" style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          textDecoration: 'none',
-        }}>
-          <div style={{
-            width: '2.5rem',
-            height: '2.5rem',
-            borderRadius: 'var(--radius-md)',
-            background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-            display: 'flex',
+        {/* আপনার কাস্টম ব্র্যান্ড লোগো কম্পোনেন্ট */}
+        <Link
+          href="/"
+          style={{
+            display: 'inline-flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            color: '#FFFFFF',
-            boxShadow: '0 4px 12px rgba(16, 185, 129, 0.4)',
-          }}>
-            <Briefcase size={22} />
-          </div>
-          <div>
-            <div style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.35rem',
-              fontWeight: 800,
-              letterSpacing: '-0.02em',
-              background: 'linear-gradient(135deg, #FFFFFF 40%, #10B981 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}>
-              CareerPulse
-            </div>
-            <div style={{
-              fontSize: '0.65rem',
-              fontWeight: 600,
-              color: 'var(--text-muted)',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              marginTop: '-2px',
-            }}>
-              Circular Publishing Portal
-            </div>
-          </div>
+            textDecoration: 'none',
+            userSelect: 'none'
+          }}
+        >
+          <Logo />
         </Link>
 
-        {/* Desktop Navigation Links */}
+        {/* Desktop Navigation Links with matching Active Accent */}
         <nav style={{
           display: 'none',
           alignItems: 'center',
-          gap: '2rem',
+          gap: '0.4rem',
+          padding: '0.25rem 0.35rem',
+          background: '#F8FAFC',
+          borderRadius: '999px',
+          border: '1px solid #E2E8F0',
         }} className="desktop-nav">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
@@ -103,89 +74,152 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                 key={link.href}
                 href={link.href}
                 style={{
-                  fontSize: '0.925rem',
+                  fontSize: '0.85rem',
                   fontWeight: isActive ? 700 : 500,
-                  color: isActive ? '#10B981' : 'var(--text-secondary)',
-                  position: 'relative',
-                  padding: '0.5rem 0',
+                  color: isActive ? '#FFFFFF' : '#475569',
+                  background: isActive ? 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)' : 'transparent',
+                  padding: '0.45rem 1.1rem',
+                  borderRadius: '999px',
+                  textDecoration: 'none',
+                  boxShadow: isActive ? '0 3px 12px rgba(37, 99, 235, 0.25)' : 'none',
+                  transition: 'all 0.15s ease',
                 }}
               >
                 {link.name}
-                {isActive && (
-                  <span style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '2px',
-                    background: '#10B981',
-                    borderRadius: 'var(--radius-full)',
-                  }} />
-                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Actions & User Menu */}
+        {/* Right Actions & Auth Button */}
         <div style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '1rem',
+          gap: '0.75rem',
         }}>
+          {/* Quick Search Shortcut */}
           <Link
             href="/circulars"
-            className="btn btn-ghost btn-sm"
-            style={{ display: 'none' }}
+            style={{
+              display: 'none',
+              alignItems: 'center',
+              gap: '0.45rem',
+              color: '#475569',
+              fontSize: '0.825rem',
+              fontWeight: 500,
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              borderRadius: '6px',
+              padding: '0.45rem 0.85rem',
+              textDecoration: 'none',
+              transition: 'border-color 0.15s ease',
+            }}
             id="quick-search-btn"
           >
-            <Search size={16} /> Search
+            <Search size={14} style={{ color: '#2563EB' }} />
+            <span>Search</span>
+            <kbd style={{
+              fontSize: '0.68rem',
+              background: '#E2E8F0',
+              padding: '1px 5px',
+              borderRadius: '4px',
+              color: '#334155',
+              marginLeft: '0.2rem'
+            }}>⌘K</kbd>
           </Link>
 
           {currentUser ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              {currentUser.role === 'ADMIN' || currentUser.role === 'PUBLISHER' ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              {(currentUser.role === 'ADMIN' || currentUser.role === 'PUBLISHER') && (
                 <Link
                   href="/admin"
-                  className="btn btn-outline btn-sm"
-                  style={{ borderColor: '#10B981', color: '#10B981' }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    border: '1px solid #E2E8F0',
+                    color: '#0F172A',
+                    padding: '0.45rem 0.85rem',
+                    borderRadius: '6px',
+                    fontSize: '0.825rem',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                    background: '#FFFFFF',
+                  }}
                 >
-                  <Shield size={16} /> Admin Portal
+                  <Shield size={14} style={{ color: '#2563EB' }} /> Admin
                 </Link>
-              ) : null}
+              )}
 
               <Link
                 href="/user"
-                className="btn btn-secondary btn-sm"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  color: '#FFFFFF',
+                  padding: '0.5rem 1.05rem',
+                  borderRadius: '0px',
+                  fontSize: '0.825rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                  boxShadow: '0 3px 10px rgba(37, 99, 235, 0.25)',
+                }}
               >
-                <User size={16} /> {currentUser.name.split(' ')[0]}
+                <User size={14} /> {currentUser.name.split(' ')[0]}
               </Link>
             </div>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <Link
-                href="/login"
-                className="btn btn-outline btn-sm"
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/login"
-                className="btn btn-primary btn-sm"
-              >
-                Demo Access
-              </Link>
-            </div>
+            <Link
+              href="/login"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '0.6rem 2.2rem',
+                fontSize: '0.88rem',
+                fontWeight: 600,
+                color: '#FFFFFF',
+                background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                borderRadius: '0px', // শার্প কর্নার
+                border: 'none',
+                textDecoration: 'none',
+                letterSpacing: '0.01em',
+                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.28)',
+                transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = '0 6px 20px rgba(37, 99, 235, 0.42)';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = '0 4px 14px rgba(37, 99, 235, 0.28)';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              <span>Sign In</span>
+            </Link>
           )}
 
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="btn btn-ghost btn-sm mobile-menu-btn"
-            style={{ padding: '0.5rem' }}
+            style={{
+              padding: '0.45rem',
+              color: '#0F172A',
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            className="mobile-menu-btn"
             aria-label="Toggle Menu"
           >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
@@ -193,42 +227,65 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div style={{
-          background: 'var(--bg-surface)',
-          borderBottom: '1px solid var(--border-strong)',
+          background: '#FFFFFF',
+          borderBottom: '1px solid #E2E8F0',
           padding: '1.25rem 1.5rem',
           display: 'flex',
           flexDirection: 'column',
-          gap: '1rem',
+          gap: '0.5rem',
         }}>
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              style={{
-                fontSize: '1rem',
-                fontWeight: 600,
-                color: pathname === link.href ? '#10B981' : 'var(--text-primary)',
-                padding: '0.5rem 0',
-              }}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                style={{
+                  fontSize: '0.925rem',
+                  fontWeight: isActive ? 700 : 500,
+                  color: isActive ? '#FFFFFF' : '#0F172A',
+                  padding: '0.6rem 0.9rem',
+                  borderRadius: '6px',
+                  background: isActive ? 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)' : 'transparent',
+                  textDecoration: 'none',
+                }}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
+
+          <div style={{ borderTop: '1px solid #E2E8F0', marginTop: '0.5rem', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <Link
               href="/user/bookmarks"
               onClick={() => setMobileMenuOpen(false)}
-              className="btn btn-outline"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                color: '#334155',
+                textDecoration: 'none',
+                padding: '0.5rem 0.75rem',
+                fontSize: '0.875rem',
+              }}
             >
-              <Bookmark size={16} /> My Saved Circulars
+              <Bookmark size={15} style={{ color: '#2563EB' }} /> My Saved Circulars
             </Link>
             <Link
               href="/user"
               onClick={() => setMobileMenuOpen(false)}
-              className="btn btn-secondary"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                color: '#334155',
+                textDecoration: 'none',
+                padding: '0.5rem 0.75rem',
+                fontSize: '0.875rem',
+              }}
             >
-              <User size={16} /> My Application Tracker
+              <User size={15} style={{ color: '#2563EB' }} /> My Application Tracker
             </Link>
           </div>
         </div>
