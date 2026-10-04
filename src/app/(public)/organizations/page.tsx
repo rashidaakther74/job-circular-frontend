@@ -1,142 +1,284 @@
 import Link from 'next/link';
-import { Building2, ShieldCheck, ExternalLink, ArrowRight, MapPin, Globe } from '@/components/common/Icons';
+import {
+  Building2,
+  ShieldCheck,
+  ArrowRight,
+  MapPin,
+  Globe,
+  Search,
+  CheckCircle2,
+  Briefcase,
+  Layers
+} from '@/components/common/Icons';
 import { apiClient } from '@/lib/api-client';
-import { getOrgTypeBadge } from '@/lib/utils';
 
 export const revalidate = 0;
 
+function getOrgTypePill(type: string) {
+  switch (type?.toUpperCase()) {
+    case 'GOVERNMENT':
+      return { label: 'Govt Ministry / Dept', bg: '#0F172A', text: '#FFFFFF' };
+    case 'BANK':
+    case 'AUTONOMOUS':
+      return { label: 'Autonomous / Bank', bg: '#2563EB', text: '#FFFFFF' };
+    default:
+      return { label: 'Private / Corporate', bg: '#F1F5F9', text: '#334155' };
+  }
+}
+
 export default async function OrganizationsPage() {
-  const res = await apiClient.getOrganizations({ limit: 50 }).catch(() => ({ data: [] }));
+  const res = await apiClient.getOrganizations({ limit: 60 }).catch(() => ({ data: [] }));
   const organizations = res.data || [];
 
   return (
-    <div style={{ padding: '3.5rem 0 5rem 0' }}>
-      <div className="container">
-        <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 3.5rem auto' }}>
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-            color: '#10B981',
-            fontSize: '0.8rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
-            marginBottom: '0.5rem',
-          }}>
-            <Building2 size={16} /> Recruiting Authorities
+    <div style={{ background: '#F8FAFC', minHeight: '100vh', padding: '2.5rem 0 5rem 0' }}>
+      <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 1.25rem' }}>
+
+        {/* Clean & Balanced Header Section */}
+        <div style={{
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          padding: '2.5rem 2rem',
+          marginBottom: '2rem',
+          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
+        }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem' }}>
+            <div style={{ maxWidth: '680px' }}>
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                background: '#F8FAFC',
+                border: '1px solid #E2E8F0',
+                padding: '0.3rem 0.75rem',
+                marginBottom: '0.85rem',
+              }}>
+                <Building2 size={14} style={{ color: '#2563EB' }} />
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0F172A' }}>
+                  Recruiting Authorities & Ministries
+                </span>
+              </div>
+
+              <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', margin: '0 0 0.5rem 0' }}>
+                Hiring Authorities Directory
+              </h1>
+
+              <p style={{ color: '#64748B', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
+                Explore certified government boards, ministries, autonomous bodies, and leading corporate enterprises publishing active recruitment circulars.
+              </p>
+            </div>
+
+            {/* Total Count Badge */}
+            <div style={{
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              padding: '1rem 1.75rem',
+              textAlign: 'center',
+              minWidth: '150px',
+            }}>
+              <span style={{ display: 'block', fontSize: '1.75rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
+                {organizations.length}
+              </span>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Listed Authorities
+              </span>
+            </div>
           </div>
-          <h1 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '1rem' }}>
-            Government & Corporate Organizations
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-            Browse job notices published by ministries, directorates, state-owned banks, autonomous bodies, and leading private enterprises.
-          </p>
         </div>
 
-        <div className="grid-responsive">
-          {organizations.map((org) => {
-            const orgBadge = getOrgTypeBadge(org.type || 'GOVERNMENT');
-            const count = org._count?.jobs ?? 0;
+        {/* Directory Content */}
+        {organizations.length === 0 ? (
+          <div style={{
+            background: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            padding: '4.5rem 2rem',
+            textAlign: 'center',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
+          }}>
+            <div style={{
+              width: '3.5rem',
+              height: '3.5rem',
+              margin: '0 auto 1.25rem auto',
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#64748B',
+            }}>
+              <Building2 size={26} />
+            </div>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', marginBottom: '0.4rem' }}>
+              No Organizations Available
+            </h3>
+            <p style={{ color: '#64748B', fontSize: '0.875rem', maxWidth: '420px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
+              Authorities and recruiting boards are being indexed. You can check all active circulars in the meantime.
+            </p>
+            <Link
+              href="/circulars"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                padding: '0.65rem 1.5rem',
+                fontSize: '0.85rem',
+                fontWeight: 600,
+                color: '#FFFFFF',
+                background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                textDecoration: 'none',
+                borderRadius: '0px',
+                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.28)',
+              }}
+            >
+              <Briefcase size={14} /> Browse Circulars
+            </Link>
+          </div>
+        ) : (
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))',
+            gap: '1.25rem',
+          }}>
+            {organizations.map((org) => {
+              const pill = getOrgTypePill(org.type || 'GOVERNMENT');
+              const count = org._count?.jobs ?? 0;
+              const hasActive = count > 0;
 
-            return (
-              <div
-                key={org.id}
-                className="glass-card-interactive"
-                style={{
-                  padding: '2rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '1rem' }}>
-                    <span className={`badge ${orgBadge.className}`}>
-                      {orgBadge.label}
-                    </span>
-                    {org.verified && (
-                      <span className="badge badge-govt" style={{ fontSize: '0.75rem' }}>
-                        <ShieldCheck size={13} /> Verified
-                      </span>
-                    )}
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+              return (
+                <div
+                  key={org.id}
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    padding: '1.5rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
+                    borderRadius: '0px',
+                  }}
+                  className="transition-all duration-200 hover:-translate-y-1 hover:border-slate-400 hover:shadow-lg"
+                >
+                  <div>
+                    {/* Top Row: Type Pill & Verified Status */}
                     <div style={{
-                      width: '3rem',
-                      height: '3rem',
-                      borderRadius: 'var(--radius-md)',
-                      background: 'var(--bg-subtle)',
                       display: 'flex',
                       alignItems: 'center',
-                      justifyContent: 'center',
-                      color: '#10B981',
-                      border: '1px solid var(--border-subtle)',
+                      justifyContent: 'space-between',
+                      marginBottom: '1rem',
                     }}>
-                      <Building2 size={24} />
-                    </div>
-                    <div>
-                      <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                        {org.name}
-                      </h2>
-                      {org.location && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                          <MapPin size={12} /> {org.location}
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                      <span style={{
+                        fontSize: '0.7rem',
+                        fontWeight: 700,
+                        background: pill.bg,
+                        color: pill.text,
+                        padding: '0.2rem 0.6rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.04em',
+                      }}>
+                        {pill.label}
+                      </span>
 
-                  <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                    {org.description || 'Appointing authority for circular recruitment notices.'}
-                  </p>
-                </div>
-
-                <div>
-                  {org.website && (
-                    <div style={{ marginBottom: '1rem' }}>
-                      <a
-                        href={org.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          fontSize: '0.825rem',
-                          color: 'var(--text-muted)',
+                      {org.verified && (
+                        <span style={{
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.35rem',
-                        }}
-                      >
-                        <Globe size={13} /> {org.website.replace('https://', '').replace('http://', '')}
-                      </a>
+                          gap: '0.25rem',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          color: '#2563EB',
+                        }}>
+                          <CheckCircle2 size={13} /> Verified
+                        </span>
+                      )}
                     </div>
-                  )}
 
+                    {/* Org Icon & Title */}
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', marginBottom: '0.85rem' }}>
+                      <div style={{
+                        width: '2.75rem',
+                        height: '2.75rem',
+                        background: hasActive ? 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)' : '#F1F5F9',
+                        color: hasActive ? '#FFFFFF' : '#64748B',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderRadius: '0px',
+                        fontWeight: 800,
+                        fontSize: '0.9rem',
+                        flexShrink: 0,
+                      }}>
+                        {org.name.slice(0, 2).toUpperCase()}
+                      </div>
+
+                      <div>
+                        <h2 style={{
+                          fontSize: '1.08rem',
+                          fontWeight: 800,
+                          color: '#0F172A',
+                          margin: '0 0 0.25rem 0',
+                          letterSpacing: '-0.015em',
+                          lineHeight: 1.3,
+                        }}>
+                          {org.name}
+                        </h2>
+
+                        {org.location && (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem', color: '#64748B' }}>
+                            <MapPin size={12} style={{ color: '#2563EB' }} /> {org.location}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <p style={{
+                      fontSize: '0.84rem',
+                      color: '#64748B',
+                      lineHeight: 1.5,
+                      margin: '0 0 1.25rem 0',
+                    }}>
+                      {org.description || 'Official recruiting board and department.'}
+                    </p>
+                  </div>
+
+                  {/* Bottom Action Footer */}
                   <div style={{
-                    borderTop: '1px solid var(--border-subtle)',
-                    paddingTop: '1rem',
+                    borderTop: '1px solid #F1F5F9',
+                    paddingTop: '0.85rem',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                   }}>
-                    <span style={{ fontSize: '0.85rem', color: '#10B981', fontWeight: 700 }}>
-                      {count} Active Circular{count === 1 ? '' : 's'}
+                    <span style={{
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      color: hasActive ? '#2563EB' : '#94A3B8',
+                    }}>
+                      {count} Active {count === 1 ? 'Circular' : 'Circulars'}
                     </span>
 
                     <Link
                       href={`/circulars?organization=${org.slug}`}
-                      className="btn btn-ghost btn-sm"
-                      style={{ color: '#10B981', fontWeight: 600, gap: '0.25rem' }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        color: '#0F172A',
+                        textDecoration: 'none',
+                      }}
+                      className="hover:text-blue-600"
                     >
-                      View Notices <ArrowRight size={14} />
+                      View Notices <ArrowRight size={13} />
                     </Link>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
+
       </div>
     </div>
   );

@@ -1,125 +1,181 @@
-'use client';
-
 import Link from 'next/link';
-import { Briefcase, ShieldCheck, ExternalLink, Mail, Phone, MapPin, Heart } from '@/components/common/Icons';
+import { Logo } from '@/utils/logo';
+import { ShieldCheck, ArrowRight } from '@/components/common/Icons';
 
 export default function Footer() {
   return (
     <footer style={{
-      background: '#070A12',
-      borderTop: '1px solid var(--border-subtle)',
-      paddingTop: '4rem',
-      paddingBottom: '2.5rem',
-      marginTop: '5rem',
+      background: '#FFFFFF',
+      borderTop: '1px solid #E2E8F0',
+      padding: '4rem 1.5rem 2rem 1.5rem',
+      color: '#0F172A',
     }}>
-      <div className="container">
+      <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+
+        {/* Main Columns Grid */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '3rem',
-          marginBottom: '3.5rem',
+          paddingBottom: '3rem',
+          borderBottom: '1px solid #F1F5F9',
         }}>
-          {/* Brand & Purpose */}
-          <div style={{ maxWidth: '320px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
-              <div style={{
-                width: '2.2rem',
-                height: '2.2rem',
-                borderRadius: 'var(--radius-md)',
-                background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#FFFFFF',
-              }}>
-                <Briefcase size={18} />
-              </div>
-              <span style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.25rem',
-                fontWeight: 800,
-                color: '#FFFFFF',
-              }}>
-                CareerPulse
-              </span>
+          {/* Col 1: Brand & Identity */}
+          <div style={{ maxWidth: '340px' }}>
+            <div style={{ marginBottom: '1.25rem', display: 'inline-flex' }}>
+              <Logo />
             </div>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              The trusted destination for verified government job circulars, bank recruitment notices, autonomous body announcements, and top private vacancies in Bangladesh.
+
+            <p style={{
+              fontSize: '0.86rem',
+              color: '#64748B',
+              lineHeight: 1.6,
+              marginBottom: '1.25rem',
+            }}>
+              Bangladesh&apos;s verified recruitment gateway tracking ministries, autonomous authorities, commercial banks, and enterprises.
             </p>
+
             <div style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              fontSize: '0.75rem',
-              color: '#10B981',
-              background: 'rgba(16, 185, 129, 0.1)',
+              background: '#EFF6FF',
+              border: '1px solid #DBEAFE',
               padding: '0.35rem 0.75rem',
-              borderRadius: 'var(--radius-full)',
-              border: '1px solid rgba(16, 185, 129, 0.25)',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              color: '#1D4ED8',
             }}>
-              <ShieldCheck size={14} /> Official Sources & Verified Notices Only
+              <ShieldCheck size={14} /> Official Gateways Verified
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Col 2: Top Categories */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '1.25rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Categories
-            </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-              <li><Link href="/circulars?category=government-ministry" style={{ color: 'inherit' }}>Government & Ministry</Link></li>
-              <li><Link href="/circulars?category=bank-financial" style={{ color: 'inherit' }}>Banking & Finance</Link></li>
-              <li><Link href="/circulars?category=it-software" style={{ color: 'inherit' }}>IT & Software Jobs</Link></li>
-              <li><Link href="/circulars?category=ngo-development" style={{ color: 'inherit' }}>NGO & Development</Link></li>
-              <li><Link href="/circulars?category=engineering-construction" style={{ color: 'inherit' }}>Engineering & Construction</Link></li>
+            <div style={{
+              fontSize: '0.78rem',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              color: '#0F172A',
+              marginBottom: '1.25rem',
+            }}>
+              Job Disciplines
+            </div>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.7rem', fontSize: '0.85rem' }}>
+              {[
+                { name: 'Government Ministries', href: '/circulars?category=govt' },
+                { name: 'Banking & Financial', href: '/circulars?category=bank' },
+                { name: 'Autonomous & Boards', href: '/circulars?category=autonomous' },
+                { name: 'IT & Software Engineering', href: '/circulars?category=it' },
+                { name: 'Medical & Healthcare', href: '/circulars?category=medical' },
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    style={{ color: '#64748B', textDecoration: 'none', transition: 'color 0.15s ease' }}
+                    className="hover:text-blue-600"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Official Portals */}
+          {/* Col 3: Candidate Portal */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '1.25rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Official Recruit Portals
-            </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-              <li><a href="http://www.bpsc.gov.bd" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'inherit' }}>BPSC Official <ExternalLink size={12} /></a></li>
-              <li><a href="http://bpsc.teletalk.com.bd" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'inherit' }}>Teletalk AllJobs <ExternalLink size={12} /></a></li>
-              <li><a href="https://erecruitment.bb.org.bd" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'inherit' }}>Bangladesh Bank eRecruit <ExternalLink size={12} /></a></li>
-              <li><a href="http://mopa.gov.bd" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'inherit' }}>Ministry of Public Admin <ExternalLink size={12} /></a></li>
+            <div style={{
+              fontSize: '0.78rem',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              color: '#0F172A',
+              marginBottom: '1.25rem',
+            }}>
+              Candidate Suite
+            </div>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.7rem', fontSize: '0.85rem' }}>
+              {[
+                { name: 'Application Tracker', href: '/user' },
+                { name: 'Saved Circulars', href: '/user/bookmarks' },
+                { name: 'Recruiting Authorities', href: '/organizations' },
+                { name: 'Sectors & Categories', href: '/categories' },
+                { name: 'Search Job Notices', href: '/circulars' },
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    style={{ color: '#64748B', textDecoration: 'none', transition: 'color 0.15s ease' }}
+                    className="hover:text-blue-600"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Legal / Disclaimer */}
+          {/* Col 4: Platform Policies */}
           <div>
-            <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#FFFFFF', marginBottom: '1.25rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Information Notice
-            </h4>
-            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-              CareerPulse is an independent job-information notice publisher. We do not charge candidates for applications. All application submissions and fee remittances are conducted directly through the respective official employer websites and authorized gateways.
+            <div style={{
+              fontSize: '0.78rem',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              color: '#0F172A',
+              marginBottom: '1.25rem',
+            }}>
+              Compliance & Notice
+            </div>
+            <p style={{
+              fontSize: '0.82rem',
+              color: '#64748B',
+              lineHeight: 1.55,
+              marginBottom: '1rem',
+            }}>
+              CareerPulse does not charge applicants. We redirect users exclusively to official government and employer recruitment systems.
             </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.82rem' }}>
+              <Link href="/privacy" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+                Privacy Policy & Candidate Rights &rarr;
+              </Link>
+              <Link href="/terms" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+                Terms of Service & Aggregation &rarr;
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Bottom copyright */}
+        {/* Bottom Copyright & Server Indicator */}
         <div style={{
-          borderTop: '1px solid var(--border-subtle)',
-          paddingTop: '2rem',
+          paddingTop: '1.75rem',
           display: 'flex',
           flexWrap: 'wrap',
-          alignItems: 'center',
           justifyContent: 'space-between',
+          alignItems: 'center',
           gap: '1rem',
-          fontSize: '0.85rem',
-          color: 'var(--text-muted)',
+          fontSize: '0.8rem',
+          color: '#64748B',
         }}>
           <div>
-            © {new Date().getFullYear()} CareerPulse. All rights reserved.
+            &copy; 2026 CareerPulse Bangladesh. Official Recruitment Repository.
           </div>
-          <div style={{ display: 'flex', gap: '1.5rem' }}>
-            <Link href="/circulars" style={{ color: 'inherit' }}>All Notices</Link>
-            <Link href="/categories" style={{ color: 'inherit' }}>Categories</Link>
-            <Link href="/organizations" style={{ color: 'inherit' }}>Organizations</Link>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span style={{
+              width: '7px',
+              height: '7px',
+              background: '#2563EB',
+              borderRadius: '0px',
+              display: 'inline-block',
+            }} />
+            <span style={{ fontWeight: 600, color: '#334155' }}>
+              Official Application Gateways Active
+            </span>
           </div>
         </div>
+
       </div>
     </footer>
   );
