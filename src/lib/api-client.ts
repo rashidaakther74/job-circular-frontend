@@ -95,7 +95,9 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
 }
 
 export const apiClient = {
-  // === PUBLIC JOBS ===
+  // ==========================================
+  // === PUBLIC JOBS & CIRCULARS ===
+  // ==========================================
   async getJobs(filters?: JobFilters, token?: string) {
     return request<ApiResponse<Job[]>>('/jobs', {
       params: filters as Record<string, any>,
@@ -113,7 +115,44 @@ export const apiClient = {
     return request<ApiResponse<Job[]>>(`/jobs/${id}/related`);
   },
 
+  // ==========================================
+  // === PUBLIC TAXONOMY (DROPDOWNS) ===
+  // ==========================================
+  async getCategories() {
+    return request<ApiResponse<Category[]>>('/categories');
+  },
+
+  async getCategoryBySlug(slug: string) {
+    return request<ApiResponse<Category>>(`/categories/${encodeURIComponent(slug)}`);
+  },
+
+  async getOrganizations(params?: { page?: number; limit?: number; search?: string }) {
+    return request<ApiResponse<Organization[]>>('/organizations', {
+      params,
+    });
+  },
+
+  async getOrganizationBySlug(slug: string) {
+    return request<ApiResponse<Organization>>(`/organizations/${encodeURIComponent(slug)}`);
+  },
+
+  async getOrganizationJobs(slug: string, params?: { page?: number; limit?: number }) {
+    return request<ApiResponse<Job[]>>(`/organizations/${encodeURIComponent(slug)}/jobs`, {
+      params,
+    });
+  },
+
+  async getEducationLevels() {
+    return request<ApiResponse<EducationLevel[]>>('/education-levels');
+  },
+
+  async getLocations() {
+    return request<ApiResponse<Location[]>>('/locations');
+  },
+
+  // ==========================================
   // === BOOKMARKS ===
+  // ==========================================
   async saveJobBookmark(jobId: string, token: string) {
     return request<ApiResponse<{ userId: string; jobId: string }>>(`/jobs/${jobId}/bookmark`, {
       method: 'POST',
@@ -135,45 +174,9 @@ export const apiClient = {
     });
   },
 
-  // === CATEGORIES ===
-  async getCategories() {
-    return request<ApiResponse<Category[]>>('/categories');
-  },
-
-  async getCategoryBySlug(slug: string) {
-    return request<ApiResponse<Category>>(`/categories/${encodeURIComponent(slug)}`);
-  },
-
-  // === ORGANIZATIONS ===
-  async getOrganizations(params?: { page?: number; limit?: number; search?: string }) {
-    return request<ApiResponse<Organization[]>>('/organizations', {
-      params,
-    });
-  },
-
-  async getOrganizationBySlug(slug: string) {
-    return request<ApiResponse<Organization>>(`/organizations/${encodeURIComponent(slug)}`);
-  },
-
-  async getOrganizationJobs(
-    slug: string,
-    params?: { page?: number; limit?: number }
-  ) {
-    return request<ApiResponse<Job[]>>(`/organizations/${encodeURIComponent(slug)}/jobs`, {
-      params,
-    });
-  },
-
-  // === EDUCATION & LOCATIONS ===
-  async getEducationLevels() {
-    return request<ApiResponse<EducationLevel[]>>('/education-levels');
-  },
-
-  async getLocations() {
-    return request<ApiResponse<Location[]>>('/locations');
-  },
-
+  // ==========================================
   // === USER APPLICATIONS (DIARY / TRACKER) ===
+  // ==========================================
   async getUserApplications(
     params?: { page?: number; limit?: number; search?: string },
     token?: string
@@ -223,7 +226,9 @@ export const apiClient = {
     });
   },
 
+  // ==========================================
   // === USER PROFILE ===
+  // ==========================================
   async getProfile(token: string) {
     return request<ApiResponse<User>>('/users/me', { token });
   },
@@ -236,7 +241,9 @@ export const apiClient = {
     });
   },
 
-  // === AUTH ===
+  // ==========================================
+  // === AUTHENTICATION & PASSWORD RESET ===
+  // ==========================================
   async login(email: string, password: string) {
     return request<ApiResponse<{ user: User; accessToken: string; refreshToken?: string }>>(
       '/auth/login',
@@ -257,6 +264,27 @@ export const apiClient = {
     );
   },
 
+  async forgotPassword(email: string) {
+    return request<ApiResponse<{ message: string }>>('/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  async verifyOtp(email: string, otp: string) {
+    return request<ApiResponse<{ message: string }>>('/auth/verify-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp }),
+    });
+  },
+
+  async resetPassword(email: string, otp: string, newPassword: string) {
+    return request<ApiResponse<{ message: string }>>('/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp, newPassword }),
+    });
+  },
+
   async getMe(token: string) {
     return request<ApiResponse<{ user: User }>>('/auth/me', { token });
   },
@@ -268,7 +296,9 @@ export const apiClient = {
     });
   },
 
-  // === ADMIN / EDITOR ===
+  // ==========================================
+  // === ADMIN: ANALYTICS & JOBS ===
+  // ==========================================
   async getAdminOverview(token: string) {
     return request<ApiResponse<AdminAnalyticsOverview>>('/admin/analytics/overview', {
       token,
@@ -332,6 +362,26 @@ export const apiClient = {
     });
   },
 
+  async addJobAttachment(jobId: string, data: { name: string; url: string; size?: number }, token: string) {
+    return request<ApiResponse<any>>(`/admin/jobs/${jobId}/attachments`, {
+      method: 'POST',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async deleteJobAttachment(jobId: string, attachmentId: string, token: string) {
+    return request<ApiResponse<{ message: string }>>(`/admin/jobs/${jobId}/attachments/${attachmentId}`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  // ==========================================
+  // === ADMIN: TAXONOMY & MASTER DATA (CRUD) ===
+  // ==========================================
+
+  // --- Categories ---
   async createCategory(data: { name: string; slug?: string; description?: string }, token: string) {
     return request<ApiResponse<Category>>('/admin/categories', {
       method: 'POST',
@@ -340,6 +390,26 @@ export const apiClient = {
     });
   },
 
+  async updateCategory(
+    id: string,
+    data: { name?: string; slug?: string; description?: string },
+    token: string
+  ) {
+    return request<ApiResponse<Category>>(`/admin/categories/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async deleteCategory(id: string, token: string) {
+    return request<ApiResponse<{ message: string; deleted?: boolean }>>(`/admin/categories/${id}`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  // --- Organizations ---
   async createOrganization(
     data: { name: string; slug?: string; description?: string; logo?: string; website?: string },
     token: string
@@ -347,6 +417,105 @@ export const apiClient = {
     return request<ApiResponse<Organization>>('/admin/organizations', {
       method: 'POST',
       body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async updateOrganization(
+    id: string,
+    data: { name?: string; slug?: string; description?: string; logo?: string; website?: string },
+    token: string
+  ) {
+    return request<ApiResponse<Organization>>(`/admin/organizations/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async deleteOrganization(id: string, token: string) {
+    return request<ApiResponse<{ message: string; deleted?: boolean }>>(`/admin/organizations/${id}`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  // --- Education Levels ---
+  async createEducationLevel(data: { name: string }, token: string) {
+    return request<ApiResponse<EducationLevel>>('/admin/education-levels', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async updateEducationLevel(id: string, data: { name: string }, token: string) {
+    return request<ApiResponse<EducationLevel>>(`/admin/education-levels/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async deleteEducationLevel(id: string, token: string) {
+    return request<ApiResponse<{ message: string; deleted?: boolean }>>(`/admin/education-levels/${id}`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  // --- Locations ---
+  async createLocation(data: { name: string }, token: string) {
+    return request<ApiResponse<Location>>('/admin/locations', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async updateLocation(id: string, data: { name: string }, token: string) {
+    return request<ApiResponse<Location>>(`/admin/locations/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+      token,
+    });
+  },
+
+  async deleteLocation(id: string, token: string) {
+    return request<ApiResponse<{ message: string; deleted?: boolean }>>(`/admin/locations/${id}`, {
+      method: 'DELETE',
+      token,
+    });
+  },
+
+  // ==========================================
+  // === ADMIN: USER MANAGEMENT ===
+  // ==========================================
+  async getAllUsers(params?: { page?: number; limit?: number; search?: string }, token?: string) {
+    return request<ApiResponse<User[]>>('/admin/users', {
+      params,
+      token,
+    });
+  },
+
+  async getUserById(id: string, token: string) {
+    return request<ApiResponse<User>>(`/admin/users/${id}`, {
+      token,
+    });
+  },
+
+  async updateUserRole(id: string, role: string, token: string) {
+    return request<ApiResponse<User>>(`/admin/users/${id}/role`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+      token,
+    });
+  },
+
+  async updateUserStatus(id: string, status: string, token: string) {
+    return request<ApiResponse<User>>(`/admin/users/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
       token,
     });
   },

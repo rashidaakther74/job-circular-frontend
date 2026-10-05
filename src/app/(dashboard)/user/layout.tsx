@@ -16,7 +16,7 @@ export default async function UserDashboardLayout({
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-main)' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#F8FAFC' }}>
       <UserHeader currentUser={currentUser} />
 
       {/* Body Grid with Sidebar */}

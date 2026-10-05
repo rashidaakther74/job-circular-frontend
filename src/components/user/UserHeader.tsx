@@ -9,8 +9,8 @@ export default function UserHeader({ currentUser }: { currentUser: UserSession }
   return (
     <header style={{
       height: '4.5rem',
-      borderBottom: '1px solid var(--border-subtle)',
-      background: 'rgba(11, 15, 25, 0.9)',
+      borderBottom: '1px solid #E2E8F0',
+      background: 'rgba(255, 255, 255, 0.95)',
       backdropFilter: 'blur(16px)',
       position: 'sticky',
       top: 0,
@@ -27,8 +27,8 @@ export default function UserHeader({ currentUser }: { currentUser: UserSession }
             <div style={{
               width: '2.25rem',
               height: '2.25rem',
-              borderRadius: 'var(--radius-md)',
-              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+              borderRadius: '0px',
+              background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -37,32 +37,32 @@ export default function UserHeader({ currentUser }: { currentUser: UserSession }
               <Briefcase size={18} />
             </div>
             <div>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 800, color: '#FFFFFF' }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 800, color: '#0F172A' }}>
                 CareerPulse
               </span>
-              <span style={{ fontSize: '0.7rem', color: '#10B981', marginLeft: '0.4rem', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.7rem', color: '#2563EB', marginLeft: '0.4rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Candidate Hub
               </span>
             </div>
           </Link>
 
-          <Link href="/circulars" className="btn btn-ghost btn-sm" id="portal-link">
+          <Link href="/circulars" className="btn btn-ghost btn-sm" id="portal-link" style={{ color: '#475569' }}>
             Browse Public Portal <ExternalLink size={13} />
           </Link>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0F172A' }}>
               {currentUser.name}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <div style={{ fontSize: '0.75rem', color: '#64748B' }}>
               {currentUser.email}
             </div>
           </div>
 
           <form action={logoutAction}>
-            <button type="submit" className="btn btn-outline btn-sm" title="Sign Out">
+            <button type="submit" className="btn btn-outline btn-sm" title="Sign Out" style={{ borderColor: '#E2E8F0', color: '#0F172A' }}>
               <LogOut size={15} />
             </button>
           </form>

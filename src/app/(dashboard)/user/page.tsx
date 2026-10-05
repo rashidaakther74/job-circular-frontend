@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { 
-  FileText, 
-  Bookmark, 
-  Calendar, 
-  CheckCircle2, 
-  Clock, 
-  ArrowRight, 
+import {
+  FileText,
+  Bookmark,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  ArrowRight,
   ExternalLink,
   Building2,
   Sparkles,
@@ -39,35 +39,69 @@ export default async function UserDashboardPage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+
       {/* Welcome Banner */}
-      <div className="glass-card" style={{
-        padding: '2rem',
-        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(99, 102, 241, 0.1) 100%)',
-        border: '1px solid rgba(16, 185, 129, 0.3)',
+      <div style={{
+        background: '#FFFFFF',
+        border: '1px solid #E2E8F0',
+        padding: '2.25rem 2.5rem',
+        boxShadow: '0 4px 20px rgba(15, 23, 42, 0.03)',
+        position: 'relative',
+        overflow: 'hidden',
       }}>
+        {/* Top Accent Strip */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '4px',
+          background: 'linear-gradient(90deg, #0F172A 0%, #2563EB 100%)',
+        }} />
+
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem' }}>
           <div>
             <div style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.35rem',
-              color: '#10B981',
-              fontSize: '0.8rem',
-              fontWeight: 700,
+              gap: '0.4rem',
+              background: '#EFF6FF',
+              border: '1px solid #DBEAFE',
+              padding: '0.3rem 0.75rem',
+              color: '#2563EB',
+              fontSize: '0.74rem',
+              fontWeight: 800,
               textTransform: 'uppercase',
-              marginBottom: '0.4rem',
+              letterSpacing: '0.06em',
+              marginBottom: '0.75rem',
             }}>
               <Sparkles size={14} /> Personal Candidate Hub
             </div>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: 800, marginBottom: '0.4rem' }}>
+            <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.4rem 0', letterSpacing: '-0.025em' }}>
               Welcome back, {user.name.split(' ')[0]}! 👋
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+            <p style={{ color: '#64748B', fontSize: '0.94rem', margin: 0, lineHeight: 1.5 }}>
               Here is your personal job application tracker, exam dates, and saved circular notices.
             </p>
           </div>
 
-          <Link href="/circulars" className="btn btn-primary">
+          <Link
+            href="/circulars"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '0.75rem 1.6rem',
+              fontSize: '0.86rem',
+              fontWeight: 700,
+              color: '#FFFFFF',
+              background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+              border: 'none',
+              textDecoration: 'none',
+              letterSpacing: '0.02em',
+              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.25)',
+            }}
+            className="hover:opacity-95 transition-opacity"
+          >
             Explore Latest Circulars
           </Link>
         </div>
@@ -76,144 +110,283 @@ export default async function UserDashboardPage() {
       {/* Metrics Counter Cards */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        gap: '1.25rem',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+        gap: '1.5rem',
       }}>
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
+        <div style={{
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          padding: '1.75rem',
+          boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
+        }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Tracked Applications</span>
-            <FileText size={18} color="#10B981" />
+            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Tracked Applications
+            </span>
+            <div style={{
+              width: '2.25rem',
+              height: '2.25rem',
+              background: '#EFF6FF',
+              border: '1px solid #DBEAFE',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#2563EB',
+            }}>
+              <FileText size={16} />
+            </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#10B981' }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
             {applications.length}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '0.45rem', fontWeight: 600 }}>
             Recorded in personal diary
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
+        <div style={{
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          padding: '1.75rem',
+          boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
+        }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Saved Bookmarks</span>
-            <Bookmark size={18} color="#6366F1" />
+            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Saved Bookmarks
+            </span>
+            <div style={{
+              width: '2.25rem',
+              height: '2.25rem',
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#0F172A',
+            }}>
+              <Bookmark size={16} />
+            </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#6366F1' }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
             {savedJobs.length}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '0.45rem', fontWeight: 600 }}>
             Active circular notices
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
+        <div style={{
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          padding: '1.75rem',
+          boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
+        }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Upcoming Exams</span>
-            <Calendar size={18} color="#F59E0B" />
+            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Upcoming Exams
+            </span>
+            <div style={{
+              width: '2.25rem',
+              height: '2.25rem',
+              background: '#FEF3C7',
+              border: '1px solid #FDE68A',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#D97706',
+            }}>
+              <Calendar size={16} />
+            </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#F59E0B' }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
             {applications.filter((a) => a.examDate).length}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '0.45rem', fontWeight: 600 }}>
             Scheduled exam dates
           </div>
         </div>
       </div>
 
       {/* Recent Tracked Applications Table / List */}
-      <div className="glass-card" style={{ padding: '1.75rem' }}>
+      <div style={{
+        background: '#FFFFFF',
+        border: '1px solid #E2E8F0',
+        padding: '2rem',
+        boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
+      }}>
         <div style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          marginBottom: '1.25rem',
-          borderBottom: '1px solid var(--border-subtle)',
-          paddingBottom: '1rem',
+          flexWrap: 'wrap',
+          gap: '1rem',
+          marginBottom: '1.5rem',
+          borderBottom: '1px solid #E2E8F0',
+          paddingBottom: '1.25rem',
         }}>
           <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0' }}>
               Recent Applications in Your Diary
             </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.825rem' }}>
+            <p style={{ color: '#64748B', fontSize: '0.84rem', margin: 0 }}>
               Keep your application tracking notes, roll numbers, and payment verification codes organized.
             </p>
           </div>
 
-          <Link href="/user/applications" className="btn btn-outline btn-sm">
-            View All Diary Entries <ArrowRight size={14} />
+          <Link
+            href="/user/applications"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              padding: '0.55rem 1rem',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              color: '#0F172A',
+              background: '#FFFFFF',
+              border: '1px solid #E2E8F0',
+              textDecoration: 'none',
+            }}
+            className="hover:border-blue-600 hover:text-blue-600 transition-colors"
+          >
+            <span>View All Diary Entries</span>
+            <ArrowRight size={14} />
           </Link>
         </div>
 
         {applications.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-            <FileText size={40} style={{ color: 'var(--text-muted)', margin: '0 auto 0.75rem auto' }} />
-            <h4 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+          <div style={{ textAlign: 'center', padding: '3.5rem 1rem' }}>
+            <div style={{
+              width: '3.5rem',
+              height: '3.5rem',
+              background: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '0 auto 1rem auto',
+              color: '#94A3B8',
+            }}>
+              <FileText size={24} />
+            </div>
+            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0F172A', marginBottom: '0.4rem' }}>
               No Tracked Applications Yet
             </h4>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
+            <p style={{ color: '#64748B', fontSize: '0.86rem', maxWidth: '440px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
               When you apply for a job on the official employer website, click "Mark as Applied" on the circular page to track it here.
             </p>
-            <Link href="/circulars" className="btn btn-primary btn-sm">
+            <Link
+              href="/circulars"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '0.65rem 1.4rem',
+                fontSize: '0.84rem',
+                fontWeight: 700,
+                color: '#FFFFFF',
+                background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                textDecoration: 'none',
+              }}
+              className="hover:opacity-95 transition-opacity"
+            >
               Browse Circulars
             </Link>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             {applications.slice(0, 3).map((app) => {
               const statusBadge = getStatusBadge(app.status);
               return (
                 <div
                   key={app.id}
                   style={{
-                    background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '1.25rem',
+                    background: '#F8FAFC',
+                    border: '1px solid #E2E8F0',
+                    padding: '1.25rem 1.5rem',
                     display: 'flex',
                     flexWrap: 'wrap',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     gap: '1rem',
                   }}
+                  className="hover:border-blue-300 transition-colors"
                 >
                   <div style={{ flex: '1 1 300px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                      <span className={`badge ${statusBadge.className}`}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                      <span className={`badge ${statusBadge.className}`} style={{ fontSize: '0.72rem', fontWeight: 700 }}>
                         {statusBadge.label}
                       </span>
                       {app.job?.organization?.name && (
-                        <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
-                          <Building2 size={12} /> {app.job.organization.name}
+                        <span style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.3rem',
+                          background: '#FFFFFF',
+                          border: '1px solid #E2E8F0',
+                          padding: '0.2rem 0.55rem',
+                          fontSize: '0.74rem',
+                          fontWeight: 600,
+                          color: '#475569',
+                        }}>
+                          <Building2 size={12} color="#2563EB" /> {app.job.organization.name}
                         </span>
                       )}
                     </div>
 
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.25rem' }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0' }}>
                       {app.job?.title || 'Job Circular Application'}
                     </h3>
 
-                    <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                      <span>Tracked: {formatDate(app.createdAt)}</span>
+                    <div style={{ fontSize: '0.8rem', color: '#64748B', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+                      <span>Tracked: <strong style={{ color: '#334155' }}>{formatDate(app.createdAt)}</strong></span>
                       {app.examDate && (
-                        <span style={{ color: '#FBBF24', fontWeight: 600 }}>
+                        <span style={{ color: '#D97706', fontWeight: 700 }}>
                           Exam: {formatDate(app.examDate)}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                     {app.job?.applicationUrl && (
                       <a
                         href={app.job.applicationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-outline btn-sm"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          padding: '0.5rem 0.85rem',
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          color: '#475569',
+                          background: '#FFFFFF',
+                          border: '1px solid #CBD5E1',
+                          textDecoration: 'none',
+                        }}
+                        className="hover:border-blue-600 hover:text-blue-600 transition-colors"
                       >
-                        Official Portal <ExternalLink size={13} />
+                        <span>Official Portal</span>
+                        <ExternalLink size={12} />
                       </a>
                     )}
                     {app.job?.slug && (
-                      <Link href={`/circulars/${app.job.slug}`} className="btn btn-primary btn-sm">
+                      <Link
+                        href={`/circulars/${app.job.slug}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          padding: '0.5rem 1rem',
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          color: '#FFFFFF',
+                          background: '#0F172A',
+                          border: 'none',
+                          textDecoration: 'none',
+                        }}
+                        className="hover:bg-blue-600 transition-colors"
+                      >
                         View Notice
                       </Link>
                     )}
@@ -229,10 +402,19 @@ export default async function UserDashboardPage() {
       {recommendedCirculars.length > 0 && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
               Recommended For You
             </h2>
-            <Link href="/circulars" style={{ color: '#10B981', fontSize: '0.875rem', fontWeight: 600 }}>
+            <Link
+              href="/circulars"
+              style={{
+                color: '#2563EB',
+                fontSize: '0.85rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+              className="hover:underline"
+            >
               Explore All →
             </Link>
           </div>

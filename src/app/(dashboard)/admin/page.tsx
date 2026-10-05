@@ -1,16 +1,11 @@
 import Link from 'next/link';
-import { 
-  FileText, 
-  Users, 
-  Eye, 
-  Download, 
-  PlusCircle, 
-  Building2, 
-  Layers, 
-  ArrowRight, 
+import {
+  FileText,
+  Users,
+  PlusCircle,
+  ArrowRight,
   ExternalLink,
   ShieldCheck,
-  Flame,
   CheckCircle2,
   Bookmark
 } from '@/components/common/Icons';
@@ -34,7 +29,7 @@ export default async function AdminDashboardPage() {
     apiClient.getAdminJobs({ limit: 10 }, token).catch(() => ({ data: [] })),
   ]);
 
-  const overview = overviewRes.data || {
+  const overview = overviewRes?.data || {
     totalJobs: 0,
     publishedJobs: 0,
     draftJobs: 0,
@@ -45,175 +40,308 @@ export default async function AdminDashboardPage() {
     totalSavedJobs: 0,
     totalOrganizations: 0,
     totalCategories: 0,
-    recentJobs: [],
-    popularJobs: [],
   };
 
-  const circulars = jobsRes.data || [];
+  const circulars = Array.isArray(jobsRes?.data) ? jobsRes.data : [];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
       {/* Welcome Banner */}
-      <div className="glass-card" style={{
-        padding: '2rem',
-        background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(16, 185, 129, 0.08) 100%)',
-        border: '1px solid rgba(245, 158, 11, 0.3)',
-      }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem' }}>
+      <div
+        style={{
+          padding: '2rem',
+          backgroundColor: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.04)',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem', position: 'relative', zIndex: 1 }}>
           <div>
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              color: '#F59E0B',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              marginBottom: '0.4rem',
-            }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                color: '#2563EB',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.04em',
+                marginBottom: '0.5rem',
+                background: '#EFF6FF',
+                padding: '0.25rem 0.65rem',
+                borderRadius: '4px',
+              }}
+            >
               <ShieldCheck size={14} /> Publisher & Admin Command Center
             </div>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: 800, marginBottom: '0.4rem' }}>
+            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.4rem 0', letterSpacing: '-0.02em' }}>
               Job Circular Publishing Operations
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-              Logged in as <strong>{user.name}</strong> ({user.role}) — Connected to live backend database.
+            <p style={{ color: '#64748B', fontSize: '0.88rem', margin: 0 }}>
+              Logged in as <strong style={{ color: '#0F172A' }}>{user?.name || 'Administrator'}</strong> ({user?.role || 'ADMIN'}) — Connected to live CareerPulse database.
             </p>
           </div>
 
-          <Link href="/admin/circulars/new" className="btn btn-primary btn-lg" style={{ gap: '0.5rem' }}>
+          <Link
+            href="/admin/circulars/new"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              padding: '0.75rem 1.4rem',
+              fontSize: '0.88rem',
+              fontWeight: 600,
+              color: '#FFFFFF',
+              background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+              border: 'none',
+              textDecoration: 'none',
+              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.28)',
+              transition: 'all 0.2s ease',
+            }}
+          >
             <PlusCircle size={18} /> Post New Circular
           </Link>
         </div>
       </div>
 
       {/* Analytics KPI Metrics */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        gap: '1.25rem',
-      }}>
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: '1.25rem',
+        }}
+      >
+        {/* Metric 1 */}
+        <div
+          style={{
+            padding: '1.5rem',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Active Published</span>
-            <FileText size={18} color="#10B981" />
+            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Active Published</span>
+            <div style={{ padding: '0.4rem', background: '#ECFDF5', borderRadius: '6px', display: 'flex' }}>
+              <FileText size={18} color="#059669" />
+            </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#10B981' }}>
-            {overview.publishedJobs}
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A' }}>
+            {(overview?.publishedJobs ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            {overview.draftJobs} drafts / {overview.closedJobs} closed
+          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
+            <span style={{ fontWeight: 600, color: '#F59E0B' }}>{overview?.draftJobs ?? 0}</span> drafts / <span style={{ fontWeight: 600, color: '#DC2626' }}>{overview?.closedJobs ?? 0}</span> closed
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
+        {/* Metric 2 */}
+        <div
+          style={{
+            padding: '1.5rem',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Total Vacancies</span>
-            <Users size={18} color="#38BDF8" />
+            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Total Vacancies</span>
+            <div style={{ padding: '0.4rem', background: '#EFF6FF', borderRadius: '6px', display: 'flex' }}>
+              <Users size={18} color="#2563EB" />
+            </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#38BDF8' }}>
-            {overview.totalVacancies.toLocaleString()}
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#2563EB' }}>
+            {(overview?.totalVacancies ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
             Across all active positions
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
+        {/* Metric 3 */}
+        <div
+          style={{
+            padding: '1.5rem',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Tracked Applications</span>
-            <CheckCircle2 size={18} color="#818CF8" />
+            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Tracked Applications</span>
+            <div style={{ padding: '0.4rem', background: '#F5F3FF', borderRadius: '6px', display: 'flex' }}>
+              <CheckCircle2 size={18} color="#7C3AED" />
+            </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#818CF8' }}>
-            {overview.totalApplications.toLocaleString()}
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A' }}>
+            {(overview?.totalApplications ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
             Candidate diary entries
           </div>
         </div>
 
-        <div className="glass-card" style={{ padding: '1.5rem' }}>
+        {/* Metric 4 */}
+        <div
+          style={{
+            padding: '1.5rem',
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
+          }}
+        >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Saved Bookmarks</span>
-            <Bookmark size={18} color="#F59E0B" />
+            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Saved Bookmarks</span>
+            <div style={{ padding: '0.4rem', background: '#FFFBEB', borderRadius: '6px', display: 'flex' }}>
+              <Bookmark size={18} color="#D97706" />
+            </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#F59E0B' }}>
-            {overview.totalSavedJobs.toLocaleString()}
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A' }}>
+            {(overview?.totalSavedJobs ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            User bookmarks
+          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
+            Candidate saved circulars
           </div>
         </div>
       </div>
 
-      {/* Published Circulars Management Table Preview */}
-      <div className="glass-card" style={{ padding: '1.75rem' }}>
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '1.25rem',
-          borderBottom: '1px solid var(--border-subtle)',
-          paddingBottom: '1rem',
-        }}>
+      {/* Published Circulars Table */}
+      <div
+        style={{
+          padding: '1.75rem',
+          backgroundColor: '#FFFFFF',
+          border: '1px solid #E2E8F0',
+          boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.04)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: '1.25rem',
+            borderBottom: '1px solid #F1F5F9',
+            paddingBottom: '1rem',
+          }}
+        >
           <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.25rem 0' }}>
               Live Published Circulars
             </h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.825rem' }}>
-              Manage, edit, or delete circular notices published on the backend API.
+            <p style={{ color: '#64748B', fontSize: '0.82rem', margin: 0 }}>
+              Manage, monitor, and inspect circular notices published on the CareerPulse platform.
             </p>
           </div>
 
-          <Link href="/admin/circulars" className="btn btn-outline btn-sm">
+          <Link
+            href="/admin/circulars"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              fontSize: '0.82rem',
+              fontWeight: 600,
+              color: '#2563EB',
+              textDecoration: 'none',
+              padding: '0.45rem 0.85rem',
+              border: '1px solid #DBEAFE',
+              backgroundColor: '#EFF6FF',
+              transition: 'background-color 0.15s ease',
+            }}
+          >
             View All Circulars <ArrowRight size={14} />
           </Link>
         </div>
 
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-strong)', color: 'var(--text-muted)' }}>
-                <th style={{ padding: '0.75rem 1rem' }}>Position / Title</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Organization</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Status</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Vacancies</th>
-                <th style={{ padding: '0.75rem 1rem' }}>Deadline</th>
-                <th style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>Action</th>
+              <tr style={{ borderBottom: '1px solid #CBD5E1', color: '#475569', backgroundColor: '#F8FAFC' }}>
+                <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Position / Title</th>
+                <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Organization</th>
+                <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Status</th>
+                <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Vacancies</th>
+                <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Deadline</th>
+                <th style={{ padding: '0.85rem 1rem', textAlign: 'right', fontWeight: 600 }}>Action</th>
               </tr>
             </thead>
             <tbody>
-              {circulars.map((circ) => {
-                const deadlineInfo = getDaysRemaining(circ.deadline);
-                return (
-                  <tr key={circ.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                    <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-primary)', maxWidth: '280px' }}>
-                      <Link href={`/circulars/${circ.slug}`} style={{ color: 'inherit' }} target="_blank">
-                        {circ.title}
-                      </Link>
-                    </td>
-                    <td style={{ padding: '1rem', color: 'var(--text-secondary)' }}>
-                      {circ.organization?.name}
-                    </td>
-                    <td style={{ padding: '1rem' }}>
-                      <span className={`badge ${circ.status === 'PUBLISHED' ? 'badge-govt' : circ.status === 'DRAFT' ? 'badge-neutral' : 'badge-urgent'}`} style={{ fontSize: '0.75rem' }}>
-                        {circ.status}
-                      </span>
-                    </td>
-                    <td style={{ padding: '1rem', fontWeight: 700, color: '#10B981' }}>
-                      {circ.vacancy ? circ.vacancy.toLocaleString() : '1+'}
-                    </td>
-                    <td style={{ padding: '1rem', color: deadlineInfo.isExpired ? '#F43F5E' : 'var(--text-secondary)' }}>
-                      {formatDate(circ.deadline)}
-                    </td>
-                    <td style={{ padding: '1rem', textAlign: 'right' }}>
-                      <Link href={`/circulars/${circ.slug}`} className="btn btn-ghost btn-sm" target="_blank">
-                        <ExternalLink size={14} /> View
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
+              {circulars.length === 0 ? (
+                <tr>
+                  <td colSpan={6} style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#94A3B8' }}>
+                    No circulars found. Create your first circular using the button above.
+                  </td>
+                </tr>
+              ) : (
+                circulars.map((circ: any) => {
+                  const deadlineInfo = getDaysRemaining(circ?.deadline);
+                  const isPublished = circ?.status === 'PUBLISHED';
+                  const isDraft = circ?.status === 'DRAFT';
+
+                  return (
+                    <tr
+                      key={circ.id}
+                      style={{
+                        borderBottom: '1px solid #F1F5F9',
+                        transition: 'background-color 0.15s ease',
+                      }}
+                    >
+                      <td style={{ padding: '0.9rem 1rem', fontWeight: 600, color: '#0F172A', maxWidth: '260px' }}>
+                        <Link
+                          href={`/circulars/${circ.slug}`}
+                          style={{ color: '#0F172A', textDecoration: 'none' }}
+                          target="_blank"
+                        >
+                          {circ.title}
+                        </Link>
+                      </td>
+                      <td style={{ padding: '0.9rem 1rem', color: '#475569' }}>
+                        {circ.organization?.name || 'N/A'}
+                      </td>
+                      <td style={{ padding: '0.9rem 1rem' }}>
+                        <span
+                          style={{
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            padding: '0.2rem 0.55rem',
+                            borderRadius: '3px',
+                            backgroundColor: isPublished ? '#ECFDF5' : isDraft ? '#F1F5F9' : '#FEF2F2',
+                            color: isPublished ? '#059669' : isDraft ? '#64748B' : '#DC2626',
+                          }}
+                        >
+                          {circ.status || 'DRAFT'}
+                        </span>
+                      </td>
+                      <td style={{ padding: '0.9rem 1rem', fontWeight: 700, color: '#2563EB' }}>
+                        {circ.vacancy ? circ.vacancy.toLocaleString() : '1+'}
+                      </td>
+                      <td style={{ padding: '0.9rem 1rem', color: deadlineInfo?.isExpired ? '#DC2626' : '#64748B' }}>
+                        {formatDate(circ.deadline)}
+                      </td>
+                      <td style={{ padding: '0.9rem 1rem', textAlign: 'right' }}>
+                        <Link
+                          href={`/circulars/${circ.slug}`}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.3rem',
+                            color: '#2563EB',
+                            textDecoration: 'none',
+                            fontWeight: 600,
+                            fontSize: '0.8rem',
+                          }}
+                          target="_blank"
+                        >
+                          <ExternalLink size={13} /> View
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
