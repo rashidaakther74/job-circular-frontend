@@ -2,6 +2,8 @@ import Navbar from '@/components/public/Navbar';
 import Footer from '@/components/public/Footer';
 import UrgentTicker from '@/components/public/UrgentTicker';
 import { getCurrentUser } from '@/lib/auth';
+import TeamSection from '@/components/home/TeamSection';
+
 
 export default async function PublicLayout({
   children,
@@ -15,6 +17,7 @@ export default async function PublicLayout({
       <UrgentTicker />
       <Navbar currentUser={currentUser} />
       <main style={{ flex: 1 }}>{children}</main>
+      <TeamSection />
       <Footer />
     </div>
   );
