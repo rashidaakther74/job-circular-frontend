@@ -11,10 +11,10 @@ import {
   Landmark,
 
   
+  Cpu,
+  Stethoscope,
 } from '@/components/common/Icons';
 import { apiClient } from '@/lib/api-client';
-import { Cpu } from 'lucide-react';
-import { Stethoscope } from 'lucide-react';
 
 export const revalidate = 0;
 

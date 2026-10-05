@@ -13,12 +13,11 @@ import {
  
   ChevronRight,
   Bell,
- 
+  TrendingUp,
+  Send,
 } from '@/components/common/Icons';
 import { apiClient } from '@/lib/api-client';
 import CircularCard from '@/components/public/CircularCard';
-import { TrendingUp } from 'lucide-react';
-import { Send } from 'lucide-react';
 
 export const revalidate = 0; // Fresh real-time data
 

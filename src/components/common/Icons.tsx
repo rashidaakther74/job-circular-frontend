@@ -53,4 +53,9 @@ export {
   Check,
   ArrowUpDown,
   Landmark,
+  TrendingUp,
+  Send,
+  SlidersHorizontal,
+  Cpu,
+  Stethoscope,
 } from 'lucide-react';
