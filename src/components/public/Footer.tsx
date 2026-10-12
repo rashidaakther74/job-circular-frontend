@@ -97,6 +97,7 @@ export default function Footer() {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.7rem', fontSize: '0.85rem' }}>
               {[
+                { name: 'About The Team', href: '/about' },
                 { name: 'Application Tracker', href: '/user' },
                 { name: 'Saved Circulars', href: '/user/bookmarks' },
                 { name: 'Recruiting Authorities', href: '/organizations' },
@@ -126,7 +127,7 @@ export default function Footer() {
               color: '#0F172A',
               marginBottom: '1.25rem',
             }}>
-              Compliance & Notice
+              Compliance & Contact
             </div>
             <p style={{
               fontSize: '0.82rem',
@@ -137,10 +138,16 @@ export default function Footer() {
               CareerPulse does not charge applicants. We redirect users exclusively to official government and employer recruitment systems.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.82rem' }}>
-              <Link href="/privacy" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+              <Link href="/about" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+                Engineering Team & Vision &rarr;
+              </Link>
+              <Link href="/team-inbox" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+                Contact Engineering Inbox &rarr;
+              </Link>
+              <Link href="/privacy" style={{ color: '#64748B', textDecoration: 'none' }}>
                 Privacy Policy & Candidate Rights &rarr;
               </Link>
-              <Link href="/terms" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
+              <Link href="/terms" style={{ color: '#64748B', textDecoration: 'none' }}>
                 Terms of Service & Aggregation &rarr;
               </Link>
             </div>
