@@ -222,7 +222,6 @@ export default function SecurityClientPage() {
                     </div>
                 )}
 
-                {/* ধাপ ১: ইমেইল দিয়ে OTP চাওয়া */}
                 {step === 'REQUEST_OTP' && (
                     <form onSubmit={handleRequestOtp}>
                         <div style={{ marginBottom: '1.25rem' }}>
@@ -238,6 +237,7 @@ export default function SecurityClientPage() {
                                 style={{
                                     width: '100%',
                                     padding: '0.75rem 0.85rem',
+                                    color: 'black',
                                     border: '1px solid #CBD5E1',
                                     fontSize: '0.875rem',
                                     outline: 'none',
