@@ -4,9 +4,10 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Briefcase, User, Mail, Lock } from '@/components/common/Icons';
+import { Eye, EyeOff } from 'lucide-react';
 import { Logo } from '@/utils/logo';
 import { apiClient } from '@/lib/api-client';
-
+import { setSessionAction } from '@/actions/authActions';
 
 type Step = 'FORM' | 'OTP';
 
@@ -16,18 +17,16 @@ export default function RegisterPage() {
   const [selectedRole, setSelectedRole] = useState<'USER' | 'PUBLISHER'>('USER');
   const [showPassword, setShowPassword] = useState(false);
 
-  // Form Fields
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [otp, setOtp] = useState('');
+  const [registrationToken, setRegistrationToken] = useState('');
 
-  // UI States
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Live Password Criteria Checker
   const passwordCriteria = {
     length: password.length >= 8,
     uppercase: /[A-Z]/.test(password),
@@ -38,7 +37,6 @@ export default function RegisterPage() {
 
   const isPasswordValid = Object.values(passwordCriteria).every(Boolean);
 
-  // Step 1: Send Verification OTP before registration
   const handleInitiateRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -51,12 +49,10 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      // Sends OTP to ensure the email is valid and reachable
-      const res = await apiClient.forgotPassword(email.trim());
+      const res = await apiClient.sendRegistrationOtp(email.trim());
       setSuccess(res?.message || `A 6-digit verification code has been sent to ${email}`);
       setStep('OTP');
     } catch (err: any) {
-      // Handles duplicate email or endpoint errors
       if (err?.message?.toLowerCase().includes('already exists') || err?.statusCode === 409) {
         setError('An account with this email address already exists. Please sign in instead.');
       } else {
@@ -67,7 +63,6 @@ export default function RegisterPage() {
     }
   };
 
-  // Step 2: Verify OTP and Complete Registration
   const handleVerifyAndRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -80,18 +75,28 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      // First verify the OTP
-      await apiClient.verifyOtp(email.trim(), otp.trim());
+      let token = registrationToken;
 
-      // If OTP is verified, register the user
-      const registerRes = await apiClient.register(name.trim(), email.trim(), password);
+      const verifyRes = await apiClient.verifyRegistrationOtp(email.trim(), otp.trim());
+      if (verifyRes?.data?.registrationToken) {
+        token = verifyRes.data.registrationToken;
+        setRegistrationToken(token);
+      }
 
-      if (registerRes) {
+      const registerRes = await apiClient.register({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+        registrationToken: token,
+      });
+
+      if (registerRes && registerRes.data?.accessToken) {
+        await setSessionAction(registerRes.data.accessToken);
         setSuccess('Account created successfully! Redirecting...');
         setTimeout(() => {
-          router.push(selectedRole === 'PUBLISHER' ? '/publisher' : '/user');
+          router.push(selectedRole === 'PUBLISHER' ? '/admin' : '/user');
           router.refresh();
-        }, 1500);
+        }, 1200);
       }
     } catch (err: any) {
       if (err?.message?.toLowerCase().includes('already exists') || err?.statusCode === 409) {
@@ -104,13 +109,12 @@ export default function RegisterPage() {
     }
   };
 
-  // Resend OTP handler
   const handleResendOtp = async () => {
     setError('');
     setSuccess('');
     setLoading(true);
     try {
-      await apiClient.forgotPassword(email.trim());
+      await apiClient.sendRegistrationOtp(email.trim());
       setSuccess('A new verification code has been resent to your email.');
     } catch (err: any) {
       setError(err?.message || 'Failed to resend code. Please try again.');
@@ -142,7 +146,6 @@ export default function RegisterPage() {
           boxSizing: 'border-box',
         }}
       >
-        {/* Brand Header */}
         <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
           <div style={{ display: 'inline-flex', justifyContent: 'center', marginBottom: '1.25rem' }}>
             <Link href="/" style={{ textDecoration: 'none' }}>
@@ -174,7 +177,6 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        {/* Role Switcher Tabs */}
         {step === 'FORM' && (
           <div
             style={{
@@ -237,7 +239,6 @@ export default function RegisterPage() {
           </div>
         )}
 
-        {/* Status Alerts (Strictly English) */}
         {error && (
           <div
             style={{
@@ -272,10 +273,8 @@ export default function RegisterPage() {
           </div>
         )}
 
-        {/* STEP 1: Registration Form with Interactive Checklist */}
         {step === 'FORM' && (
           <form onSubmit={handleInitiateRegister}>
-            {/* Full Name */}
             <div style={{ marginBottom: '1.2rem' }}>
               <label
                 style={{
@@ -322,7 +321,6 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {/* Email Address */}
             <div style={{ marginBottom: '1.2rem' }}>
               <label
                 style={{
@@ -369,7 +367,6 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {/* Password with Eye Toggle */}
             <div style={{ marginBottom: '0.75rem' }}>
               <label
                 style={{
@@ -430,22 +427,11 @@ export default function RegisterPage() {
                   }}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? (
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
-                  ) : (
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  )}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
 
-            {/* Standard Interactive Password Requirements Checklist */}
             <div
               style={{
                 backgroundColor: '#F8FAFC',
@@ -484,7 +470,6 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading || !isPasswordValid}
@@ -509,7 +494,6 @@ export default function RegisterPage() {
           </form>
         )}
 
-        {/* STEP 2: OTP Verification & Finalizing Account Creation */}
         {step === 'OTP' && (
           <form onSubmit={handleVerifyAndRegister}>
             <div style={{ marginBottom: '1.25rem' }}>
@@ -621,7 +605,6 @@ export default function RegisterPage() {
           </form>
         )}
 
-        {/* Footer */}
         <div
           style={{
             textAlign: 'center',

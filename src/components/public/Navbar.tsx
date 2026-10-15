@@ -1,23 +1,61 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Search,
   Bookmark,
-  User,
   Shield,
   Menu,
   X,
 } from '@/components/common/Icons';
+import {
+  ChevronDown,
+  LogOut,
+  LayoutDashboard,
+} from 'lucide-react';
 import { UserSession } from '@/lib/auth';
 import { Logo } from '@/utils/logo';
 import UrgentTicker from './UrgentTicker';
+import { logoutAction } from '@/actions/authActions';
 
 export default function Navbar({ currentUser }: { currentUser?: UserSession | null }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setUserDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await logoutAction();
+    } catch (err) {
+      console.error('Logout error:', err);
+    } finally {
+      setUserDropdownOpen(false);
+      window.location.reload();
+    }
+  };
+
+  const dashboardHref =
+    currentUser?.role === 'ADMIN' || currentUser?.role === 'PUBLISHER'
+      ? '/admin'
+      : '/user';
+
+  const dashboardLabel =
+    currentUser?.role === 'ADMIN' || currentUser?.role === 'PUBLISHER'
+      ? 'Admin Dashboard'
+      : 'Candidate Dashboard';
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -29,28 +67,26 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
 
   return (
     <>
-      <header
+      <div
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
-          right: 0,
           width: '100%',
-          zIndex: 999,
+          zIndex: 9999,
           background: '#FFFFFF',
-          margin: 0,
-          padding: 0,
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
-        {/* Top Ticker */}
         <UrgentTicker />
 
-        {/* Main Navbar */}
-        <div
+        <header
           style={{
             background: '#FFFFFF',
             borderBottom: '1px solid #E2E8F0',
-            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
+            boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
+            width: '100%',
           }}
         >
           <div
@@ -59,7 +95,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
               alignItems: 'center',
               justifyContent: 'space-between',
               height: '4.5rem',
-              maxWidth: '1200px',
+              maxWidth: '1240px',
               margin: '0 auto',
               padding: '0 1.25rem',
             }}
@@ -76,7 +112,6 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
               <Logo />
             </Link>
 
-            {/* Desktop Navigation Links */}
             <nav
               style={{
                 display: 'none',
@@ -115,7 +150,6 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
               })}
             </nav>
 
-            {/* Right Buttons */}
             <div
               style={{
                 display: 'flex',
@@ -123,47 +157,187 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                 gap: '0.75rem',
               }}
             >
-              {currentUser ? (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                  {(currentUser.role === 'ADMIN' || currentUser.role === 'PUBLISHER') && (
-                    <Link
-                      href="/admin"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.4rem',
-                        border: '1px solid #E2E8F0',
-                        color: '#0F172A',
-                        padding: '0.45rem 0.85rem',
-                        borderRadius: '6px',
-                        fontSize: '0.825rem',
-                        fontWeight: 600,
-                        textDecoration: 'none',
-                        background: '#FFFFFF',
-                      }}
-                    >
-                      <Shield size={14} style={{ color: '#2563EB' }} /> Admin
-                    </Link>
-                  )}
+              <Link
+                href="/circulars"
+                style={{
+                  display: 'none',
+                  alignItems: 'center',
+                  gap: '0.45rem',
+                  color: '#475569',
+                  fontSize: '0.825rem',
+                  fontWeight: 500,
+                  background: '#F8FAFC',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: '6px',
+                  padding: '0.45rem 0.85rem',
+                  textDecoration: 'none',
+                }}
+                id="quick-search-btn"
+              >
+                <Search size={14} style={{ color: '#2563EB' }} />
+                <span>Search</span>
+                <kbd
+                  style={{
+                    fontSize: '0.68rem',
+                    background: '#E2E8F0',
+                    padding: '1px 5px',
+                    borderRadius: '4px',
+                    color: '#334155',
+                    marginLeft: '0.2rem',
+                  }}
+                >
+                  ⌘K
+                </kbd>
+              </Link>
 
-                  <Link
-                    href="/user"
+              {currentUser ? (
+                <div style={{ position: 'relative' }} ref={dropdownRef}>
+                  <button
+                    type="button"
+                    onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.4rem',
-                      color: '#FFFFFF',
-                      padding: '0.5rem 1.05rem',
-                      borderRadius: '0px',
-                      fontSize: '0.825rem',
-                      fontWeight: 600,
-                      textDecoration: 'none',
-                      background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
-                      boxShadow: '0 3px 10px rgba(37, 99, 235, 0.25)',
+                      gap: '0.6rem',
+                      padding: '0.4rem 0.75rem 0.4rem 0.5rem',
+                      background: '#F8FAFC',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '999px',
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease',
                     }}
                   >
-                    <User size={14} /> {currentUser.name.split(' ')[0]}
-                  </Link>
+                    <div
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                        color: '#FFFFFF',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontWeight: 700,
+                        fontSize: '0.8rem',
+                      }}
+                    >
+                      {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
+                    </div>
+
+                    <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
+                      <span style={{ fontSize: '0.825rem', fontWeight: 700, color: '#0F172A', lineHeight: 1.2 }}>
+                        {currentUser.name?.split(' ')[0] || 'Account'}
+                      </span>
+                      <span style={{ fontSize: '0.68rem', fontWeight: 600, color: '#2563EB' }}>
+                        {currentUser.role || 'Member'}
+                      </span>
+                    </div>
+
+                    <ChevronDown size={14} style={{ color: '#64748B', marginLeft: '0.2rem' }} />
+                  </button>
+
+                  {userDropdownOpen && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        right: 0,
+                        top: 'calc(100% + 0.6rem)',
+                        width: '230px',
+                        background: '#FFFFFF',
+                        borderRadius: '12px',
+                        border: '1px solid #E2E8F0',
+                        boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05)',
+                        padding: '0.5rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.25rem',
+                        zIndex: 1000,
+                      }}
+                    >
+                      <div
+                        style={{
+                          padding: '0.6rem 0.75rem',
+                          borderBottom: '1px solid #F1F5F9',
+                          marginBottom: '0.25rem',
+                        }}
+                      >
+                        <div style={{ fontSize: '0.825rem', fontWeight: 700, color: '#0F172A' }}>
+                          {currentUser.name}
+                        </div>
+                        <div style={{ fontSize: '0.72rem', color: '#64748B', wordBreak: 'break-all' }}>
+                          {currentUser.email || 'Authorized Account'}
+                        </div>
+                      </div>
+
+                      <Link
+                        href={dashboardHref}
+                        onClick={() => setUserDropdownOpen(false)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.6rem',
+                          padding: '0.55rem 0.75rem',
+                          fontSize: '0.825rem',
+                          fontWeight: 600,
+                          color: '#0F172A',
+                          textDecoration: 'none',
+                          borderRadius: '8px',
+                          background: '#EFF6FF',
+                        }}
+                      >
+                        {currentUser.role === 'ADMIN' || currentUser.role === 'PUBLISHER' ? (
+                          <Shield size={15} color="#2563EB" />
+                        ) : (
+                          <LayoutDashboard size={15} color="#2563EB" />
+                        )}
+                        <span>{dashboardLabel}</span>
+                      </Link>
+
+                      <Link
+                        href="/user/bookmarks"
+                        onClick={() => setUserDropdownOpen(false)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.6rem',
+                          padding: '0.55rem 0.75rem',
+                          fontSize: '0.825rem',
+                          fontWeight: 500,
+                          color: '#334155',
+                          textDecoration: 'none',
+                          borderRadius: '8px',
+                        }}
+                      >
+                        <Bookmark size={15} color="#64748B" />
+                        <span>Saved Notices</span>
+                      </Link>
+
+                      <div style={{ height: '1px', background: '#F1F5F9', margin: '0.25rem 0' }} />
+
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        style={{
+                          width: '100%',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.6rem',
+                          padding: '0.55rem 0.75rem',
+                          fontSize: '0.825rem',
+                          fontWeight: 600,
+                          color: '#DC2626',
+                          background: 'transparent',
+                          border: 'none',
+                          borderRadius: '8px',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                        }}
+                      >
+                        <LogOut size={15} color="#DC2626" />
+                        <span>Sign Out</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <Link
@@ -208,9 +382,8 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
               </button>
             </div>
           </div>
-        </div>
+        </header>
 
-        {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div
             style={{
@@ -245,6 +418,52 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                 </Link>
               );
             })}
+
+            {currentUser && (
+              <div style={{ borderTop: '1px solid #E2E8F0', marginTop: '0.5rem', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <Link
+                  href={dashboardHref}
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    color: '#2563EB',
+                    textDecoration: 'none',
+                    padding: '0.5rem 0.75rem',
+                    fontSize: '0.875rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  {currentUser.role === 'ADMIN' || currentUser.role === 'PUBLISHER' ? (
+                    <Shield size={15} />
+                  ) : (
+                    <LayoutDashboard size={15} />
+                  )}
+                  {dashboardLabel}
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    color: '#DC2626',
+                    background: 'transparent',
+                    border: 'none',
+                    padding: '0.5rem 0.75rem',
+                    fontSize: '0.875rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                  }}
+                >
+                  <LogOut size={15} /> Sign Out
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -256,11 +475,13 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
             .mobile-menu-btn {
               display: none !important;
             }
+            #quick-search-btn {
+              display: inline-flex !important;
+            }
           }
         `}</style>
-      </header>
+      </div>
 
-      {/* Spacer ta ekdom eksathe fit korar jonno */}
       <div style={{ height: '7rem', width: '100%' }} />
     </>
   );

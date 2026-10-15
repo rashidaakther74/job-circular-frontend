@@ -254,12 +254,40 @@ export const apiClient = {
     );
   },
 
-  async register(name: string, email: string, password: string) {
+  async sendRegistrationOtp(email: string) {
+    return request<ApiResponse<{ message: string }>>('/auth/send-registration-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  async verifyRegistrationOtp(email: string, otp: string) {
+    return request<ApiResponse<{ verified: boolean; registrationToken: string }>>(
+      '/auth/verify-registration-otp',
+      {
+        method: 'POST',
+        body: JSON.stringify({ email, otp }),
+      }
+    );
+  },
+
+  async register(
+    data:
+      | { name: string; email: string; password: string; registrationToken?: string }
+      | string,
+    emailArg?: string,
+    passwordArg?: string
+  ) {
+    const payload =
+      typeof data === 'string'
+        ? { name: data, email: emailArg, password: passwordArg }
+        : data;
+
     return request<ApiResponse<{ user: User; accessToken: string; refreshToken?: string }>>(
       '/auth/register',
       {
         method: 'POST',
-        body: JSON.stringify({ name, email, password }),
+        body: JSON.stringify(payload),
       }
     );
   },

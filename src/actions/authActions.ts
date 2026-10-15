@@ -1,6 +1,5 @@
 'use server';
 
-import { redirect } from 'next/navigation';
 import { setSessionCookie, clearSessionCookie, getAccessToken } from '@/lib/auth';
 import { apiClient } from '@/lib/api-client';
 
@@ -29,6 +28,11 @@ export async function loginAction(formData: FormData) {
   }
 }
 
+export async function setSessionAction(token: string) {
+  await setSessionCookie(token);
+  return { success: true };
+}
+
 export async function quickDemoLoginAction(role: 'ADMIN' | 'PUBLISHER' | 'USER') {
   try {
     let email = '';
@@ -48,7 +52,6 @@ export async function quickDemoLoginAction(role: 'ADMIN' | 'PUBLISHER' | 'USER')
       name = 'Rahim Ahmed (Candidate)';
     }
 
-    // Try logging in first
     try {
       const loginRes = await apiClient.login(email, password);
       if (loginRes.success && loginRes.data?.accessToken) {
@@ -57,7 +60,6 @@ export async function quickDemoLoginAction(role: 'ADMIN' | 'PUBLISHER' | 'USER')
         return { success: true, redirectTo: targetPath };
       }
     } catch {
-      // If user doesn't exist yet, automatically register and login
       if (role !== 'ADMIN') {
         try {
           const regRes = await apiClient.register(name, email, password);
@@ -67,12 +69,10 @@ export async function quickDemoLoginAction(role: 'ADMIN' | 'PUBLISHER' | 'USER')
             return { success: true, redirectTo: targetPath };
           }
         } catch {
-          // fallback
         }
       }
     }
 
-    // Fallback login as admin if needed
     const fallbackRes = await apiClient.login('admin@jobcircular.gov.bd', 'AdminPassword123!');
     if (fallbackRes.success && fallbackRes.data?.accessToken) {
       await setSessionCookie(fallbackRes.data.accessToken);
@@ -110,14 +110,17 @@ export async function registerAction(formData: FormData) {
 }
 
 export async function logoutAction() {
-  const token = await getAccessToken();
-  if (token) {
-    try {
-      await apiClient.logout(token);
-    } catch {
-      // Ignore API logout errors and clear cookie
+  try {
+    const token = await getAccessToken();
+    if (token) {
+      try {
+        await apiClient.logout(token);
+      } catch {
+      }
     }
+  } catch {
+  } finally {
+    await clearSessionCookie();
   }
-  await clearSessionCookie();
-  redirect('/');
+  return { success: true };
 }
