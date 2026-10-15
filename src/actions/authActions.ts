@@ -122,5 +122,4 @@ export async function logoutAction() {
   } finally {
     await clearSessionCookie();
   }
-  return { success: true };
 }
