@@ -63,7 +63,7 @@ export default async function CircularDetailPage({
   const officialNoticeUrl = officialAttachment?.url || circular.officialUrl || undefined;
 
   return (
-    <div style={{ padding: '2.5rem 0 5rem 0' }}>
+    <div className="circular-detail-page" style={{ padding: '2.5rem 0 5rem 0' }}>
       <div className="container">
         {/* Breadcrumbs */}
         <div style={{
@@ -73,7 +73,7 @@ export default async function CircularDetailPage({
           fontSize: '0.85rem',
           color: 'var(--text-muted)',
           marginBottom: '1.5rem',
-        }}>
+        }} className="circular-detail-breadcrumbs">
           <Link href="/" style={{ color: 'inherit' }}>Home</Link>
           <span>/</span>
           <Link href="/circulars" style={{ color: 'inherit' }}>Circulars</Link>
@@ -92,7 +92,7 @@ export default async function CircularDetailPage({
         {/* Main Grid: Details on Left (2/3), Action Bar on Right (1/3) */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1fr) 360px',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(300px, 360px)',
           gap: '2.5rem',
           alignItems: 'start',
         }} className="details-layout">

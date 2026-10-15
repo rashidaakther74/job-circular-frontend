@@ -10,7 +10,7 @@ export default function AdminHeader({ currentUser }: { currentUser: UserSession 
     <header style={{
       height: '4.5rem',
       borderBottom: '1px solid var(--border-subtle)',
-      background: 'rgba(11, 15, 25, 0.9)',
+      background: 'var(--bg-card)',
       backdropFilter: 'blur(16px)',
       position: 'sticky',
       top: 0,
@@ -37,7 +37,7 @@ export default function AdminHeader({ currentUser }: { currentUser: UserSession 
               <Shield size={18} />
             </div>
             <div>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 800, color: '#FFFFFF' }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 CareerPulse
               </span>
               <span style={{ fontSize: '0.7rem', color: '#F59E0B', marginLeft: '0.4rem', fontWeight: 700 }}>

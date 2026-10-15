@@ -30,7 +30,7 @@ export default async function UserBookmarksPage() {
         justifyContent: 'space-between',
         gap: '1rem',
         paddingBottom: '1.25rem',
-        borderBottom: '1px solid #E2E8F0',
+        borderBottom: '1px solid var(--border-subtle)',
       }}>
         <div>
           <div style={{
@@ -43,10 +43,10 @@ export default async function UserBookmarksPage() {
           }}>
             Saved Notices
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0F172A', margin: 0, letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.02em' }}>
             Saved Circulars & Bookmarks
           </h1>
-          <p style={{ color: '#64748B', fontSize: '0.88rem', margin: '0.3rem 0 0 0' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: '0.3rem 0 0 0' }}>
             Notices you saved to apply or review before the deadline closes.
           </p>
         </div>
@@ -76,8 +76,8 @@ export default async function UserBookmarksPage() {
       {bookmarks.length === 0 ? (
         /* Clean Minimal Empty State */
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: '12px',
           padding: '4rem 2rem',
           textAlign: 'center',
@@ -86,7 +86,7 @@ export default async function UserBookmarksPage() {
           <div style={{
             width: '3.5rem',
             height: '3.5rem',
-            background: '#EFF6FF',
+            background: 'var(--secondary-light)',
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
@@ -96,10 +96,10 @@ export default async function UserBookmarksPage() {
           }}>
             <Bookmark size={26} />
           </div>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.5rem 0' }}>
             No Saved Circulars
           </h3>
-          <p style={{ color: '#64748B', fontSize: '0.9rem', maxWidth: '420px', margin: '0 auto 1.75rem auto', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', maxWidth: '420px', margin: '0 auto 1.75rem auto', lineHeight: 1.6 }}>
             Click the bookmark ribbon icon on any circular notice across the portal to save it to your candidate dashboard.
           </p>
           <Link

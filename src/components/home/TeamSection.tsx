@@ -9,9 +9,9 @@ import { teamMembers } from '@/data/Team';
 export default function TeamSection() {
     return (
         <section style={{
-            background: '#FFFFFF',
-            borderTop: '1px solid #E2E8F0',
-            borderBottom: '1px solid #E2E8F0',
+            background: 'var(--bg-card)',
+            borderTop: '1px solid var(--border-subtle)',
+            borderBottom: '1px solid var(--border-subtle)',
             padding: '5.5rem 1.25rem',
         }}>
             <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
@@ -22,8 +22,8 @@ export default function TeamSection() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '0.45rem',
-                        background: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        background: 'var(--bg-subtle)',
+                        border: '1px solid var(--border-subtle)',
                         padding: '0.35rem 0.85rem',
                         marginBottom: '1rem',
                     }}>
@@ -31,7 +31,7 @@ export default function TeamSection() {
                         <span style={{
                             fontSize: '0.74rem',
                             fontWeight: 800,
-                            color: '#0F172A',
+                            color: 'var(--text-primary)',
                             textTransform: 'uppercase',
                             letterSpacing: '0.08em',
                         }}>
@@ -42,7 +42,7 @@ export default function TeamSection() {
                     <h2 style={{
                         fontSize: '2.1rem',
                         fontWeight: 800,
-                        color: '#0F172A',
+                        color: 'var(--text-primary)',
                         letterSpacing: '-0.025em',
                         margin: '0 0 0.65rem 0',
                     }}>
@@ -50,7 +50,7 @@ export default function TeamSection() {
                     </h2>
 
                     <p style={{
-                        color: '#64748B',
+                        color: 'var(--text-secondary)',
                         fontSize: '0.92rem',
                         lineHeight: 1.6,
                         margin: 0,
@@ -70,8 +70,8 @@ export default function TeamSection() {
                         <div
                             key={member.id}
                             style={{
-                                background: '#FFFFFF',
-                                border: '1px solid #E2E8F0',
+                                background: 'var(--bg-card)',
+                                border: '1px solid var(--border-subtle)',
                                 borderRadius: '0px',
                                 position: 'relative',
                                 display: 'flex',
@@ -95,8 +95,8 @@ export default function TeamSection() {
                                     width: '210px',
                                     height: '210px',
                                     margin: '0 auto 1.75rem auto',
-                                    background: '#F8FAFC',
-                                    border: '1px solid #E2E8F0',
+                                    background: 'var(--bg-subtle)',
+                                    border: '1px solid var(--border-subtle)',
                                     padding: '6px',
                                     position: 'relative',
                                     display: 'flex',
@@ -132,7 +132,7 @@ export default function TeamSection() {
                                             }}>
                                                 {member.name.slice(0, 2).toUpperCase()}
                                             </div>
-                                            <span style={{ fontSize: '0.72rem', color: '#94A3B8', fontWeight: 600 }}>
+                                            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                                                 Photo Placeholder
                                             </span>
                                         </div>
@@ -143,7 +143,7 @@ export default function TeamSection() {
                                 <h3 style={{
                                     fontSize: '1.25rem',
                                     fontWeight: 800,
-                                    color: '#0F172A',
+                                    color: 'var(--text-primary)',
                                     letterSpacing: '-0.02em',
                                     margin: '0 0 0.45rem 0',
                                 }}>
@@ -154,7 +154,7 @@ export default function TeamSection() {
                                 <div style={{ marginBottom: '1.2rem' }}>
                                     <span style={{
                                         display: 'inline-block',
-                                        background: '#EFF6FF',
+                                        background: 'var(--secondary-light)',
                                         border: '1px solid #DBEAFE',
                                         color: '#1D4ED8',
                                         fontSize: '0.72rem',
@@ -170,7 +170,7 @@ export default function TeamSection() {
                                 {/* Focus Scope */}
                                 <p style={{
                                     fontSize: '0.84rem',
-                                    color: '#64748B',
+                                    color: 'var(--text-secondary)',
                                     lineHeight: 1.6,
                                     margin: 0,
                                     minHeight: '2.8rem',
@@ -181,8 +181,8 @@ export default function TeamSection() {
 
                             {/* Social Action Footer */}
                             <div style={{
-                                background: '#F8FAFC',
-                                borderTop: '1px solid #F1F5F9',
+                                background: 'var(--bg-subtle)',
+                                borderTop: '1px solid var(--border-subtle)',
                                 padding: '1rem 1.5rem',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -197,12 +197,12 @@ export default function TeamSection() {
                                         style={{
                                             width: '2.25rem',
                                             height: '2.25rem',
-                                            background: '#FFFFFF',
-                                            border: '1px solid #E2E8F0',
+                                            background: 'var(--bg-card)',
+                                            border: '1px solid var(--border-subtle)',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            color: '#0F172A',
+                                            color: 'var(--text-primary)',
                                             textDecoration: 'none',
                                         }}
                                         className="hover:border-blue-600 hover:text-blue-600 transition-colors"
@@ -219,12 +219,12 @@ export default function TeamSection() {
                                         style={{
                                             width: '2.25rem',
                                             height: '2.25rem',
-                                            background: '#FFFFFF',
-                                            border: '1px solid #E2E8F0',
+                                            background: 'var(--bg-card)',
+                                            border: '1px solid var(--border-subtle)',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            color: '#0F172A',
+                                            color: 'var(--text-primary)',
                                             textDecoration: 'none',
                                         }}
                                         className="hover:border-blue-600 hover:text-blue-600 transition-colors"
@@ -240,8 +240,8 @@ export default function TeamSection() {
 
                 {/* Unified Team Contact Bar */}
                 <div style={{
-                    background: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-subtle)',
                     padding: '1.75rem 2rem',
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -262,10 +262,10 @@ export default function TeamSection() {
                             <Mail size={16} />
                         </div>
                         <div>
-                            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0F172A' }}>
+                            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                                 Need to reach the engineering team?
                             </div>
-                            <div style={{ fontSize: '0.78rem', color: '#64748B' }}>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                                 For bug reports, technical inquiries, or official collaboration.
                             </div>
                         </div>

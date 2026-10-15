@@ -24,8 +24,8 @@ export default function UserSidebar() {
 
   return (
     <aside style={{
-      background: '#FFFFFF',
-      border: '1px solid #E2E8F0',
+      background: 'var(--bg-card)',
+      border: '1px solid var(--border-subtle)',
       padding: '1.25rem',
       height: 'fit-content',
       position: 'sticky',
@@ -36,7 +36,7 @@ export default function UserSidebar() {
         fontSize: '0.74rem',
         fontWeight: 800,
         textTransform: 'uppercase',
-        color: '#64748B',
+        color: 'var(--text-secondary)',
         padding: '0.5rem 0.75rem',
         letterSpacing: '0.06em',
       }}>
@@ -74,7 +74,7 @@ export default function UserSidebar() {
       </nav>
 
       <div style={{
-        borderTop: '1px solid #E2E8F0',
+        borderTop: '1px solid var(--border-subtle)',
         paddingTop: '1rem',
         marginTop: '1.5rem',
       }}>

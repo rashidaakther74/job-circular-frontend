@@ -1,14 +1,14 @@
 import Link from 'next/link';
-import { Users, ArrowRight } from 'lucide-react';
+import { Users, ArrowRight } from '@/components/common/Icons';
 import { teamMembers } from '@/data/Team';
 
 export default function TeamTeaser() {
     return (
         <section
             style={{
-                background: '#F8FAFC',
-                borderTop: '1px solid #E2E8F0',
-                borderBottom: '1px solid #E2E8F0',
+                background: 'var(--bg-subtle)',
+                borderTop: '1px solid var(--border-subtle)',
+                borderBottom: '1px solid var(--border-subtle)',
                 padding: '3rem 1.25rem',
             }}
         >
@@ -56,10 +56,10 @@ export default function TeamTeaser() {
                     </div>
 
                     <div>
-                        <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.25rem 0' }}>
+                        <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
                             Built & Maintained by a 3-Member Engineering Team
                         </h4>
-                        <p style={{ fontSize: '0.82rem', color: '#64748B', margin: 0 }}>
+                        <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0 }}>
                             Learn more about the vision, architecture, and creators behind CareerPulse.
                         </p>
                     </div>
@@ -72,9 +72,9 @@ export default function TeamTeaser() {
                         alignItems: 'center',
                         gap: '0.45rem',
                         padding: '0.65rem 1.35rem',
-                        background: '#FFFFFF',
-                        border: '1px solid #CBD5E1',
-                        color: '#0F172A',
+                        background: 'var(--bg-card)',
+                        border: '1px solid var(--border-strong)',
+                        color: 'var(--text-primary)',
                         fontSize: '0.85rem',
                         fontWeight: 700,
                         textDecoration: 'none',

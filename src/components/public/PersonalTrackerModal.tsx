@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { CheckCircle2, Calendar, FileText, X, Sparkles, ExternalLink } from '@/components/common/Icons';
+import { useEffect, useState } from 'react';
+import { Briefcase, CheckCircle2, FileText, X, Sparkles, ExternalLink } from '@/components/common/Icons';
 import { markAsAppliedAction } from '@/actions/trackerActions';
 import confetti from 'canvas-confetti';
 
@@ -24,6 +24,23 @@ export default function PersonalTrackerModal({
   const [examDate, setExamDate] = useState('');
   const [admitCardUrl, setAdmitCardUrl] = useState('');
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !loading) setIsOpen(false);
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, loading]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -37,33 +54,41 @@ export default function PersonalTrackerModal({
     formData.append('examDate', examDate);
     formData.append('admitCardUrl', admitCardUrl);
 
-    const res = await markAsAppliedAction(formData);
-    setLoading(false);
+    try {
+      const res = await markAsAppliedAction(formData);
 
-    if (res.success) {
-      setSuccess(true);
-      if (typeof window !== 'undefined') {
+      if (res.success) {
+        setSuccess(true);
         confetti({
           particleCount: 50,
           spread: 60,
           origin: { y: 0.7 },
         });
+        setTimeout(() => {
+          setIsOpen(false);
+          setSuccess(false);
+        }, 2000);
+      } else {
+        setErrorMessage(res.error || 'Failed to save application');
       }
-      setTimeout(() => {
-        setIsOpen(false);
-        setSuccess(false);
-      }, 2000);
-    } else {
-      setErrorMessage(res.error || 'Failed to save application');
+    } catch (error) {
+      console.error('Failed to save application tracker entry:', error);
+      setErrorMessage('Could not save your tracker entry. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <>
       <button
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setErrorMessage('');
+          setIsOpen(true);
+        }}
         className="btn btn-secondary btn-lg"
         style={{ width: '100%', gap: '0.6rem' }}
+        aria-haspopup="dialog"
       >
         <CheckCircle2 size={19} /> Mark as Applied (Personal Tracker)
       </button>
@@ -83,27 +108,42 @@ export default function PersonalTrackerModal({
           alignItems: 'center',
           justifyContent: 'center',
           padding: '1rem',
-        }}>
-          <div className="glass-card animate-fade-in" style={{
+        }}
+          className="modal-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !loading) setIsOpen(false);
+          }}
+        >
+          <div style={{
             width: '100%',
-            maxWidth: '520px',
-            padding: '2rem',
+            maxWidth: '600px',
             position: 'relative',
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-strong)',
-          }}>
+            borderRadius: 'var(--radius-xl)',
+            overflowY: 'auto',
+            maxHeight: 'min(90dvh, 820px)',
+          }}
+            className="glass-card animate-fade-in tracker-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tracker-modal-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
             {/* Close button */}
             <button
               onClick={() => setIsOpen(false)}
+              disabled={loading}
               className="btn btn-ghost btn-sm"
-              style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', padding: '0.4rem' }}
+              style={{ position: 'absolute', top: '1rem', right: '1rem', padding: '0.4rem', zIndex: 1 }}
               aria-label="Close modal"
+              title="Close tracker"
             >
               <X size={20} />
             </button>
 
             {success ? (
-              <div style={{ textAlign: 'center', padding: '2rem 0' }}>
+              <div style={{ textAlign: 'center', padding: '3rem 1.5rem' }}>
                 <div style={{
                   width: '3.5rem',
                   height: '3.5rem',
@@ -117,7 +157,7 @@ export default function PersonalTrackerModal({
                 }}>
                   <Sparkles size={32} />
                 </div>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#10B981' }}>
+                <h3 id="tracker-modal-title" style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#10B981' }}>
                   Saved to Your Application Diary!
                 </h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
@@ -125,8 +165,8 @@ export default function PersonalTrackerModal({
                 </p>
               </div>
             ) : (
-              <div>
-                <div style={{ marginBottom: '1.5rem' }}>
+              <div className="tracker-modal__content">
+                <div style={{ marginBottom: '1.25rem', paddingRight: '2.5rem' }}>
                   <div style={{
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -139,13 +179,27 @@ export default function PersonalTrackerModal({
                   }}>
                     <FileText size={14} /> Candidate Tracker & Diary
                   </div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  <h3 id="tracker-modal-title" style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                     Track Application Submission
                   </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                    Record your application tracking details for <strong>{circularTitle}</strong>
-                  </p>
                 </div>
+
+                <div className="tracker-modal__job-summary">
+                  <div className="tracker-modal__job-icon"><Briefcase size={19} /></div>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="tracker-modal__eyebrow">Tracking circular</div>
+                    <div className="tracker-modal__job-title">{circularTitle}</div>
+                    {applicationLink && (
+                      <a href={applicationLink} target="_blank" rel="noopener noreferrer" className="tracker-modal__portal-link">
+                        Open application portal <ExternalLink size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <p className="tracker-modal__hint">
+                  Save your application status and reminders here. This personal tracker does not submit an application for you.
+                </p>
 
                 {errorMessage && (
                   <div style={{
@@ -161,8 +215,8 @@ export default function PersonalTrackerModal({
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  <div className="form-group">
+                <form onSubmit={handleSubmit} className="tracker-modal__form">
+                  <div className="form-group tracker-modal__field--wide">
                     <label className="form-label">Application Status</label>
                     <select
                       value={status}
@@ -199,7 +253,7 @@ export default function PersonalTrackerModal({
                     />
                   </div>
 
-                  <div className="form-group">
+                  <div className="form-group tracker-modal__field--wide">
                     <label className="form-label">Admit Card or Portal Link</label>
                     <input
                       type="url"
@@ -221,10 +275,11 @@ export default function PersonalTrackerModal({
                     />
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+                  <div className="tracker-modal__actions">
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}
+                      disabled={loading}
                       className="btn btn-outline"
                       style={{ flex: 1 }}
                     >

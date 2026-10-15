@@ -11,9 +11,9 @@ import {
     Lock,
     Building,
     Calendar,
-    CheckCircle2
+    CheckCircle2,
+    Camera
 } from '@/components/common/Icons';
-import { Camera } from 'lucide-react';
 
 interface ProfileFormProps {
     initialUser: {
@@ -79,7 +79,7 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                 justifyContent: 'space-between',
                 gap: '1rem',
                 paddingBottom: '1.25rem',
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid var(--border-subtle)',
             }}>
                 <div>
                     <div style={{
@@ -92,10 +92,10 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                     }}>
                         Account & Identity
                     </div>
-                    <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0F172A', margin: 0, letterSpacing: '-0.02em' }}>
+                    <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.02em' }}>
                         Candidate Profile
                     </h1>
-                    <p style={{ color: '#64748B', fontSize: '0.88rem', margin: '0.25rem 0 0 0' }}>
+                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: '0.25rem 0 0 0' }}>
                         Keep your credentials synchronized for rapid circular application forms.
                     </p>
                 </div>
@@ -130,8 +130,8 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
 
                     {/* Personal Info Box */}
                     <div style={{
-                        background: '#FFFFFF',
-                        border: '1px solid #E2E8F0',
+                        background: 'var(--bg-card)',
+                        border: '1px solid var(--border-subtle)',
                         borderRadius: '10px',
                         padding: '1.75rem',
                         boxShadow: '0 1px 3px rgba(0, 0, 0, 0.03)',
@@ -141,7 +141,7 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                 width: '1.85rem',
                                 height: '1.85rem',
                                 borderRadius: '6px',
-                                background: '#EFF6FF',
+                                background: 'var(--secondary-light)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -150,7 +150,7 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                 <User size={15} />
                             </div>
                             <div>
-                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                                     Personal Information
                                 </h3>
                             </div>
@@ -158,7 +158,7 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
 
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.1rem' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     Full Name *
                                 </label>
                                 <input
@@ -170,16 +170,16 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '6px',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                     }}
                                 />
                             </div>
 
                             <div>
-                                <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.74rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     <span>Email Address</span>
                                     <Lock size={11} title="Locked for security" />
                                 </label>
@@ -192,17 +192,17 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #E2E8F0',
+                                        border: '1px solid var(--border-subtle)',
                                         borderRadius: '6px',
-                                        color: '#64748B',
-                                        background: '#F8FAFC',
+                                        color: 'var(--text-secondary)',
+                                        background: 'var(--bg-subtle)',
                                         cursor: 'not-allowed',
                                     }}
                                 />
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     Phone Number
                                 </label>
                                 <input
@@ -214,16 +214,16 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '6px',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                     }}
                                 />
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     Present Location
                                 </label>
                                 <input
@@ -235,9 +235,9 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '6px',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                     }}
                                 />
@@ -247,8 +247,8 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
 
                     {/* Academic Credentials Box */}
                     <div style={{
-                        background: '#FFFFFF',
-                        border: '1px solid #E2E8F0',
+                        background: 'var(--bg-card)',
+                        border: '1px solid var(--border-subtle)',
                         borderRadius: '10px',
                         padding: '1.75rem',
                         boxShadow: '0 1px 3px rgba(0, 0, 0, 0.03)',
@@ -258,7 +258,7 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                 width: '1.85rem',
                                 height: '1.85rem',
                                 borderRadius: '6px',
-                                background: '#EFF6FF',
+                                background: 'var(--secondary-light)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -267,10 +267,10 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                 <GraduationCap size={16} />
                             </div>
                             <div>
-                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                                     Academic Credentials
                                 </h3>
-                                <span style={{ fontSize: '0.74rem', color: '#64748B' }}>
+                                <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
                                     Standard format for BPSC, Bank, and Teletalk circulars
                                 </span>
                             </div>
@@ -278,7 +278,7 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
 
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.1rem' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     Highest Degree
                                 </label>
                                 <input
@@ -289,16 +289,16 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '6px',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                     }}
                                 />
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     University / Board
                                 </label>
                                 <input
@@ -309,16 +309,16 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '6px',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                     }}
                                 />
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     CGPA / Division
                                 </label>
                                 <input
@@ -329,16 +329,16 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '6px',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                     }}
                                 />
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                                     Passing Year
                                 </label>
                                 <input
@@ -349,9 +349,9 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                                         width: '100%',
                                         padding: '0.65rem 0.85rem',
                                         fontSize: '0.88rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '6px',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                     }}
                                 />
@@ -386,8 +386,8 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
 
                 {/* ডান পাশের কার্ড (Profile Photo & Status) */}
                 <div style={{
-                    background: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border-subtle)',
                     borderRadius: '10px',
                     padding: '2rem 1.5rem',
                     textAlign: 'center',
@@ -451,10 +451,10 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
                         </button>
                     </div>
 
-                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.2rem 0' }}>
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.2rem 0' }}>
                         {name || 'Candidate Name'}
                     </h3>
-                    <div style={{ fontSize: '0.82rem', color: '#64748B', marginBottom: '1rem' }}>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
                         {email}
                     </div>
 
@@ -477,29 +477,29 @@ export default function ProfileForm({ initialUser }: ProfileFormProps) {
 
                     {/* Account Role Read-Only Box */}
                     <div style={{
-                        background: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        background: 'var(--bg-subtle)',
+                        border: '1px solid var(--border-subtle)',
                         borderRadius: '6px',
                         padding: '0.85rem',
                         textAlign: 'left',
                         marginBottom: '1.25rem',
                     }}>
-                        <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             System Account Role
                         </div>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0F172A', marginTop: '0.2rem' }}>
+                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.2rem' }}>
                             {role}
                         </div>
                     </div>
 
                     <div style={{
                         fontSize: '0.78rem',
-                        color: '#64748B',
+                        color: 'var(--text-secondary)',
                         textAlign: 'left',
                         lineHeight: 1.5,
                         padding: '0.85rem',
                         borderRadius: '6px',
-                        background: '#EFF6FF',
+                        background: 'var(--secondary-light)',
                         border: '1px solid #DBEAFE',
                     }}>
                         <strong style={{ color: '#1E40AF', display: 'block', marginBottom: '0.2rem' }}>Application Notice:</strong>

@@ -48,7 +48,7 @@ export default async function CircularsPage({
   const educations = educationsRes.data || [];
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh', padding: '2.5rem 0 5rem 0' }}>
+    <div className="circulars-page" style={{ background: 'var(--bg-main)', minHeight: '100vh', padding: '2.5rem 0 5rem 0' }}>
       <div style={{ maxWidth: '1360px', margin: '0 auto', padding: '0 1.25rem' }}>
 
         {/* Header Title Bar */}
@@ -59,8 +59,9 @@ export default async function CircularsPage({
           justifyContent: 'space-between',
           gap: '1.25rem',
           marginBottom: '2rem',
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: '1rem',
           padding: '1.5rem 2rem',
           boxShadow: '0 2px 10px rgba(0, 0, 0, 0.02)',
         }}>
@@ -81,11 +82,11 @@ export default async function CircularsPage({
                 Recruitment Directory
               </span>
             </div>
-            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', margin: 0 }}>
+            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.025em', margin: 0 }}>
               All Job Circulars & Notices
             </h1>
-            <p style={{ color: '#64748B', fontSize: '0.85rem', marginTop: '0.35rem' }}>
-              Showing <strong style={{ color: '#0F172A' }}>{circulars.length}</strong> verified recruitment notice{circulars.length === 1 ? '' : 's'}
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '0.35rem' }}>
+              Showing <strong style={{ color: 'var(--text-primary)' }}>{circulars.length}</strong> verified recruitment notice{circulars.length === 1 ? '' : 's'}
               {search && ` matching "${search}"`}
               {category && ` in category "${category}"`}
               {location && ` in "${location}"`}
@@ -102,9 +103,9 @@ export default async function CircularsPage({
                 padding: '0.55rem 1rem',
                 fontSize: '0.825rem',
                 fontWeight: 600,
-                color: '#0F172A',
-                background: '#FFFFFF',
-                border: '1px solid #CBD5E1',
+                color: 'var(--text-primary)',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border-strong)',
                 textDecoration: 'none',
                 transition: 'all 0.15s ease',
               }}
@@ -115,16 +116,16 @@ export default async function CircularsPage({
         </div>
 
         {/* Main Content Layout (Filter: 240px কমপ্যাক্ট, Circulars: 1fr সর্বোচ্চ বড়) */}
-        <div style={{
+        <div className="circulars-layout" style={{
           display: 'grid',
-          gridTemplateColumns: '240px 1fr',
           gap: '1.75rem',
           alignItems: 'start',
         }}>
           {/* Compact Filter Sidebar */}
           <aside style={{
-            background: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
+            borderRadius: '1rem',
             padding: '1.25rem',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.02)',
             position: 'sticky',
@@ -135,7 +136,7 @@ export default async function CircularsPage({
               alignItems: 'center',
               justifyContent: 'space-between',
               marginBottom: '1.2rem',
-              borderBottom: '1px solid #E2E8F0',
+              borderBottom: '1px solid var(--border-subtle)',
               paddingBottom: '0.75rem',
             }}>
               <div style={{
@@ -144,13 +145,13 @@ export default async function CircularsPage({
                 gap: '0.45rem',
                 fontWeight: 800,
                 fontSize: '0.88rem',
-                color: '#0F172A',
+                color: 'var(--text-primary)',
                 letterSpacing: '-0.01em',
               }}>
                 <SlidersHorizontal size={15} style={{ color: '#2563EB' }} />
                 <span>Filters</span>
               </div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, background: '#F1F5F9', color: '#475569', padding: '1px 5px' }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, background: 'var(--bg-subtle)', color: 'var(--text-secondary)', padding: '1px 5px' }}>
                 Refine
               </span>
             </div>
@@ -158,11 +159,11 @@ export default async function CircularsPage({
             <form method="GET" action="/circulars">
               {/* Keyword Search */}
               <div style={{ marginBottom: '1rem' }}>
-                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: '#334155', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                   Search Keyword
                 </label>
                 <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                  <span style={{ position: 'absolute', left: '0.75rem', color: '#94A3B8', display: 'flex', pointerEvents: 'none' }}>
+                  <span style={{ position: 'absolute', left: '0.75rem', color: 'var(--text-muted)', display: 'flex', pointerEvents: 'none' }}>
                     <Search size={14} />
                   </span>
                   <input
@@ -173,11 +174,11 @@ export default async function CircularsPage({
                     style={{
                       width: '100%',
                       padding: '0.55rem 0.75rem 0.55rem 2.1rem',
-                      border: '1px solid #CBD5E1',
+                      border: '1px solid var(--border-strong)',
                       fontSize: '0.82rem',
-                      color: '#0F172A',
+                      color: 'var(--text-primary)',
                       outline: 'none',
-                      background: '#FFFFFF',
+                      background: 'var(--bg-card)',
                       borderRadius: '0px',
                     }}
                   />
@@ -186,7 +187,7 @@ export default async function CircularsPage({
 
               {/* Category */}
               <div style={{ marginBottom: '1rem' }}>
-                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: '#334155', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                   Job Category
                 </label>
                 <select
@@ -195,11 +196,11 @@ export default async function CircularsPage({
                   style={{
                     width: '100%',
                     padding: '0.55rem 0.75rem',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.82rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     borderRadius: '0px',
                     cursor: 'pointer',
                   }}
@@ -215,7 +216,7 @@ export default async function CircularsPage({
 
               {/* Location */}
               <div style={{ marginBottom: '1rem' }}>
-                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: '#334155', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                   Location / District
                 </label>
                 <select
@@ -224,11 +225,11 @@ export default async function CircularsPage({
                   style={{
                     width: '100%',
                     padding: '0.55rem 0.75rem',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.82rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     borderRadius: '0px',
                     cursor: 'pointer',
                   }}
@@ -244,7 +245,7 @@ export default async function CircularsPage({
 
               {/* Education Level */}
               <div style={{ marginBottom: '1rem' }}>
-                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: '#334155', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                   Qualification
                 </label>
                 <select
@@ -253,11 +254,11 @@ export default async function CircularsPage({
                   style={{
                     width: '100%',
                     padding: '0.55rem 0.75rem',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.82rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     borderRadius: '0px',
                     cursor: 'pointer',
                   }}
@@ -273,7 +274,7 @@ export default async function CircularsPage({
 
               {/* Sort Order */}
               <div style={{ marginBottom: '1.25rem' }}>
-                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: '#334155', marginBottom: '0.35rem' }}>
+                <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                   Sort Order
                 </label>
                 <select
@@ -282,11 +283,11 @@ export default async function CircularsPage({
                   style={{
                     width: '100%',
                     padding: '0.55rem 0.75rem',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.82rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     borderRadius: '0px',
                     cursor: 'pointer',
                   }}
@@ -327,8 +328,9 @@ export default async function CircularsPage({
           <main style={{ minWidth: 0, width: '100%' }}>
             {circulars.length === 0 ? (
               <div style={{
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: '1rem',
                 padding: '4.5rem 2rem',
                 textAlign: 'center',
                 boxShadow: '0 2px 10px rgba(0, 0, 0, 0.02)',
@@ -337,19 +339,19 @@ export default async function CircularsPage({
                   width: '3.5rem',
                   height: '3.5rem',
                   margin: '0 auto 1.25rem auto',
-                  background: '#F8FAFC',
-                  border: '1px solid #E2E8F0',
+                  background: 'var(--bg-subtle)',
+                  border: '1px solid var(--border-subtle)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#64748B',
+                  color: 'var(--text-secondary)',
                 }}>
                   <Search size={26} />
                 </div>
-                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', marginBottom: '0.4rem' }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
                   No Circulars Found
                 </h3>
-                <p style={{ color: '#64748B', fontSize: '0.875rem', maxWidth: '420px', margin: '0 auto 1.75rem auto', lineHeight: 1.5 }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', maxWidth: '420px', margin: '0 auto 1.75rem auto', lineHeight: 1.5 }}>
                   No active job notices matched your selected filter criteria. Try adjusting your search query or clear existing filters.
                 </p>
                 <Link
@@ -372,9 +374,8 @@ export default async function CircularsPage({
                 </Link>
               </div>
             ) : (
-              <div style={{
+              <div className="circulars-results-grid" style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
                 gap: '1.25rem',
                 width: '100%',
               }}>

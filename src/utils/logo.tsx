@@ -39,7 +39,7 @@ export function Logo() {
                         fontSize: '1.15rem',
                         fontWeight: 800,
                         letterSpacing: '-0.03em',
-                        color: '#0F172A',
+                        color: 'var(--text-primary)',
                     }}
                 >
                     Career
@@ -59,7 +59,7 @@ export function Logo() {
                         fontSize: '9px',
                         fontWeight: 700,
                         letterSpacing: '0.08em',
-                        color: '#64748B',
+                        color: 'var(--text-secondary)',
                         textTransform: 'uppercase',
                         marginTop: '2px',
                     }}

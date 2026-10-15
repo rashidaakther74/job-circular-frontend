@@ -53,9 +53,9 @@ export default function SecurityAndPrivacyPage() {
             {/* ১. প্রিমিয়াম হেডার কার্ড */}
             <div
                 style={{
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     borderRadius: '16px',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--border-subtle)',
                     padding: '2rem 2.25rem',
                     boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
                     display: 'flex',
@@ -73,7 +73,7 @@ export default function SecurityAndPrivacyPage() {
                             letterSpacing: '0.08em',
                             textTransform: 'uppercase',
                             color: '#2563EB',
-                            background: '#EFF6FF',
+                            background: 'var(--secondary-light)',
                             padding: '0.3rem 0.75rem',
                             borderRadius: '6px',
                             display: 'inline-block',
@@ -81,10 +81,10 @@ export default function SecurityAndPrivacyPage() {
                     >
                         System Protection
                     </span>
-                    <h1 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A', margin: '0.6rem 0 0.35rem 0' }}>
+                    <h1 style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.6rem 0 0.35rem 0' }}>
                         Security & Privacy
                     </h1>
-                    <p style={{ fontSize: '0.9rem', color: '#64748B', margin: 0 }}>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
                         Manage administrative credentials, active browser sessions, and system privacy policies.
                     </p>
                 </div>
@@ -140,9 +140,9 @@ export default function SecurityAndPrivacyPage() {
                 {/* পাসওয়ার্ড চেঞ্জ কার্ড */}
                 <div
                     style={{
-                        background: '#FFFFFF',
+                        background: 'var(--bg-card)',
                         borderRadius: '16px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--border-subtle)',
                         padding: '2rem',
                         boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
                         display: 'flex',
@@ -156,7 +156,7 @@ export default function SecurityAndPrivacyPage() {
                                 width: '38px',
                                 height: '38px',
                                 borderRadius: '10px',
-                                background: '#EFF6FF',
+                                background: 'var(--secondary-light)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -166,10 +166,10 @@ export default function SecurityAndPrivacyPage() {
                             <KeyRound size={20} />
                         </div>
                         <div>
-                            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                                 Update Password
                             </h2>
-                            <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '2px 0 0 0' }}>
+                            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
                                 Ensure your admin account uses a strong, unique password.
                             </p>
                         </div>
@@ -177,7 +177,7 @@ export default function SecurityAndPrivacyPage() {
 
                     <form onSubmit={handlePasswordUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
                         <div>
-                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#334155', marginBottom: '0.4rem' }}>
+                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
                                 Current Password
                             </label>
                             <input
@@ -189,10 +189,10 @@ export default function SecurityAndPrivacyPage() {
                                 style={{
                                     width: '100%',
                                     padding: '0.65rem 0.85rem',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--border-strong)',
                                     borderRadius: '8px',
                                     fontSize: '0.88rem',
-                                    color: '#0F172A',
+                                    color: 'var(--text-primary)',
                                     outline: 'none',
                                     boxSizing: 'border-box',
                                 }}
@@ -200,7 +200,7 @@ export default function SecurityAndPrivacyPage() {
                         </div>
 
                         <div>
-                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#334155', marginBottom: '0.4rem' }}>
+                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
                                 New Password
                             </label>
                             <input
@@ -212,10 +212,10 @@ export default function SecurityAndPrivacyPage() {
                                 style={{
                                     width: '100%',
                                     padding: '0.65rem 0.85rem',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--border-strong)',
                                     borderRadius: '8px',
                                     fontSize: '0.88rem',
-                                    color: '#0F172A',
+                                    color: 'var(--text-primary)',
                                     outline: 'none',
                                     boxSizing: 'border-box',
                                 }}
@@ -223,7 +223,7 @@ export default function SecurityAndPrivacyPage() {
                         </div>
 
                         <div>
-                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#334155', marginBottom: '0.4rem' }}>
+                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
                                 Confirm New Password
                             </label>
                             <input
@@ -235,10 +235,10 @@ export default function SecurityAndPrivacyPage() {
                                 style={{
                                     width: '100%',
                                     padding: '0.65rem 0.85rem',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--border-strong)',
                                     borderRadius: '8px',
                                     fontSize: '0.88rem',
-                                    color: '#0F172A',
+                                    color: 'var(--text-primary)',
                                     outline: 'none',
                                     boxSizing: 'border-box',
                                 }}
@@ -271,19 +271,19 @@ export default function SecurityAndPrivacyPage() {
                     {/* টু-ফ্যাক্টর অথেন্টিকেশন কার্ড */}
                     <div
                         style={{
-                            background: '#FFFFFF',
+                            background: 'var(--bg-card)',
                             borderRadius: '16px',
-                            border: '1px solid #E2E8F0',
+                            border: '1px solid var(--border-subtle)',
                             padding: '1.75rem',
                             boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
                         }}
                     >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <div>
-                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                                     Two-Factor Authentication (2FA)
                                 </h3>
-                                <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '4px 0 0 0' }}>
+                                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
                                     Require security code verification on each administrative sign-in.
                                 </p>
                             </div>
@@ -309,19 +309,19 @@ export default function SecurityAndPrivacyPage() {
                     {/* অ্যাক্টিভ সেশন কার্ড */}
                     <div
                         style={{
-                            background: '#FFFFFF',
+                            background: 'var(--bg-card)',
                             borderRadius: '16px',
-                            border: '1px solid #E2E8F0',
+                            border: '1px solid var(--border-subtle)',
                             padding: '1.75rem',
                             boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
                         }}
                     >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
                             <div>
-                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                                     Active Sessions
                                 </h3>
-                                <p style={{ fontSize: '0.82rem', color: '#64748B', margin: '3px 0 0 0' }}>
+                                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '3px 0 0 0' }}>
                                     Devices currently authorized with valid JWT tokens.
                                 </p>
                             </div>
@@ -355,18 +355,18 @@ export default function SecurityAndPrivacyPage() {
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
                                     padding: '0.85rem 1rem',
-                                    background: '#F8FAFC',
+                                    background: 'var(--bg-subtle)',
                                     borderRadius: '10px',
-                                    border: '1px solid #E2E8F0',
+                                    border: '1px solid var(--border-subtle)',
                                 }}
                             >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                                     <Laptop size={18} color="#2563EB" />
                                     <div>
-                                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0F172A' }}>
+                                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                                             Chrome on Windows (Current)
                                         </div>
-                                        <div style={{ fontSize: '0.75rem', color: '#64748B' }}>
+                                        <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                                             IP: 127.0.0.1 • Active right now
                                         </div>
                                     </div>
@@ -392,16 +392,16 @@ export default function SecurityAndPrivacyPage() {
             {/* ৩. সাম্প্রতিক সিকিউরিটি অডিট হিস্টোরি */}
             <div
                 style={{
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     borderRadius: '16px',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--border-subtle)',
                     padding: '2rem',
                     boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
                 }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem' }}>
                     <History size={18} color="#64748B" />
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                         Recent Administrative Audit Trail
                     </h3>
                 </div>
@@ -420,14 +420,14 @@ export default function SecurityAndPrivacyPage() {
                                 alignItems: 'center',
                                 padding: '0.85rem 1.25rem',
                                 background: '#FAFAFC',
-                                border: '1px solid #F1F5F9',
+                                border: '1px solid var(--border-subtle)',
                                 borderRadius: '10px',
                                 fontSize: '0.84rem',
                             }}
                         >
-                            <span style={{ color: '#334155', fontWeight: 500 }}>{item.event}</span>
+                            <span style={{ color: 'var(--text-secondary)', fontWeight: 500 }}>{item.event}</span>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                                <span style={{ color: '#94A3B8', fontSize: '0.78rem' }}>{item.time}</span>
+                                <span style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>{item.time}</span>
                                 <span
                                     style={{
                                         fontSize: '0.72rem',

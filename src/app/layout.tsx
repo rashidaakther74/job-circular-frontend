@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
+import ThemeToggle from '@/components/common/ThemeToggle';
 
 export const metadata: Metadata = {
   title: 'CareerPulse | Verified Job Circulars & Career Notice Portal',
@@ -23,8 +24,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+  const theme = localStorage.getItem('careerpulse-theme');
+  if (theme === 'light' || theme === 'dark') {
+    document.documentElement.dataset.theme = theme;
+  }
+} catch (error) {
+  console.error('Unable to restore the saved color theme:', error);
+}`,
+          }}
+        />
+      </head>
+      <body>
+        {children}
+        <ThemeToggle />
+      </body>
     </html>
   );
 }
