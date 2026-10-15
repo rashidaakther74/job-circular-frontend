@@ -3,14 +3,9 @@ import {
   Briefcase,
   ArrowRight,
   Layers,
-  Building2,
   GraduationCap,
   ShieldCheck,
-  Sparkles,
-  
   Landmark,
-
-  
   Cpu,
   Stethoscope,
 } from '@/components/common/Icons';
@@ -23,21 +18,21 @@ function getCategoryMeta(slug: string, name: string) {
   const s = slug.toLowerCase() + ' ' + name.toLowerCase();
 
   if (s.includes('bank') || s.includes('finance') || s.includes('account')) {
-    return { icon: Landmark, sector: 'Banking & Finance', tagColor: '#2563EB' };
+    return { icon: Landmark, sector: 'Banking & Finance' };
   }
   if (s.includes('govt') || s.includes('ministry') || s.includes('bcs') || s.includes('commission')) {
-    return { icon: ShieldCheck, sector: 'Public Sector', tagColor: '#0F172A' };
+    return { icon: ShieldCheck, sector: 'Public Sector' };
   }
   if (s.includes('it') || s.includes('software') || s.includes('tech') || s.includes('engineer')) {
-    return { icon: Cpu, sector: 'IT & Engineering', tagColor: '#2563EB' };
+    return { icon: Cpu, sector: 'IT & Engineering' };
   }
   if (s.includes('education') || s.includes('teacher') || s.includes('school') || s.includes('college')) {
-    return { icon: GraduationCap, sector: 'Education & Training', tagColor: '#475569' };
+    return { icon: GraduationCap, sector: 'Education & Training' };
   }
   if (s.includes('health') || s.includes('medical') || s.includes('doctor') || s.includes('pharma')) {
-    return { icon: Stethoscope, sector: 'Healthcare & Medical', tagColor: '#2563EB' };
+    return { icon: Stethoscope, sector: 'Healthcare & Medical' };
   }
-  return { icon: Briefcase, sector: 'Corporate & Services', tagColor: '#475569' };
+  return { icon: Briefcase, sector: 'Corporate & Services' };
 }
 
 export default async function CategoriesPage() {
@@ -48,32 +43,34 @@ export default async function CategoriesPage() {
   const totalNotices = categories.reduce((acc, cat) => acc + (cat._count?.jobs ?? 0), 0);
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh', padding: '3rem 0 6rem 0' }}>
+    <div className="categories-page" style={{ background: 'var(--bg-main)', minHeight: '100vh', padding: '3rem 0 6rem 0' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.25rem' }}>
 
         {/* Top Header & Live Metric Counters */}
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: 'var(--radius-xl)',
           padding: '2.5rem 2rem',
           marginBottom: '2.5rem',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.02)',
+          boxShadow: 'var(--shadow-md)',
         }}>
           <div style={{ maxWidth: '780px', margin: '0 auto', textAlign: 'center' }}>
             <div style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.45rem',
-              background: '#F1F5F9',
+              background: 'var(--bg-subtle)',
               padding: '0.35rem 0.85rem',
               marginBottom: '1rem',
-              border: '1px solid #E2E8F0',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: 'var(--radius-full)',
             }}>
-              <Layers size={14} style={{ color: '#2563EB' }} />
+              <Layers size={14} style={{ color: 'var(--secondary)' }} />
               <span style={{
                 fontSize: '0.74rem',
                 fontWeight: 800,
-                color: '#0F172A',
+                color: 'var(--text-primary)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
               }}>
@@ -82,9 +79,9 @@ export default async function CategoriesPage() {
             </div>
 
             <h1 style={{
-              fontSize: '2.2rem',
+              fontSize: 'clamp(1.8rem, 4vw, 2.2rem)',
               fontWeight: 800,
-              color: '#0F172A',
+              color: 'var(--text-primary)',
               letterSpacing: '-0.03em',
               margin: '0 0 0.75rem 0',
               lineHeight: 1.2,
@@ -93,7 +90,7 @@ export default async function CategoriesPage() {
             </h1>
 
             <p style={{
-              color: '#64748B',
+              color: 'var(--text-secondary)',
               fontSize: '0.95rem',
               lineHeight: 1.6,
               margin: '0 auto 2rem auto',
@@ -106,32 +103,32 @@ export default async function CategoriesPage() {
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
               gap: '1rem',
-              borderTop: '1px solid #F1F5F9',
+              borderTop: '1px solid var(--border-subtle)',
               paddingTop: '1.75rem',
-            }}>
+            }} className="categories-stats">
               <div style={{ textAlign: 'center' }}>
-                <span style={{ display: 'block', fontSize: '1.5rem', fontWeight: 800, color: '#0F172A' }}>
+                <span style={{ display: 'block', fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   {categories.length}
                 </span>
-                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Active Categories
                 </span>
               </div>
 
-              <div style={{ textAlign: 'center', borderLeft: '1px solid #F1F5F9', borderRight: '1px solid #F1F5F9' }}>
-                <span style={{ display: 'block', fontSize: '1.5rem', fontWeight: 800, color: '#2563EB' }}>
+              <div style={{ textAlign: 'center', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
+                <span style={{ display: 'block', fontSize: '1.5rem', fontWeight: 800, color: 'var(--primary)' }}>
                   {totalNotices}
                 </span>
-                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Live Vacancies
                 </span>
               </div>
 
               <div style={{ textAlign: 'center' }}>
-                <span style={{ display: 'block', fontSize: '1.5rem', fontWeight: 800, color: '#0F172A' }}>
+                <span style={{ display: 'block', fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   100%
                 </span>
-                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Verified Circulars
                 </span>
               </div>
@@ -142,9 +139,9 @@ export default async function CategoriesPage() {
         {/* Categories Directory Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))',
-          gap: '1.35rem',
-        }}>
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
+          gap: '1.25rem',
+        }} className="categories-grid">
           {categories.map((cat) => {
             const count = cat._count?.jobs ?? 0;
             const meta = getCategoryMeta(cat.slug, cat.name);
@@ -156,19 +153,20 @@ export default async function CategoriesPage() {
                 key={cat.id}
                 href={`/circulars?category=${cat.slug}`}
                 style={{
-                  background: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
                   padding: '1.75rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   textDecoration: 'none',
-                  borderRadius: '0px',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
+                  borderRadius: 'var(--radius-lg)',
+                  boxShadow: 'var(--shadow-sm)',
                   position: 'relative',
                   overflow: 'hidden',
+                  transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
                 }}
-                className="group transition-all duration-200 hover:-translate-y-1 hover:border-blue-600 hover:shadow-xl"
+                className="category-directory-card group"
               >
                 {/* Active Indicator Top Stripe */}
                 <div style={{
@@ -177,7 +175,7 @@ export default async function CategoriesPage() {
                   left: 0,
                   right: 0,
                   height: '3px',
-                  background: hasActiveJobs ? 'linear-gradient(90deg, #0F172A, #2563EB)' : '#E2E8F0',
+                  background: hasActiveJobs ? 'linear-gradient(90deg, var(--primary), var(--secondary))' : 'var(--border-subtle)',
                 }} />
 
                 <div>
@@ -192,14 +190,15 @@ export default async function CategoriesPage() {
                       width: '3.25rem',
                       height: '3.25rem',
                       background: hasActiveJobs
-                        ? 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)'
-                        : '#F1F5F9',
+                        ? 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)'
+                        : 'var(--bg-subtle)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: hasActiveJobs ? '#FFFFFF' : '#64748B',
-                      boxShadow: hasActiveJobs ? '0 4px 14px rgba(37, 99, 235, 0.25)' : 'none',
-                      borderRadius: '0px',
+                      color: hasActiveJobs ? '#FFFFFF' : 'var(--text-muted)',
+                      boxShadow: hasActiveJobs ? 'var(--shadow-sm)' : 'none',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: 'var(--radius-md)',
                     }}>
                       <IconComponent size={22} />
                     </div>
@@ -208,23 +207,24 @@ export default async function CategoriesPage() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      background: hasActiveJobs ? '#EFF6FF' : '#F8FAFC',
-                      border: `1px solid ${hasActiveJobs ? '#BFDBFE' : '#E2E8F0'}`,
+                      background: hasActiveJobs ? 'var(--primary-light)' : 'var(--bg-subtle)',
+                      border: `1px solid var(${hasActiveJobs ? '--border-primary' : '--border-subtle'})`,
                       padding: '0.3rem 0.65rem',
+                      borderRadius: 'var(--radius-full)',
                     }}>
                       {hasActiveJobs && (
                         <span style={{
                           width: '6px',
                           height: '6px',
                           borderRadius: '50%',
-                          background: '#2563EB',
+                          background: 'var(--primary)',
                           display: 'inline-block',
                         }} />
                       )}
                       <span style={{
                         fontSize: '0.74rem',
                         fontWeight: 700,
-                        color: hasActiveJobs ? '#1E40AF' : '#64748B',
+                        color: hasActiveJobs ? 'var(--primary)' : 'var(--text-muted)',
                       }}>
                         {count} {count === 1 ? 'Notice' : 'Notices'}
                       </span>
@@ -238,7 +238,7 @@ export default async function CategoriesPage() {
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.06em',
-                    color: '#64748B',
+                    color: 'var(--text-secondary)',
                     marginBottom: '0.35rem',
                   }}>
                     {meta.sector}
@@ -248,7 +248,7 @@ export default async function CategoriesPage() {
                   <h2 style={{
                     fontSize: '1.2rem',
                     fontWeight: 800,
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     letterSpacing: '-0.02em',
                     margin: '0 0 0.5rem 0',
                     lineHeight: 1.3,
@@ -259,7 +259,7 @@ export default async function CategoriesPage() {
                   {/* Description */}
                   <p style={{
                     fontSize: '0.86rem',
-                    color: '#64748B',
+                    color: 'var(--text-secondary)',
                     lineHeight: 1.55,
                     margin: '0 0 1.5rem 0',
                   }}>
@@ -269,7 +269,7 @@ export default async function CategoriesPage() {
 
                 {/* Footer Action Row */}
                 <div style={{
-                  borderTop: '1px solid #F1F5F9',
+                  borderTop: '1px solid var(--border-subtle)',
                   paddingTop: '0.9rem',
                   display: 'flex',
                   alignItems: 'center',
@@ -278,13 +278,13 @@ export default async function CategoriesPage() {
                   <span style={{
                     fontSize: '0.78rem',
                     fontWeight: 600,
-                    color: '#94A3B8',
+                    color: 'var(--text-muted)',
                   }}>
                     CareerPulse Verified
                   </span>
 
                   <span style={{
-                    color: '#2563EB',
+                    color: 'var(--primary)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.35rem',

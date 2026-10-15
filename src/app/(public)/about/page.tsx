@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Mail, ShieldCheck, Terminal, Layers, ExternalLink } from 'lucide-react';
+import { Mail, ShieldCheck, Terminal, Layers, ExternalLink } from '@/components/common/Icons';
 import { SiGithub } from 'react-icons/si';
 import { LiaLinkedin } from 'react-icons/lia';
 import { teamMembers } from '@/data/Team';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
     return (
-        <div style={{ background: '#FFFFFF', minHeight: '100vh', width: '100%' }}>
+        <div style={{ background: 'var(--bg-card)', minHeight: '100vh', width: '100%' }}>
             {/* ১. এক্সিকিউটিভ হিরো সেকশন */}
             <section
                 style={{
@@ -58,7 +58,7 @@ export default function AboutPage() {
                     <p
                         style={{
                             fontSize: '1.05rem',
-                            color: '#94A3B8',
+                            color: 'var(--text-muted)',
                             lineHeight: 1.7,
                             maxWidth: '680px',
                             margin: '0 auto',
@@ -78,7 +78,7 @@ export default function AboutPage() {
                             marginTop: '2.5rem',
                             paddingTop: '2rem',
                             borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                            color: '#64748B',
+                            color: 'var(--text-secondary)',
                             fontSize: '0.8rem',
                             fontWeight: 600,
                             textTransform: 'uppercase',
@@ -107,14 +107,14 @@ export default function AboutPage() {
                         style={{
                             fontSize: '1.9rem',
                             fontWeight: 900,
-                            color: '#0F172A',
+                            color: 'var(--text-primary)',
                             letterSpacing: '-0.025em',
                             margin: '0 0 0.5rem 0',
                         }}
                     >
                         The Primary Developers
                     </h2>
-                    <p style={{ fontSize: '0.92rem', color: '#64748B', margin: 0 }}>
+                    <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: 0 }}>
                         The three engineering minds responsible for system deployment, UI/UX integrity, and reliable data channels.
                     </p>
                 </div>
@@ -130,8 +130,8 @@ export default function AboutPage() {
                         <div
                             key={member.id}
                             style={{
-                                background: '#FFFFFF',
-                                border: '1px solid #E2E8F0',
+                                background: 'var(--bg-card)',
+                                border: '1px solid var(--border-subtle)',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 justifyContent: 'space-between',
@@ -155,8 +155,8 @@ export default function AboutPage() {
                                         width: '180px',
                                         height: '180px',
                                         margin: '0 auto 1.5rem auto',
-                                        background: '#F8FAFC',
-                                        border: '1px solid #E2E8F0',
+                                        background: 'var(--bg-subtle)',
+                                        border: '1px solid var(--border-subtle)',
                                         padding: '5px',
                                         display: 'flex',
                                         alignItems: 'center',
@@ -198,7 +198,7 @@ export default function AboutPage() {
                                     style={{
                                         fontSize: '1.3rem',
                                         fontWeight: 900,
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         letterSpacing: '-0.02em',
                                         margin: '0 0 0.35rem 0',
                                     }}
@@ -210,7 +210,7 @@ export default function AboutPage() {
                                     <span
                                         style={{
                                             display: 'inline-block',
-                                            background: '#EFF6FF',
+                                            background: 'var(--secondary-light)',
                                             border: '1px solid #DBEAFE',
                                             color: '#1D4ED8',
                                             fontSize: '0.72rem',
@@ -227,7 +227,7 @@ export default function AboutPage() {
                                 <p
                                     style={{
                                         fontSize: '0.85rem',
-                                        color: '#64748B',
+                                        color: 'var(--text-secondary)',
                                         lineHeight: 1.6,
                                         margin: 0,
                                         minHeight: '2.75rem',
@@ -240,8 +240,8 @@ export default function AboutPage() {
                             {/* সোশ্যাল লিঙ্ক বার */}
                             <div
                                 style={{
-                                    background: '#F8FAFC',
-                                    borderTop: '1px solid #F1F5F9',
+                                    background: 'var(--bg-subtle)',
+                                    borderTop: '1px solid var(--border-subtle)',
                                     padding: '1rem 1.5rem',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -257,12 +257,12 @@ export default function AboutPage() {
                                         style={{
                                             width: '2.25rem',
                                             height: '2.25rem',
-                                            background: '#FFFFFF',
-                                            border: '1px solid #CBD5E1',
+                                            background: 'var(--bg-card)',
+                                            border: '1px solid var(--border-strong)',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            color: '#0F172A',
+                                            color: 'var(--text-primary)',
                                             textDecoration: 'none',
                                         }}
                                         title="GitHub Profile"
@@ -278,12 +278,12 @@ export default function AboutPage() {
                                         style={{
                                             width: '2.25rem',
                                             height: '2.25rem',
-                                            background: '#FFFFFF',
-                                            border: '1px solid #CBD5E1',
+                                            background: 'var(--bg-card)',
+                                            border: '1px solid var(--border-strong)',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            color: '#0F172A',
+                                            color: 'var(--text-primary)',
                                             textDecoration: 'none',
                                         }}
                                         title="LinkedIn Profile"
@@ -300,8 +300,8 @@ export default function AboutPage() {
                 <div
                     style={{
                         marginTop: '3.5rem',
-                        background: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        background: 'var(--bg-subtle)',
+                        border: '1px solid var(--border-subtle)',
                         padding: '1.75rem 2rem',
                         display: 'flex',
                         flexWrap: 'wrap',
@@ -325,10 +325,10 @@ export default function AboutPage() {
                             <Mail size={16} />
                         </div>
                         <div>
-                            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0F172A' }}>
+                            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                                 Need to reach the engineering team?
                             </div>
-                            <div style={{ fontSize: '0.78rem', color: '#64748B' }}>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                                 Direct channel for vulnerability reporting, platform suggestions, and administrative correspondence.
                             </div>
                         </div>

@@ -41,8 +41,8 @@ export default async function HomePage() {
 
   return (
     <div style={{
-      background: '#FAFAFB',
-      color: '#0F172A',
+      background: 'var(--bg-main)',
+      color: 'var(--text-primary)',
       minHeight: '100vh',
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       WebkitFontSmoothing: 'antialiased',
@@ -54,8 +54,8 @@ export default async function HomePage() {
         position: 'relative',
         padding: '5.5rem 1.5rem 5rem 1.5rem',
         overflow: 'hidden',
-        borderBottom: '1px solid #E2E8F0',
-        background: 'linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)',
+        borderBottom: '1px solid var(--border-subtle)',
+        background: 'linear-gradient(180deg, var(--bg-hero-start) 0%, var(--bg-hero-end) 100%)',
       }}>
         {/* Ambient Top Glow */}
         <div style={{
@@ -65,7 +65,7 @@ export default async function HomePage() {
           transform: 'translateX(-50%)',
           width: '900px',
           height: '500px',
-          background: 'radial-gradient(circle at 50% 25%, rgba(15, 23, 42, 0.035) 0%, rgba(255, 255, 255, 0) 70%)',
+          background: 'radial-gradient(circle at 50% 25%, var(--hero-glow-color) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
@@ -76,13 +76,13 @@ export default async function HomePage() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.55rem',
-            background: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
             padding: '0.35rem 1rem',
             borderRadius: '999px',
             fontSize: '0.78rem',
             fontWeight: 500,
-            color: '#334155',
+            color: 'var(--text-secondary)',
             boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
             marginBottom: '1.75rem',
           }}>
@@ -97,7 +97,7 @@ export default async function HomePage() {
             </span>
             <span style={{ color: '#CBD5E1' }}>•</span>
             <span>Bangladesh Recruitment Aggregator</span>
-            <ChevronRight size={13} style={{ color: '#94A3B8' }} />
+            <ChevronRight size={13} style={{ color: 'var(--text-muted)' }} />
           </div>
 
           {/* Heading */}
@@ -107,11 +107,11 @@ export default async function HomePage() {
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
             margin: '0 auto 1.25rem auto',
-            color: '#0F172A',
+            color: 'var(--text-primary)',
           }}>
             Find Verified{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #0F172A 40%, #2563EB 100%)',
+              background: 'linear-gradient(135deg, var(--hero-title-start) 40%, #2563EB 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}>
@@ -122,7 +122,7 @@ export default async function HomePage() {
 
           <p style={{
             fontSize: '1.1rem',
-            color: '#64748B',
+            color: 'var(--text-secondary)',
             maxWidth: '640px',
             margin: '0 auto 2.75rem auto',
             lineHeight: 1.6,
@@ -134,8 +134,8 @@ export default async function HomePage() {
           <div style={{
             maxWidth: '820px',
             margin: '0 auto',
-            background: '#FFFFFF',
-            border: '1px solid #CBD5E1',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-strong)',
             padding: '0.5rem',
             borderRadius: '14px',
             boxShadow: '0 12px 32px rgba(15, 23, 42, 0.06)',
@@ -147,7 +147,7 @@ export default async function HomePage() {
               alignItems: 'center',
             }}>
               <div style={{ flex: '1 1 280px', display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0 0.85rem' }}>
-                <Search size={18} style={{ color: '#64748B', flexShrink: 0 }} />
+                <Search size={18} style={{ color: 'var(--text-secondary)', flexShrink: 0 }} />
                 <input
                   type="text"
                   name="q"
@@ -157,7 +157,7 @@ export default async function HomePage() {
                     background: 'transparent',
                     border: 'none',
                     outline: 'none',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     fontSize: '0.92rem',
                     fontWeight: 500,
                   }}
@@ -169,12 +169,12 @@ export default async function HomePage() {
                   name="category"
                   style={{
                     width: '100%',
-                    background: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-subtle)',
                     borderRadius: '8px',
                     fontSize: '0.85rem',
                     padding: '0.65rem 0.9rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -191,7 +191,7 @@ export default async function HomePage() {
                 type="submit"
                 style={{
                   flex: '0 0 auto',
-                  background: '#0F172A',
+                  background: 'linear-gradient(135deg, #059669 0%, #4F46E5 100%)',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: '8px',
@@ -226,11 +226,11 @@ export default async function HomePage() {
               alignItems: 'center',
               gap: '0.3rem',
               fontWeight: 700,
-              color: '#64748B',
+              color: 'var(--text-secondary)',
               letterSpacing: '0.04em',
               textTransform: 'uppercase'
             }}>
-              <TrendingUp size={13} style={{ color: '#0F172A' }} /> Trending:
+              <TrendingUp size={13} style={{ color: 'var(--text-primary)' }} /> Trending:
             </span>
             {[
               { label: '47th BCS Circular', query: 'q=BCS' },
@@ -243,9 +243,9 @@ export default async function HomePage() {
                 key={tag.label}
                 href={`/circulars?${tag.query}`}
                 style={{
-                  color: '#334155',
-                  background: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
+                  color: 'var(--text-secondary)',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
                   padding: '0.25rem 0.75rem',
                   borderRadius: '6px',
                   textDecoration: 'none',
@@ -261,8 +261,8 @@ export default async function HomePage() {
 
       {/* 2. METRICS SHOWCASE */}
       <section style={{
-        background: '#FFFFFF',
-        borderBottom: '1px solid #E2E8F0',
+        background: 'var(--bg-card)',
+        borderBottom: '1px solid var(--border-subtle)',
         padding: '2.5rem 1.5rem',
       }}>
         <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
@@ -285,8 +285,8 @@ export default async function HomePage() {
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.06em',
-                  color: '#64748B',
-                  background: '#F1F5F9',
+                  color: 'var(--text-secondary)',
+                  background: 'var(--bg-subtle)',
                   padding: '0.15rem 0.55rem',
                   borderRadius: '999px',
                   marginBottom: '0.45rem'
@@ -297,13 +297,13 @@ export default async function HomePage() {
                   fontSize: '2.4rem',
                   fontWeight: 800,
                   letterSpacing: '-0.03em',
-                  color: '#0F172A',
+                  color: 'var(--text-primary)',
                   lineHeight: 1.1,
                   marginBottom: '0.25rem',
                 }}>
                   {metric.val}
                 </div>
-                <div style={{ fontSize: '0.825rem', color: '#64748B', fontWeight: 500 }}>
+                <div style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
                   {metric.label}
                 </div>
               </div>
@@ -314,7 +314,7 @@ export default async function HomePage() {
 
       {/* 3. FEATURED CIRCULARS */}
       {featuredCirculars.length > 0 && (
-        <section style={{ padding: '4.5rem 1.5rem', borderBottom: '1px solid #E2E8F0', background: '#FAFAFB' }}>
+        <section style={{ padding: '4.5rem 1.5rem', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-section-alt)' }}>
           <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
             <div style={{
               display: 'flex',
@@ -338,7 +338,7 @@ export default async function HomePage() {
                 }}>
                   <Sparkles size={14} /> High Priority
                 </div>
-                <h2 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '-0.025em', color: '#0F172A', margin: 0 }}>
+                <h2 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--text-primary)', margin: 0 }}>
                   Featured Job Circulars
                 </h2>
               </div>
@@ -350,13 +350,13 @@ export default async function HomePage() {
                   alignItems: 'center',
                   gap: '0.4rem',
                   padding: '0.45rem 1rem',
-                  border: '1px solid #CBD5E1',
-                  color: '#0F172A',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--text-primary)',
                   borderRadius: '8px',
                   fontSize: '0.85rem',
                   fontWeight: 600,
                   textDecoration: 'none',
-                  background: '#FFFFFF',
+                  background: 'var(--bg-card)',
                 }}
               >
                 <span>View All Featured</span>
@@ -378,7 +378,7 @@ export default async function HomePage() {
       )}
 
       {/* 4. CLOSING SOON CIRCULARS */}
-      <section style={{ padding: '4.5rem 1.5rem', borderBottom: '1px solid #E2E8F0', background: '#FFFFFF' }}>
+      <section style={{ padding: '4.5rem 1.5rem', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-card)' }}>
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           <div style={{
             display: 'flex',
@@ -402,7 +402,7 @@ export default async function HomePage() {
               }}>
                 <Flame size={14} /> Approaching Deadlines
               </div>
-              <h2 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '-0.025em', color: '#0F172A', margin: 0 }}>
+              <h2 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--text-primary)', margin: 0 }}>
                 Closing Soon Circulars
               </h2>
             </div>
@@ -414,13 +414,13 @@ export default async function HomePage() {
                 alignItems: 'center',
                 gap: '0.4rem',
                 padding: '0.45rem 1rem',
-                border: '1px solid #CBD5E1',
-                color: '#0F172A',
+                border: '1px solid var(--border-strong)',
+                color: 'var(--text-primary)',
                 borderRadius: '8px',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 textDecoration: 'none',
-                background: '#FFFFFF',
+                background: 'var(--bg-card)',
               }}
             >
               <span>View by Deadline</span>
@@ -441,7 +441,7 @@ export default async function HomePage() {
       </section>
 
       {/* 5. HOW IT WORKS */}
-      <section style={{ padding: '5rem 1.5rem', borderBottom: '1px solid #E2E8F0', background: '#FAFAFB' }}>
+      <section style={{ padding: '5rem 1.5rem', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-section-alt)' }}>
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 3.5rem auto' }}>
             <span style={{
@@ -457,10 +457,10 @@ export default async function HomePage() {
             }}>
               <CheckCircle2 size={14} /> Official Workflow
             </span>
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.025em', color: '#0F172A', marginBottom: '0.65rem' }}>
+            <h2 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--text-primary)', marginBottom: '0.65rem' }}>
               How CareerPulse Works
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.95rem', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
               A zero-friction pipeline ensuring candidates discover, verify, and complete job applications legitimately.
             </p>
           </div>
@@ -490,8 +490,8 @@ export default async function HomePage() {
               <div
                 key={i}
                 style={{
-                  background: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '12px',
                   padding: '2rem',
                   boxShadow: '0 1px 3px rgba(0, 0, 0, 0.02)',
@@ -500,20 +500,20 @@ export default async function HomePage() {
                 <div style={{
                   fontSize: '0.78rem',
                   fontWeight: 800,
-                  color: '#64748B',
+                  color: 'var(--text-secondary)',
                   letterSpacing: '0.05em',
                   marginBottom: '1rem',
-                  background: '#F1F5F9',
+                  background: 'var(--bg-subtle)',
                   display: 'inline-block',
                   padding: '0.15rem 0.55rem',
                   borderRadius: '4px'
                 }}>
                   STEP {st.step}
                 </div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0F172A', marginBottom: '0.45rem' }}>
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.45rem' }}>
                   {st.title}
                 </h3>
-                <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                   {st.desc}
                 </p>
               </div>
@@ -523,26 +523,26 @@ export default async function HomePage() {
       </section>
 
       {/* 6. BROWSE BY CATEGORY */}
-      <section style={{ padding: '5rem 1.5rem', borderBottom: '1px solid #E2E8F0', background: '#FFFFFF' }}>
+      <section style={{ padding: '5rem 1.5rem', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-card)' }}>
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 3.5rem auto' }}>
             <div style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
-              color: '#64748B',
+              color: 'var(--text-secondary)',
               fontSize: '0.75rem',
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
               marginBottom: '0.45rem',
             }}>
-              <Briefcase size={14} style={{ color: '#0F172A' }} /> Sectors & Disciplines
+              <Briefcase size={14} style={{ color: 'var(--text-primary)' }} /> Sectors & Disciplines
             </div>
-            <h2 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.025em', color: '#0F172A', marginBottom: '0.65rem' }}>
+            <h2 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--text-primary)', marginBottom: '0.65rem' }}>
               Explore Circulars by Category
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.95rem', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
               Browse active openings across government ministries, state banks, autonomous agencies, and leading private organizations.
             </p>
           </div>
@@ -562,8 +562,8 @@ export default async function HomePage() {
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   textDecoration: 'none',
-                  background: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '12px',
                   boxShadow: '0 1px 3px rgba(0, 0, 0, 0.02)',
                 }}
@@ -582,16 +582,16 @@ export default async function HomePage() {
                   }}>
                     <Briefcase size={16} />
                   </div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0F172A', marginBottom: '0.35rem' }}>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
                     {cat.name}
                   </h3>
-                  <p style={{ fontSize: '0.825rem', color: '#64748B', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+                  <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                     {cat.description || `Browse active recruitments in ${cat.name}`}
                   </p>
                 </div>
 
                 <div style={{
-                  borderTop: '1px solid #F1F5F9',
+                  borderTop: '1px solid var(--border-subtle)',
                   paddingTop: '0.85rem',
                   display: 'flex',
                   alignItems: 'center',
@@ -599,9 +599,9 @@ export default async function HomePage() {
                   fontSize: '0.8rem',
                 }}>
                   <span style={{
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     fontWeight: 600,
-                    background: '#F1F5F9',
+                    background: 'var(--bg-subtle)',
                     padding: '0.15rem 0.55rem',
                     borderRadius: '4px'
                   }}>
@@ -640,7 +640,7 @@ export default async function HomePage() {
       </section>
 
       {/* 7. RECRUITING AUTHORITIES */}
-      <section style={{ padding: '5rem 1.5rem', borderBottom: '1px solid #E2E8F0', background: '#FAFAFB' }}>
+      <section style={{ padding: '5rem 1.5rem', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-section-alt)' }}>
         <div style={{ maxWidth: '1140px', margin: '0 auto' }}>
           <div style={{
             display: 'flex',
@@ -655,16 +655,16 @@ export default async function HomePage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem',
-                color: '#64748B',
+                color: 'var(--text-secondary)',
                 fontSize: '0.75rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.06em',
                 marginBottom: '0.4rem',
               }}>
-                <Building2 size={14} style={{ color: '#0F172A' }} /> Appointing Authorities
+                <Building2 size={14} style={{ color: 'var(--text-primary)' }} /> Appointing Authorities
               </div>
-              <h2 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '-0.025em', color: '#0F172A', margin: 0 }}>
+              <h2 style={{ fontSize: '1.9rem', fontWeight: 800, letterSpacing: '-0.025em', color: 'var(--text-primary)', margin: 0 }}>
                 Top Recruiting Authorities
               </h2>
             </div>
@@ -676,13 +676,13 @@ export default async function HomePage() {
                 alignItems: 'center',
                 gap: '0.4rem',
                 padding: '0.45rem 1rem',
-                border: '1px solid #CBD5E1',
-                color: '#0F172A',
+                border: '1px solid var(--border-strong)',
+                color: 'var(--text-primary)',
                 borderRadius: '8px',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 textDecoration: 'none',
-                background: '#FFFFFF',
+                background: 'var(--bg-card)',
               }}
             >
               <span>View All Organizations</span>
@@ -703,8 +703,8 @@ export default async function HomePage() {
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  background: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '12px',
                   boxShadow: '0 1px 3px rgba(0, 0, 0, 0.02)',
                 }}
@@ -715,18 +715,18 @@ export default async function HomePage() {
                       width: '2.75rem',
                       height: '2.75rem',
                       borderRadius: '8px',
-                      background: '#F8FAFC',
+                      background: 'var(--bg-subtle)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#0F172A',
-                      border: '1px solid #E2E8F0',
+                      color: 'var(--text-primary)',
+                      border: '1px solid var(--border-subtle)',
                       flexShrink: 0,
                     }}>
                       <Building2 size={18} />
                     </div>
                     <div>
-                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>
+                      <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.3 }}>
                         {org.name}
                       </h3>
                       {org.verified && (
@@ -748,19 +748,19 @@ export default async function HomePage() {
                     </div>
                   </div>
 
-                  <p style={{ fontSize: '0.825rem', color: '#64748B', lineHeight: 1.5, marginBottom: '1.4rem' }}>
+                  <p style={{ fontSize: '0.825rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '1.4rem' }}>
                     {org.description || 'Appointing authority for circular recruitment notices.'}
                   </p>
                 </div>
 
                 <div style={{
-                  borderTop: '1px solid #F1F5F9',
+                  borderTop: '1px solid var(--border-subtle)',
                   paddingTop: '0.85rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                 }}>
-                  <span style={{ fontSize: '0.8rem', color: '#0F172A', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 600 }}>
                     {org._count?.jobs ?? 0} Active Notices
                   </span>
 
@@ -786,7 +786,7 @@ export default async function HomePage() {
       </section>
 
       {/* 8. INSTANT CIRCULAR ALERT SUBSCRIBER */}
-      <section style={{ padding: '5.5rem 1.5rem', background: '#FFFFFF' }}>
+      <section style={{ padding: '5.5rem 1.5rem', background: 'var(--bg-card)' }}>
         <div style={{ maxWidth: '920px', margin: '0 auto' }}>
           <div style={{
             background: '#0B132B',
@@ -817,7 +817,7 @@ export default async function HomePage() {
               Never Miss A High-Priority Circular
             </h2>
 
-            <p style={{ color: '#94A3B8', fontSize: '0.98rem', maxWidth: '540px', margin: '0 auto 2.25rem auto', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.98rem', maxWidth: '540px', margin: '0 auto 2.25rem auto', lineHeight: 1.6 }}>
               Receive authentic notifications for 1st/2nd Class Govt Jobs, Bank AD, and top IT opportunities directly to your inbox.
             </p>
 
@@ -858,7 +858,7 @@ export default async function HomePage() {
                 <Send size={13} />
               </button>
             </form>
-            <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: '1rem' }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '1rem' }}>
               Strictly zero spam. Unsubscribe at any time.
             </div>
           </div>

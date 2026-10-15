@@ -46,8 +46,8 @@ function LoginForm() {
       style={{
         width: '100%',
         maxWidth: '440px',
-        background: '#FFFFFF',
-        border: '1px solid #E2E8F0',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)',
         boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
         padding: '2.5rem 2rem',
       }}
@@ -62,7 +62,7 @@ function LoginForm() {
 
         <p
           style={{
-            color: '#64748B',
+            color: 'var(--text-secondary)',
             fontSize: '0.86rem',
             marginTop: '0.4rem',
             lineHeight: 1.4,
@@ -78,9 +78,9 @@ function LoginForm() {
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           gap: '0.35rem',
-          background: '#F8FAFC',
+          background: 'var(--bg-subtle)',
           padding: '0.3rem',
-          border: '1px solid #E2E8F0',
+          border: '1px solid var(--border-subtle)',
           marginBottom: '1.75rem',
         }}
       >
@@ -164,7 +164,7 @@ function LoginForm() {
               display: 'block',
               fontSize: '0.82rem',
               fontWeight: 600,
-              color: '#334155',
+              color: 'var(--text-secondary)',
               marginBottom: '0.45rem',
             }}
           >
@@ -175,7 +175,7 @@ function LoginForm() {
               style={{
                 position: 'absolute',
                 left: '0.9rem',
-                color: '#94A3B8',
+                color: 'var(--text-muted)',
                 display: 'flex',
                 pointerEvents: 'none',
               }}
@@ -191,11 +191,11 @@ function LoginForm() {
               style={{
                 width: '100%',
                 padding: '0.7rem 0.85rem 0.7rem 2.4rem',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--border-strong)',
                 fontSize: '0.875rem',
-                color: '#0F172A',
+                color: 'var(--text-primary)',
                 outline: 'none',
-                background: '#FFFFFF',
+                background: 'var(--bg-card)',
                 borderRadius: '0px',
                 transition: 'border-color 0.15s ease',
               }}
@@ -218,7 +218,7 @@ function LoginForm() {
               style={{
                 fontSize: '0.82rem',
                 fontWeight: 600,
-                color: '#334155',
+                color: 'var(--text-secondary)',
               }}
             >
               Password
@@ -240,7 +240,7 @@ function LoginForm() {
               style={{
                 position: 'absolute',
                 left: '0.9rem',
-                color: '#94A3B8',
+                color: 'var(--text-muted)',
                 display: 'flex',
                 pointerEvents: 'none',
               }}
@@ -256,11 +256,11 @@ function LoginForm() {
               style={{
                 width: '100%',
                 padding: '0.7rem 2.5rem 0.7rem 2.4rem',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--border-strong)',
                 fontSize: '0.875rem',
-                color: '#0F172A',
+                color: 'var(--text-primary)',
                 outline: 'none',
-                background: '#FFFFFF',
+                background: 'var(--bg-card)',
                 borderRadius: '0px',
                 transition: 'border-color 0.15s ease',
               }}
@@ -276,7 +276,7 @@ function LoginForm() {
                 background: 'transparent',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#64748B',
+                color: 'var(--text-secondary)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -333,7 +333,7 @@ function LoginForm() {
           textAlign: 'center',
           marginTop: '1.75rem',
           fontSize: '0.85rem',
-          color: '#64748B',
+          color: 'var(--text-secondary)',
         }}
       >
         Don't have an account?{' '}
@@ -360,11 +360,11 @@ export default function LoginPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#F8FAFC',
+        background: 'var(--bg-subtle)',
         padding: '2rem 1.25rem',
       }}
     >
-      <Suspense fallback={<div style={{ color: '#64748B' }}>Loading...</div>}>
+      <Suspense fallback={<div style={{ color: 'var(--text-secondary)' }}>Loading...</div>}>
         <LoginForm />
       </Suspense>
     </div>

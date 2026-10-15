@@ -31,13 +31,13 @@ export default async function OrganizationsPage() {
   const organizations = res.data || [];
 
   return (
-    <div style={{ background: '#F8FAFC', minHeight: '100vh', padding: '2.5rem 0 5rem 0' }}>
+    <div style={{ background: 'var(--bg-subtle)', minHeight: '100vh', padding: '2.5rem 0 5rem 0' }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '0 1.25rem' }}>
 
         {/* Clean & Balanced Header Section */}
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           padding: '2.5rem 2rem',
           marginBottom: '2rem',
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
@@ -48,38 +48,38 @@ export default async function OrganizationsPage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
-                background: '#F8FAFC',
-                border: '1px solid #E2E8F0',
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--border-subtle)',
                 padding: '0.3rem 0.75rem',
                 marginBottom: '0.85rem',
               }}>
                 <Building2 size={14} style={{ color: '#2563EB' }} />
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0F172A' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-primary)' }}>
                   Recruiting Authorities & Ministries
                 </span>
               </div>
 
-              <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.025em', margin: '0 0 0.5rem 0' }}>
+              <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.025em', margin: '0 0 0.5rem 0' }}>
                 Hiring Authorities Directory
               </h1>
 
-              <p style={{ color: '#64748B', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5, margin: 0 }}>
                 Explore certified government boards, ministries, autonomous bodies, and leading corporate enterprises publishing active recruitment circulars.
               </p>
             </div>
 
             {/* Total Count Badge */}
             <div style={{
-              background: '#F8FAFC',
-              border: '1px solid #E2E8F0',
+              background: 'var(--bg-subtle)',
+              border: '1px solid var(--border-subtle)',
               padding: '1rem 1.75rem',
               textAlign: 'center',
               minWidth: '150px',
             }}>
-              <span style={{ display: 'block', fontSize: '1.75rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
+              <span style={{ display: 'block', fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
                 {organizations.length}
               </span>
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Listed Authorities
               </span>
             </div>
@@ -89,8 +89,8 @@ export default async function OrganizationsPage() {
         {/* Directory Content */}
         {organizations.length === 0 ? (
           <div style={{
-            background: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            background: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
             padding: '4.5rem 2rem',
             textAlign: 'center',
             boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
@@ -99,19 +99,19 @@ export default async function OrganizationsPage() {
               width: '3.5rem',
               height: '3.5rem',
               margin: '0 auto 1.25rem auto',
-              background: '#F8FAFC',
-              border: '1px solid #E2E8F0',
+              background: 'var(--bg-subtle)',
+              border: '1px solid var(--border-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#64748B',
+              color: 'var(--text-secondary)',
             }}>
               <Building2 size={26} />
             </div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', marginBottom: '0.4rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
               No Organizations Available
             </h3>
-            <p style={{ color: '#64748B', fontSize: '0.875rem', maxWidth: '420px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', maxWidth: '420px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
               Authorities and recruiting boards are being indexed. You can check all active circulars in the meantime.
             </p>
             <Link
@@ -148,8 +148,8 @@ export default async function OrganizationsPage() {
                 <div
                   key={org.id}
                   style={{
-                    background: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
+                    background: 'var(--bg-card)',
+                    border: '1px solid var(--border-subtle)',
                     padding: '1.5rem',
                     display: 'flex',
                     flexDirection: 'column',
@@ -215,7 +215,7 @@ export default async function OrganizationsPage() {
                         <h2 style={{
                           fontSize: '1.08rem',
                           fontWeight: 800,
-                          color: '#0F172A',
+                          color: 'var(--text-primary)',
                           margin: '0 0 0.25rem 0',
                           letterSpacing: '-0.015em',
                           lineHeight: 1.3,
@@ -224,7 +224,7 @@ export default async function OrganizationsPage() {
                         </h2>
 
                         {org.location && (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem', color: '#64748B' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                             <MapPin size={12} style={{ color: '#2563EB' }} /> {org.location}
                           </div>
                         )}
@@ -233,7 +233,7 @@ export default async function OrganizationsPage() {
 
                     <p style={{
                       fontSize: '0.84rem',
-                      color: '#64748B',
+                      color: 'var(--text-secondary)',
                       lineHeight: 1.5,
                       margin: '0 0 1.25rem 0',
                     }}>
@@ -243,7 +243,7 @@ export default async function OrganizationsPage() {
 
                   {/* Bottom Action Footer */}
                   <div style={{
-                    borderTop: '1px solid #F1F5F9',
+                    borderTop: '1px solid var(--border-subtle)',
                     paddingTop: '0.85rem',
                     display: 'flex',
                     alignItems: 'center',
@@ -265,7 +265,7 @@ export default async function OrganizationsPage() {
                         gap: '0.3rem',
                         fontSize: '0.8rem',
                         fontWeight: 700,
-                        color: '#0F172A',
+                        color: 'var(--text-primary)',
                         textDecoration: 'none',
                       }}
                       className="hover:text-blue-600"

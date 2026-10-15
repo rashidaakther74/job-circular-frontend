@@ -11,13 +11,13 @@ export default function TeamInboxPage() {
     };
 
     return (
-        <main style={{ background: '#FFFFFF', minHeight: '100vh', paddingBottom: '6rem' }}>
+        <main style={{ background: 'var(--bg-card)', minHeight: '100vh', paddingBottom: '6rem' }}>
 
             {/* Top Breadcrumb Navigation */}
             <div style={{
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid var(--border-subtle)',
                 padding: '1.25rem 1.5rem',
-                background: '#F8FAFC',
+                background: 'var(--bg-subtle)',
             }}>
                 <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center' }}>
                     <Link
@@ -27,7 +27,7 @@ export default function TeamInboxPage() {
                             alignItems: 'center',
                             gap: '0.45rem',
                             fontSize: '0.84rem',
-                            color: '#475569',
+                            color: 'var(--text-secondary)',
                             textDecoration: 'none',
                             fontWeight: 700,
                         }}
@@ -48,7 +48,7 @@ export default function TeamInboxPage() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '0.45rem',
-                        background: '#EFF6FF',
+                        background: 'var(--secondary-light)',
                         border: '1px solid #DBEAFE',
                         padding: '0.35rem 0.85rem',
                         marginBottom: '1rem',
@@ -68,7 +68,7 @@ export default function TeamInboxPage() {
                     <h1 style={{
                         fontSize: '2.3rem',
                         fontWeight: 800,
-                        color: '#0F172A',
+                        color: 'var(--text-primary)',
                         letterSpacing: '-0.025em',
                         margin: '0 0 0.75rem 0',
                     }}>
@@ -76,7 +76,7 @@ export default function TeamInboxPage() {
                     </h1>
 
                     <p style={{
-                        color: '#64748B',
+                        color: 'var(--text-secondary)',
                         fontSize: '0.94rem',
                         lineHeight: 1.6,
                         margin: 0,
@@ -95,8 +95,8 @@ export default function TeamInboxPage() {
 
                     {/* Left Column: Team Channel Info */}
                     <div style={{
-                        background: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        background: 'var(--bg-subtle)',
+                        border: '1px solid var(--border-subtle)',
                         padding: '2.5rem 2rem',
                         display: 'flex',
                         flexDirection: 'column',
@@ -106,21 +106,21 @@ export default function TeamInboxPage() {
                             <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#2563EB', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
                                 Engineering Desk
                             </div>
-                            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                                 CareerPulse Core
                             </h3>
-                            <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: 1.6, marginTop: '0.65rem' }}>
+                            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginTop: '0.65rem' }}>
                                 Messages submitted through this inbox are routed to Md. Masum Ahmed, Rakib Hossain, and Rashida Akter.
                             </p>
                         </div>
 
-                        <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                        <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
                                 <div style={{
                                     width: '2rem',
                                     height: '2rem',
-                                    background: '#FFFFFF',
-                                    border: '1px solid #CBD5E1',
+                                    background: 'var(--bg-card)',
+                                    border: '1px solid var(--border-strong)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -129,8 +129,8 @@ export default function TeamInboxPage() {
                                     <Mail size={14} />
                                 </div>
                                 <div>
-                                    <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Official Email</div>
-                                    <div style={{ fontSize: '0.86rem', color: '#0F172A', fontWeight: 700 }}>team@careerpulse.com</div>
+                                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Official Email</div>
+                                    <div style={{ fontSize: '0.86rem', color: 'var(--text-primary)', fontWeight: 700 }}>team@careerpulse.com</div>
                                 </div>
                             </div>
 
@@ -138,8 +138,8 @@ export default function TeamInboxPage() {
                                 <div style={{
                                     width: '2rem',
                                     height: '2rem',
-                                    background: '#FFFFFF',
-                                    border: '1px solid #CBD5E1',
+                                    background: 'var(--bg-card)',
+                                    border: '1px solid var(--border-strong)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -148,8 +148,8 @@ export default function TeamInboxPage() {
                                     <ShieldCheck size={15} />
                                 </div>
                                 <div>
-                                    <div style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>Response Protocol</div>
-                                    <div style={{ fontSize: '0.86rem', color: '#0F172A', fontWeight: 700 }}>Within 24 to 48 hours</div>
+                                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Response Protocol</div>
+                                    <div style={{ fontSize: '0.86rem', color: 'var(--text-primary)', fontWeight: 700 }}>Within 24 to 48 hours</div>
                                 </div>
                             </div>
                         </div>
@@ -157,8 +157,8 @@ export default function TeamInboxPage() {
 
                     {/* Right Column: Message Form */}
                     <div style={{
-                        background: '#FFFFFF',
-                        border: '1px solid #E2E8F0',
+                        background: 'var(--bg-card)',
+                        border: '1px solid var(--border-subtle)',
                         padding: '2.5rem',
                         boxShadow: '0 4px 20px rgba(15, 23, 42, 0.03)',
                     }}>
@@ -166,11 +166,11 @@ export default function TeamInboxPage() {
 
                             {/* Full Name */}
                             <div style={{ marginBottom: '1.5rem' }}>
-                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
+                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
                                     Full Name
                                 </label>
                                 <div style={{ position: 'relative' }}>
-                                    <User size={16} style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+                                    <User size={16} style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
                                     <input
                                         type="text"
                                         placeholder="Enter your name"
@@ -178,11 +178,11 @@ export default function TeamInboxPage() {
                                         style={{
                                             width: '100%',
                                             padding: '0.75rem 0.9rem 0.75rem 2.5rem',
-                                            border: '1px solid #CBD5E1',
+                                            border: '1px solid var(--border-strong)',
                                             borderRadius: '0px',
                                             fontSize: '0.88rem',
-                                            color: '#0F172A',
-                                            background: '#FFFFFF',
+                                            color: 'var(--text-primary)',
+                                            background: 'var(--bg-card)',
                                         }}
                                         className="focus:outline-none focus:border-blue-600"
                                     />
@@ -191,11 +191,11 @@ export default function TeamInboxPage() {
 
                             {/* Email */}
                             <div style={{ marginBottom: '1.5rem' }}>
-                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
+                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
                                     Your Email
                                 </label>
                                 <div style={{ position: 'relative' }}>
-                                    <Mail size={16} style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: '#94A3B8' }} />
+                                    <Mail size={16} style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
                                     <input
                                         type="email"
                                         placeholder="name@example.com"
@@ -203,11 +203,11 @@ export default function TeamInboxPage() {
                                         style={{
                                             width: '100%',
                                             padding: '0.75rem 0.9rem 0.75rem 2.5rem',
-                                            border: '1px solid #CBD5E1',
+                                            border: '1px solid var(--border-strong)',
                                             borderRadius: '0px',
                                             fontSize: '0.88rem',
-                                            color: '#0F172A',
-                                            background: '#FFFFFF',
+                                            color: 'var(--text-primary)',
+                                            background: 'var(--bg-card)',
                                         }}
                                         className="focus:outline-none focus:border-blue-600"
                                     />
@@ -216,7 +216,7 @@ export default function TeamInboxPage() {
 
                             {/* Subject */}
                             <div style={{ marginBottom: '1.5rem' }}>
-                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
+                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
                                     Subject
                                 </label>
                                 <input
@@ -226,11 +226,11 @@ export default function TeamInboxPage() {
                                     style={{
                                         width: '100%',
                                         padding: '0.75rem 0.9rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '0px',
                                         fontSize: '0.88rem',
-                                        color: '#0F172A',
-                                        background: '#FFFFFF',
+                                        color: 'var(--text-primary)',
+                                        background: 'var(--bg-card)',
                                     }}
                                     className="focus:outline-none focus:border-blue-600"
                                 />
@@ -238,7 +238,7 @@ export default function TeamInboxPage() {
 
                             {/* Message */}
                             <div style={{ marginBottom: '2rem' }}>
-                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
+                                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
                                     Message
                                 </label>
                                 <textarea
@@ -248,11 +248,11 @@ export default function TeamInboxPage() {
                                     style={{
                                         width: '100%',
                                         padding: '0.85rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '0px',
                                         fontSize: '0.88rem',
-                                        color: '#0F172A',
-                                        background: '#FFFFFF',
+                                        color: 'var(--text-primary)',
+                                        background: 'var(--bg-card)',
                                         resize: 'vertical',
                                     }}
                                     className="focus:outline-none focus:border-blue-600"

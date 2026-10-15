@@ -130,7 +130,7 @@ export default function RegisterPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#F8FAFC',
+        background: 'var(--bg-subtle)',
         padding: '2.5rem 1.25rem',
         fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
       }}
@@ -139,8 +139,8 @@ export default function RegisterPage() {
         style={{
           width: '100%',
           maxWidth: '460px',
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
           padding: '2.5rem 2rem',
           boxSizing: 'border-box',
@@ -156,7 +156,7 @@ export default function RegisterPage() {
             style={{
               fontSize: '1.45rem',
               fontWeight: 800,
-              color: '#0F172A',
+              color: 'var(--text-primary)',
               letterSpacing: '-0.025em',
               margin: 0,
             }}
@@ -165,7 +165,7 @@ export default function RegisterPage() {
           </h2>
           <p
             style={{
-              color: '#64748B',
+              color: 'var(--text-secondary)',
               fontSize: '0.86rem',
               marginTop: '0.4rem',
               lineHeight: 1.4,
@@ -183,9 +183,9 @@ export default function RegisterPage() {
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: '0.35rem',
-              background: '#F8FAFC',
+              background: 'var(--bg-subtle)',
               padding: '0.3rem',
-              border: '1px solid #E2E8F0',
+              border: '1px solid var(--border-subtle)',
               marginBottom: '1.5rem',
             }}
           >
@@ -281,7 +281,7 @@ export default function RegisterPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: '#334155',
+                  color: 'var(--text-secondary)',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -292,7 +292,7 @@ export default function RegisterPage() {
                   style={{
                     position: 'absolute',
                     left: '0.9rem',
-                    color: '#94A3B8',
+                    color: 'var(--text-muted)',
                     display: 'flex',
                     pointerEvents: 'none',
                   }}
@@ -308,11 +308,11 @@ export default function RegisterPage() {
                   style={{
                     width: '100%',
                     padding: '0.7rem 0.85rem 0.7rem 2.4rem',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.875rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     boxSizing: 'border-box',
                   }}
                   onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
@@ -327,7 +327,7 @@ export default function RegisterPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: '#334155',
+                  color: 'var(--text-secondary)',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -338,7 +338,7 @@ export default function RegisterPage() {
                   style={{
                     position: 'absolute',
                     left: '0.9rem',
-                    color: '#94A3B8',
+                    color: 'var(--text-muted)',
                     display: 'flex',
                     pointerEvents: 'none',
                   }}
@@ -354,11 +354,11 @@ export default function RegisterPage() {
                   style={{
                     width: '100%',
                     padding: '0.7rem 0.85rem 0.7rem 2.4rem',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.875rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     boxSizing: 'border-box',
                   }}
                   onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
@@ -373,7 +373,7 @@ export default function RegisterPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: '#334155',
+                  color: 'var(--text-secondary)',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -384,7 +384,7 @@ export default function RegisterPage() {
                   style={{
                     position: 'absolute',
                     left: '0.9rem',
-                    color: '#94A3B8',
+                    color: 'var(--text-muted)',
                     display: 'flex',
                     pointerEvents: 'none',
                   }}
@@ -400,11 +400,11 @@ export default function RegisterPage() {
                   style={{
                     width: '100%',
                     padding: '0.7rem 2.5rem 0.7rem 2.4rem',
-                    border: '1px solid #CBD5E1',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.875rem',
-                    color: '#0F172A',
+                    color: 'var(--text-primary)',
                     outline: 'none',
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     boxSizing: 'border-box',
                   }}
                   onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
@@ -419,7 +419,7 @@ export default function RegisterPage() {
                     background: 'transparent',
                     border: 'none',
                     cursor: 'pointer',
-                    color: '#64748B',
+                    color: 'var(--text-secondary)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -434,15 +434,15 @@ export default function RegisterPage() {
 
             <div
               style={{
-                backgroundColor: '#F8FAFC',
-                border: '1px solid #E2E8F0',
+                backgroundColor: 'var(--bg-subtle)',
+                border: '1px solid var(--border-subtle)',
                 padding: '0.75rem 0.85rem',
                 fontSize: '0.75rem',
                 marginBottom: '1.5rem',
                 lineHeight: 1.6,
               }}
             >
-              <div style={{ fontWeight: 600, color: '#334155', marginBottom: '0.3rem' }}>
+              <div style={{ fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.3rem' }}>
                 Password Must Contain:
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
@@ -502,7 +502,7 @@ export default function RegisterPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: '#334155',
+                  color: 'var(--text-secondary)',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -518,14 +518,14 @@ export default function RegisterPage() {
                 style={{
                   width: '100%',
                   padding: '0.75rem',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--border-strong)',
                   fontSize: '1.25rem',
                   fontWeight: 700,
                   textAlign: 'center',
                   letterSpacing: '6px',
-                  color: '#0F172A',
+                  color: 'var(--text-primary)',
                   outline: 'none',
-                  background: '#FFFFFF',
+                  background: 'var(--bg-card)',
                   boxSizing: 'border-box',
                 }}
                 onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
@@ -537,7 +537,7 @@ export default function RegisterPage() {
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   fontSize: '0.78rem',
-                  color: '#64748B',
+                  color: 'var(--text-secondary)',
                   marginTop: '0.6rem',
                 }}
               >
@@ -594,9 +594,9 @@ export default function RegisterPage() {
                 padding: '0.65rem',
                 fontSize: '0.82rem',
                 fontWeight: 600,
-                color: '#64748B',
+                color: 'var(--text-secondary)',
                 background: 'transparent',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--border-subtle)',
                 cursor: 'pointer',
               }}
             >
@@ -610,7 +610,7 @@ export default function RegisterPage() {
             textAlign: 'center',
             marginTop: '1.75rem',
             fontSize: '0.85rem',
-            color: '#64748B',
+            color: 'var(--text-secondary)',
           }}
         >
           Already have an account?{' '}

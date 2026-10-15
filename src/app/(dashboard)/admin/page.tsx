@@ -50,8 +50,8 @@ export default async function AdminDashboardPage() {
       <div
         style={{
           padding: '2rem',
-          backgroundColor: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          backgroundColor: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.04)',
           position: 'relative',
           overflow: 'hidden',
@@ -70,18 +70,18 @@ export default async function AdminDashboardPage() {
                 textTransform: 'uppercase',
                 letterSpacing: '0.04em',
                 marginBottom: '0.5rem',
-                background: '#EFF6FF',
+                background: 'var(--secondary-light)',
                 padding: '0.25rem 0.65rem',
                 borderRadius: '4px',
               }}
             >
               <ShieldCheck size={14} /> Publisher & Admin Command Center
             </div>
-            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.4rem 0', letterSpacing: '-0.02em' }}>
+            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.4rem 0', letterSpacing: '-0.02em' }}>
               Job Circular Publishing Operations
             </h1>
-            <p style={{ color: '#64748B', fontSize: '0.88rem', margin: 0 }}>
-              Logged in as <strong style={{ color: '#0F172A' }}>{user?.name || 'Administrator'}</strong> ({user?.role || 'ADMIN'}) — Connected to live CareerPulse database.
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: 0 }}>
+              Logged in as <strong style={{ color: 'var(--text-primary)' }}>{user?.name || 'Administrator'}</strong> ({user?.role || 'ADMIN'}) — Connected to live CareerPulse database.
             </p>
           </div>
 
@@ -119,21 +119,21 @@ export default async function AdminDashboardPage() {
         <div
           style={{
             padding: '1.5rem',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            backgroundColor: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Active Published</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Active Published</span>
             <div style={{ padding: '0.4rem', background: '#ECFDF5', borderRadius: '6px', display: 'flex' }}>
               <FileText size={18} color="#059669" />
             </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A' }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             {(overview?.publishedJobs ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.4rem' }}>
             <span style={{ fontWeight: 600, color: '#F59E0B' }}>{overview?.draftJobs ?? 0}</span> drafts / <span style={{ fontWeight: 600, color: '#DC2626' }}>{overview?.closedJobs ?? 0}</span> closed
           </div>
         </div>
@@ -142,21 +142,21 @@ export default async function AdminDashboardPage() {
         <div
           style={{
             padding: '1.5rem',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            backgroundColor: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Total Vacancies</span>
-            <div style={{ padding: '0.4rem', background: '#EFF6FF', borderRadius: '6px', display: 'flex' }}>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Total Vacancies</span>
+            <div style={{ padding: '0.4rem', background: 'var(--secondary-light)', borderRadius: '6px', display: 'flex' }}>
               <Users size={18} color="#2563EB" />
             </div>
           </div>
           <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#2563EB' }}>
             {(overview?.totalVacancies ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.4rem' }}>
             Across all active positions
           </div>
         </div>
@@ -165,21 +165,21 @@ export default async function AdminDashboardPage() {
         <div
           style={{
             padding: '1.5rem',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            backgroundColor: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Tracked Applications</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Tracked Applications</span>
             <div style={{ padding: '0.4rem', background: '#F5F3FF', borderRadius: '6px', display: 'flex' }}>
               <CheckCircle2 size={18} color="#7C3AED" />
             </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A' }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             {(overview?.totalApplications ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.4rem' }}>
             Candidate diary entries
           </div>
         </div>
@@ -188,21 +188,21 @@ export default async function AdminDashboardPage() {
         <div
           style={{
             padding: '1.5rem',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E2E8F0',
+            backgroundColor: 'var(--bg-card)',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 600 }}>Saved Bookmarks</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Saved Bookmarks</span>
             <div style={{ padding: '0.4rem', background: '#FFFBEB', borderRadius: '6px', display: 'flex' }}>
               <Bookmark size={18} color="#D97706" />
             </div>
           </div>
-          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A' }}>
+          <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)' }}>
             {(overview?.totalSavedJobs ?? 0).toLocaleString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#64748B', marginTop: '0.4rem' }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.4rem' }}>
             Candidate saved circulars
           </div>
         </div>
@@ -212,8 +212,8 @@ export default async function AdminDashboardPage() {
       <div
         style={{
           padding: '1.75rem',
-          backgroundColor: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          backgroundColor: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.04)',
         }}
       >
@@ -223,15 +223,15 @@ export default async function AdminDashboardPage() {
             alignItems: 'center',
             justifyContent: 'space-between',
             marginBottom: '1.25rem',
-            borderBottom: '1px solid #F1F5F9',
+            borderBottom: '1px solid var(--border-subtle)',
             paddingBottom: '1rem',
           }}
         >
           <div>
-            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.25rem 0' }}>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
               Live Published Circulars
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.82rem', margin: 0 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', margin: 0 }}>
               Manage, monitor, and inspect circular notices published on the CareerPulse platform.
             </p>
           </div>
@@ -248,7 +248,7 @@ export default async function AdminDashboardPage() {
               textDecoration: 'none',
               padding: '0.45rem 0.85rem',
               border: '1px solid #DBEAFE',
-              backgroundColor: '#EFF6FF',
+              backgroundColor: 'var(--secondary-light)',
               transition: 'background-color 0.15s ease',
             }}
           >
@@ -259,7 +259,7 @@ export default async function AdminDashboardPage() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.85rem' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid #CBD5E1', color: '#475569', backgroundColor: '#F8FAFC' }}>
+              <tr style={{ borderBottom: '1px solid var(--border-strong)', color: 'var(--text-secondary)', backgroundColor: 'var(--bg-subtle)' }}>
                 <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Position / Title</th>
                 <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Organization</th>
                 <th style={{ padding: '0.85rem 1rem', fontWeight: 600 }}>Status</th>
@@ -271,7 +271,7 @@ export default async function AdminDashboardPage() {
             <tbody>
               {circulars.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#94A3B8' }}>
+                  <td colSpan={6} style={{ padding: '2.5rem 1rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                     No circulars found. Create your first circular using the button above.
                   </td>
                 </tr>
@@ -285,20 +285,20 @@ export default async function AdminDashboardPage() {
                     <tr
                       key={circ.id}
                       style={{
-                        borderBottom: '1px solid #F1F5F9',
+                        borderBottom: '1px solid var(--border-subtle)',
                         transition: 'background-color 0.15s ease',
                       }}
                     >
-                      <td style={{ padding: '0.9rem 1rem', fontWeight: 600, color: '#0F172A', maxWidth: '260px' }}>
+                      <td style={{ padding: '0.9rem 1rem', fontWeight: 600, color: 'var(--text-primary)', maxWidth: '260px' }}>
                         <Link
                           href={`/circulars/${circ.slug}`}
-                          style={{ color: '#0F172A', textDecoration: 'none' }}
+                          style={{ color: 'var(--text-primary)', textDecoration: 'none' }}
                           target="_blank"
                         >
                           {circ.title}
                         </Link>
                       </td>
-                      <td style={{ padding: '0.9rem 1rem', color: '#475569' }}>
+                      <td style={{ padding: '0.9rem 1rem', color: 'var(--text-secondary)' }}>
                         {circ.organization?.name || 'N/A'}
                       </td>
                       <td style={{ padding: '0.9rem 1rem' }}>

@@ -112,7 +112,7 @@ export default function SecurityClientPage() {
             style={{
                 width: '100%',
                 minHeight: '80vh',
-                backgroundColor: '#F8FAFC',
+                backgroundColor: 'var(--bg-subtle)',
                 padding: '2.5rem 1.25rem',
                 display: 'flex',
                 justifyContent: 'center',
@@ -124,8 +124,8 @@ export default function SecurityClientPage() {
                 style={{
                     width: '100%',
                     maxWidth: '480px',
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
+                    backgroundColor: 'var(--bg-card)',
+                    border: '1px solid var(--border-subtle)',
                     boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
                     padding: '2rem',
                     boxSizing: 'border-box',
@@ -133,10 +133,10 @@ export default function SecurityClientPage() {
             >
                 {/* হেডার */}
                 <div style={{ marginBottom: '1.5rem' }}>
-                    <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0' }}>
+                    <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem 0' }}>
                         Security & Password
                     </h1>
-                    <p style={{ fontSize: '0.85rem', color: '#64748B', margin: 0 }}>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0 }}>
                         Manage and reset your CareerPulse account password securely.
                     </p>
                 </div>
@@ -149,7 +149,7 @@ export default function SecurityClientPage() {
                         justifyContent: 'space-between',
                         marginBottom: '1.75rem',
                         paddingBottom: '1rem',
-                        borderBottom: '1px solid #F1F5F9',
+                        borderBottom: '1px solid var(--border-subtle)',
                     }}
                 >
                     <span
@@ -225,7 +225,7 @@ export default function SecurityClientPage() {
                 {step === 'REQUEST_OTP' && (
                     <form onSubmit={handleRequestOtp}>
                         <div style={{ marginBottom: '1.25rem' }}>
-                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#334155', marginBottom: '0.45rem' }}>
+                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.45rem' }}>
                                 Account Email
                             </label>
                             <input
@@ -238,13 +238,13 @@ export default function SecurityClientPage() {
                                     width: '100%',
                                     padding: '0.75rem 0.85rem',
                                     color: 'black',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--border-strong)',
                                     fontSize: '0.875rem',
                                     outline: 'none',
                                     boxSizing: 'border-box',
                                 }}
                             />
-                            <span style={{ fontSize: '0.75rem', color: '#94A3B8', display: 'block', marginTop: '0.4rem' }}>
+                            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginTop: '0.4rem' }}>
                                 A 6-digit security code will be sent to your registered email.
                             </span>
                         </div>
@@ -273,7 +273,7 @@ export default function SecurityClientPage() {
                 {step === 'VERIFY_OTP' && (
                     <form onSubmit={handleVerifyOtp}>
                         <div style={{ marginBottom: '1.25rem' }}>
-                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#334155', marginBottom: '0.45rem' }}>
+                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.45rem' }}>
                                 Enter 6-Digit OTP
                             </label>
                             <input
@@ -286,17 +286,17 @@ export default function SecurityClientPage() {
                                 style={{
                                     width: '100%',
                                     padding: '0.75rem',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--border-strong)',
                                     fontSize: '1.25rem',
                                     fontWeight: 700,
                                     textAlign: 'center',
                                     letterSpacing: '6px',
-                                    color: '#0F172A',
+                                    color: 'var(--text-primary)',
                                     outline: 'none',
                                     boxSizing: 'border-box',
                                 }}
                             />
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#64748B', marginTop: '0.5rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
                                 <span>Valid for 10 minutes</span>
                                 <span
                                     onClick={() => setStep('REQUEST_OTP')}
@@ -331,7 +331,7 @@ export default function SecurityClientPage() {
                 {step === 'RESET_PASSWORD' && (
                     <form onSubmit={handleResetPassword}>
                         <div style={{ marginBottom: '1rem' }}>
-                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#334155', marginBottom: '0.45rem' }}>
+                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.45rem' }}>
                                 New Password
                             </label>
                             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -344,7 +344,7 @@ export default function SecurityClientPage() {
                                     style={{
                                         width: '100%',
                                         padding: '0.75rem 2.5rem 0.75rem 0.85rem',
-                                        border: '1px solid #CBD5E1',
+                                        border: '1px solid var(--border-strong)',
                                         fontSize: '0.875rem',
                                         outline: 'none',
                                         boxSizing: 'border-box',
@@ -359,7 +359,7 @@ export default function SecurityClientPage() {
                                         background: 'transparent',
                                         border: 'none',
                                         cursor: 'pointer',
-                                        color: '#64748B',
+                                        color: 'var(--text-secondary)',
                                         padding: 0,
                                     }}
                                 >
@@ -369,7 +369,7 @@ export default function SecurityClientPage() {
                         </div>
 
                         <div style={{ marginBottom: '1rem' }}>
-                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#334155', marginBottom: '0.45rem' }}>
+                            <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.45rem' }}>
                                 Confirm New Password
                             </label>
                             <input
@@ -381,7 +381,7 @@ export default function SecurityClientPage() {
                                 style={{
                                     width: '100%',
                                     padding: '0.75rem 0.85rem',
-                                    border: '1px solid #CBD5E1',
+                                    border: '1px solid var(--border-strong)',
                                     fontSize: '0.875rem',
                                     outline: 'none',
                                     boxSizing: 'border-box',
@@ -392,15 +392,15 @@ export default function SecurityClientPage() {
                         {/* পাসওয়ার্ড রিকোয়ারমেন্টস চেকলিস্ট */}
                         <div
                             style={{
-                                backgroundColor: '#F8FAFC',
-                                border: '1px solid #E2E8F0',
+                                backgroundColor: 'var(--bg-subtle)',
+                                border: '1px solid var(--border-subtle)',
                                 padding: '0.75rem 0.85rem',
                                 fontSize: '0.75rem',
                                 marginBottom: '1.25rem',
                                 lineHeight: 1.6,
                             }}
                         >
-                            <div style={{ fontWeight: 600, color: '#334155', marginBottom: '0.25rem' }}>
+                            <div style={{ fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.25rem' }}>
                                 Password Must Contain:
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
@@ -461,10 +461,10 @@ export default function SecurityClientPage() {
                         >
                             ✓
                         </div>
-                        <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+                        <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.5rem 0' }}>
                             Password Reset Complete!
                         </h2>
-                        <p style={{ fontSize: '0.85rem', color: '#64748B', margin: '0 0 1.5rem 0' }}>
+                        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '0 0 1.5rem 0' }}>
                             Your account password has been updated successfully.
                         </p>
                         <button

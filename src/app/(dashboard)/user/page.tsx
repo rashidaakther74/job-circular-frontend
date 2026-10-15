@@ -42,8 +42,8 @@ export default async function UserDashboardPage() {
 
       {/* Welcome Banner */}
       <div style={{
-        background: '#FFFFFF',
-        border: '1px solid #E2E8F0',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)',
         padding: '2.25rem 2.5rem',
         boxShadow: '0 4px 20px rgba(15, 23, 42, 0.03)',
         position: 'relative',
@@ -65,7 +65,7 @@ export default async function UserDashboardPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: '#EFF6FF',
+              background: 'var(--secondary-light)',
               border: '1px solid #DBEAFE',
               padding: '0.3rem 0.75rem',
               color: '#2563EB',
@@ -77,10 +77,10 @@ export default async function UserDashboardPage() {
             }}>
               <Sparkles size={14} /> Personal Candidate Hub
             </div>
-            <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.4rem 0', letterSpacing: '-0.025em' }}>
+            <h1 style={{ fontSize: '1.9rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.4rem 0', letterSpacing: '-0.025em' }}>
               Welcome back, {user.name.split(' ')[0]}! 👋
             </h1>
-            <p style={{ color: '#64748B', fontSize: '0.94rem', margin: 0, lineHeight: 1.5 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', margin: 0, lineHeight: 1.5 }}>
               Here is your personal job application tracker, exam dates, and saved circular notices.
             </p>
           </div>
@@ -114,19 +114,19 @@ export default async function UserDashboardPage() {
         gap: '1.5rem',
       }}>
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           padding: '1.75rem',
           boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Tracked Applications
             </span>
             <div style={{
               width: '2.25rem',
               height: '2.25rem',
-              background: '#EFF6FF',
+              background: 'var(--secondary-light)',
               border: '1px solid #DBEAFE',
               display: 'flex',
               alignItems: 'center',
@@ -136,53 +136,53 @@ export default async function UserDashboardPage() {
               <FileText size={16} />
             </div>
           </div>
-          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
             {applications.length}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '0.45rem', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.45rem', fontWeight: 600 }}>
             Recorded in personal diary
           </div>
         </div>
 
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           padding: '1.75rem',
           boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Saved Bookmarks
             </span>
             <div style={{
               width: '2.25rem',
               height: '2.25rem',
-              background: '#F8FAFC',
-              border: '1px solid #E2E8F0',
+              background: 'var(--bg-subtle)',
+              border: '1px solid var(--border-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#0F172A',
+              color: 'var(--text-primary)',
             }}>
               <Bookmark size={16} />
             </div>
           </div>
-          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
             {savedJobs.length}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '0.45rem', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.45rem', fontWeight: 600 }}>
             Active circular notices
           </div>
         </div>
 
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           padding: '1.75rem',
           boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '0.82rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Upcoming Exams
             </span>
             <div style={{
@@ -198,10 +198,10 @@ export default async function UserDashboardPage() {
               <Calendar size={16} />
             </div>
           </div>
-          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.1 }}>
+          <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.1 }}>
             {applications.filter((a) => a.examDate).length}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '0.45rem', fontWeight: 600 }}>
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.45rem', fontWeight: 600 }}>
             Scheduled exam dates
           </div>
         </div>
@@ -209,8 +209,8 @@ export default async function UserDashboardPage() {
 
       {/* Recent Tracked Applications Table / List */}
       <div style={{
-        background: '#FFFFFF',
-        border: '1px solid #E2E8F0',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)',
         padding: '2rem',
         boxShadow: '0 4px 20px rgba(15, 23, 42, 0.02)',
       }}>
@@ -221,14 +221,14 @@ export default async function UserDashboardPage() {
           flexWrap: 'wrap',
           gap: '1rem',
           marginBottom: '1.5rem',
-          borderBottom: '1px solid #E2E8F0',
+          borderBottom: '1px solid var(--border-subtle)',
           paddingBottom: '1.25rem',
         }}>
           <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem 0' }}>
               Recent Applications in Your Diary
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.84rem', margin: 0 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', margin: 0 }}>
               Keep your application tracking notes, roll numbers, and payment verification codes organized.
             </p>
           </div>
@@ -242,9 +242,9 @@ export default async function UserDashboardPage() {
               padding: '0.55rem 1rem',
               fontSize: '0.82rem',
               fontWeight: 700,
-              color: '#0F172A',
-              background: '#FFFFFF',
-              border: '1px solid #E2E8F0',
+              color: 'var(--text-primary)',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border-subtle)',
               textDecoration: 'none',
             }}
             className="hover:border-blue-600 hover:text-blue-600 transition-colors"
@@ -259,20 +259,20 @@ export default async function UserDashboardPage() {
             <div style={{
               width: '3.5rem',
               height: '3.5rem',
-              background: '#F8FAFC',
-              border: '1px solid #E2E8F0',
+              background: 'var(--bg-subtle)',
+              border: '1px solid var(--border-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 1rem auto',
-              color: '#94A3B8',
+              color: 'var(--text-muted)',
             }}>
               <FileText size={24} />
             </div>
-            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0F172A', marginBottom: '0.4rem' }}>
+            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
               No Tracked Applications Yet
             </h4>
-            <p style={{ color: '#64748B', fontSize: '0.86rem', maxWidth: '440px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem', maxWidth: '440px', margin: '0 auto 1.5rem auto', lineHeight: 1.5 }}>
               When you apply for a job on the official employer website, click "Mark as Applied" on the circular page to track it here.
             </p>
             <Link
@@ -300,8 +300,8 @@ export default async function UserDashboardPage() {
                 <div
                   key={app.id}
                   style={{
-                    background: '#F8FAFC',
-                    border: '1px solid #E2E8F0',
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-subtle)',
                     padding: '1.25rem 1.5rem',
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -321,24 +321,24 @@ export default async function UserDashboardPage() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.3rem',
-                          background: '#FFFFFF',
-                          border: '1px solid #E2E8F0',
+                          background: 'var(--bg-card)',
+                          border: '1px solid var(--border-subtle)',
                           padding: '0.2rem 0.55rem',
                           fontSize: '0.74rem',
                           fontWeight: 600,
-                          color: '#475569',
+                          color: 'var(--text-secondary)',
                         }}>
                           <Building2 size={12} color="#2563EB" /> {app.job.organization.name}
                         </span>
                       )}
                     </div>
 
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0' }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem 0' }}>
                       {app.job?.title || 'Job Circular Application'}
                     </h3>
 
-                    <div style={{ fontSize: '0.8rem', color: '#64748B', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
-                      <span>Tracked: <strong style={{ color: '#334155' }}>{formatDate(app.createdAt)}</strong></span>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
+                      <span>Tracked: <strong style={{ color: 'var(--text-secondary)' }}>{formatDate(app.createdAt)}</strong></span>
                       {app.examDate && (
                         <span style={{ color: '#D97706', fontWeight: 700 }}>
                           Exam: {formatDate(app.examDate)}
@@ -360,9 +360,9 @@ export default async function UserDashboardPage() {
                           padding: '0.5rem 0.85rem',
                           fontSize: '0.8rem',
                           fontWeight: 700,
-                          color: '#475569',
-                          background: '#FFFFFF',
-                          border: '1px solid #CBD5E1',
+                          color: 'var(--text-secondary)',
+                          background: 'var(--bg-card)',
+                          border: '1px solid var(--border-strong)',
                           textDecoration: 'none',
                         }}
                         className="hover:border-blue-600 hover:text-blue-600 transition-colors"
@@ -402,7 +402,7 @@ export default async function UserDashboardPage() {
       {recommendedCirculars.length > 0 && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
               Recommended For You
             </h2>
             <Link

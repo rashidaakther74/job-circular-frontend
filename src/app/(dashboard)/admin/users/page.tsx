@@ -11,7 +11,7 @@ import {
     ChevronRight,
     Search,
     EyeOff
-} from 'lucide-react';
+} from '@/components/common/Icons';
 import { revalidatePath } from 'next/cache';
 import { getAccessToken } from '@/lib/auth';
 import DeleteUserButton from './DeleteUserButton';
@@ -129,9 +129,9 @@ export default async function AdminUsersPage({
             {/* ১. প্রিমিয়াম হেডার কার্ড */}
             <div
                 style={{
-                    background: '#FFFFFF',
+                    background: 'var(--bg-card)',
                     borderRadius: '16px',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--border-subtle)',
                     padding: '2rem 2.25rem',
                     boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
                     display: 'flex',
@@ -149,7 +149,7 @@ export default async function AdminUsersPage({
                             letterSpacing: '0.08em',
                             textTransform: 'uppercase',
                             color: '#2563EB',
-                            background: '#EFF6FF',
+                            background: 'var(--secondary-light)',
                             padding: '0.3rem 0.75rem',
                             borderRadius: '6px',
                             display: 'inline-block',
@@ -157,10 +157,10 @@ export default async function AdminUsersPage({
                     >
                         User Administration
                     </span>
-                    <h1 style={{ fontSize: '1.85rem', fontWeight: 800, color: '#0F172A', margin: '0.6rem 0 0.35rem 0' }}>
+                    <h1 style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0.6rem 0 0.35rem 0' }}>
                         System Users
                     </h1>
-                    <p style={{ fontSize: '0.9rem', color: '#64748B', margin: 0 }}>
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
                         Inspect portal candidates, manage access rights, and assign platform roles.
                     </p>
                 </div>
@@ -181,7 +181,7 @@ export default async function AdminUsersPage({
                             fontSize: '0.88rem',
                             fontWeight: 700,
                             textDecoration: 'none',
-                            border: isTableView ? '1px solid #CBD5E1' : 'none',
+                            border: isTableView ? '1px solid var(--border-strong)' : 'none',
                             boxShadow: isTableView ? 'none' : '0 4px 12px rgba(15, 23, 42, 0.25)',
                         }}
                     >
@@ -204,9 +204,9 @@ export default async function AdminUsersPage({
             {!isTableView && !searchTerm && !selectedRole && (
                 <div
                     style={{
-                        background: '#FFFFFF',
+                        background: 'var(--bg-card)',
                         borderRadius: '16px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--border-subtle)',
                         padding: '2.5rem',
                         boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
                         display: 'flex',
@@ -220,7 +220,7 @@ export default async function AdminUsersPage({
                                 width: '42px',
                                 height: '42px',
                                 borderRadius: '10px',
-                                background: '#EFF6FF',
+                                background: 'var(--secondary-light)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -230,10 +230,10 @@ export default async function AdminUsersPage({
                             <Shield size={22} />
                         </div>
                         <div>
-                            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                                 Platform Control & Security Guardrails
                             </h2>
-                            <p style={{ fontSize: '0.85rem', color: '#64748B', margin: '3px 0 0 0' }}>
+                            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '3px 0 0 0' }}>
                                 Administrative protocols for user directory and security actions.
                             </p>
                         </div>
@@ -247,20 +247,20 @@ export default async function AdminUsersPage({
                             marginTop: '1rem',
                         }}
                     >
-                        <div style={{ padding: '1.25rem', background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0F172A', marginBottom: '0.35rem' }}>
+                        <div style={{ padding: '1.25rem', background: 'var(--bg-subtle)', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
+                            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
                                 Total Accounts
                             </div>
-                            <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0, lineHeight: 1.5 }}>
+                            <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                                 Currently <strong>{pagination.total || users.length}</strong> registered candidate accounts exist in the database.
                             </p>
                         </div>
 
-                        <div style={{ padding: '1.25rem', background: '#F8FAFC', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-                            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0F172A', marginBottom: '0.35rem' }}>
+                        <div style={{ padding: '1.25rem', background: 'var(--bg-subtle)', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
+                            <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
                                 Role Delegation
                             </div>
-                            <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0, lineHeight: 1.5 }}>
+                            <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
                                 Promote candidates to ADMIN or adjust privileges directly via dropdown controls.
                             </p>
                         </div>
@@ -272,9 +272,9 @@ export default async function AdminUsersPage({
             {(isTableView || searchTerm || selectedRole) && (
                 <div
                     style={{
-                        background: '#FFFFFF',
+                        background: 'var(--bg-card)',
                         borderRadius: '16px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--border-subtle)',
                         boxShadow: '0 2px 4px rgba(15, 23, 42, 0.04)',
                         overflow: 'hidden',
                     }}
@@ -283,7 +283,7 @@ export default async function AdminUsersPage({
                     <div
                         style={{
                             padding: '1.25rem 1.75rem',
-                            borderBottom: '1px solid #E2E8F0',
+                            borderBottom: '1px solid var(--border-subtle)',
                             display: 'flex',
                             justifyContent: 'space-between',
                             alignItems: 'center',
@@ -292,7 +292,7 @@ export default async function AdminUsersPage({
                             background: '#FAFAFC',
                         }}
                     >
-                        <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0F172A' }}>
+                        <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                             All System Users ({pagination.total || users.length})
                         </div>
 
@@ -304,11 +304,11 @@ export default async function AdminUsersPage({
                                 defaultValue={selectedRole}
                                 style={{
                                     padding: '0.55rem 0.85rem',
-                                    background: '#FFFFFF',
-                                    border: '1px solid #CBD5E1',
+                                    background: 'var(--bg-card)',
+                                    border: '1px solid var(--border-strong)',
                                     borderRadius: '8px',
                                     fontSize: '0.84rem',
-                                    color: '#0F172A',
+                                    color: 'var(--text-primary)',
                                     outline: 'none',
                                     cursor: 'pointer',
                                 }}
@@ -326,7 +326,7 @@ export default async function AdminUsersPage({
                                         left: '12px',
                                         top: '50%',
                                         transform: 'translateY(-50%)',
-                                        color: '#94A3B8',
+                                        color: 'var(--text-muted)',
                                     }}
                                 />
                                 <input
@@ -337,11 +337,11 @@ export default async function AdminUsersPage({
                                     style={{
                                         width: '100%',
                                         padding: '0.55rem 0.75rem 0.55rem 2.3rem',
-                                        background: '#FFFFFF',
-                                        border: '1px solid #CBD5E1',
+                                        background: 'var(--bg-card)',
+                                        border: '1px solid var(--border-strong)',
                                         borderRadius: '8px',
                                         fontSize: '0.84rem',
-                                        color: '#0F172A',
+                                        color: 'var(--text-primary)',
                                         outline: 'none',
                                         boxSizing: 'border-box',
                                     }}
@@ -376,19 +376,19 @@ export default async function AdminUsersPage({
                     <div style={{ overflowX: 'auto', width: '100%' }}>
                         <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '780px' }}>
                             <thead>
-                                <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
-                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>User Details</th>
-                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Role / Privilege</th>
-                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Status</th>
-                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Engagement</th>
-                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Registered</th>
-                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'right' }}>Admin Controls</th>
+                                <tr style={{ background: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
+                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>User Details</th>
+                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Role / Privilege</th>
+                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Status</th>
+                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Engagement</th>
+                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Registered</th>
+                                    <th style={{ padding: '0.9rem 1.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', textAlign: 'right' }}>Admin Controls</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {users.length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} style={{ padding: '3.5rem', textAlign: 'center', color: '#94A3B8', fontSize: '0.88rem' }}>
+                                        <td colSpan={6} style={{ padding: '3.5rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
                                             No registered users found matching the query.
                                         </td>
                                     </tr>
@@ -400,7 +400,7 @@ export default async function AdminUsersPage({
                                             <tr
                                                 key={user.id}
                                                 style={{
-                                                    borderBottom: idx === users.length - 1 ? 'none' : '1px solid #F1F5F9',
+                                                    borderBottom: idx === users.length - 1 ? 'none' : '1px solid var(--border-subtle)',
                                                     background: user.isActive ? '#FFFFFF' : '#FEF2F2',
                                                     transition: 'background 0.15s ease',
                                                 }}
@@ -412,13 +412,13 @@ export default async function AdminUsersPage({
                                                                 width: '38px',
                                                                 height: '38px',
                                                                 borderRadius: '50%',
-                                                                background: '#F1F5F9',
-                                                                border: '1px solid #CBD5E1',
+                                                                background: 'var(--bg-subtle)',
+                                                                border: '1px solid var(--border-strong)',
                                                                 display: 'flex',
                                                                 alignItems: 'center',
                                                                 justifyContent: 'center',
                                                                 fontWeight: 700,
-                                                                color: '#334155',
+                                                                color: 'var(--text-secondary)',
                                                                 overflow: 'hidden',
                                                                 flexShrink: 0,
                                                             }}
@@ -430,10 +430,10 @@ export default async function AdminUsersPage({
                                                             )}
                                                         </div>
                                                         <div>
-                                                            <div style={{ fontWeight: 600, color: '#0F172A', fontSize: '0.9rem' }}>
+                                                            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>
                                                                 {user.name || 'Candidate User'}
                                                             </div>
-                                                            <div style={{ fontSize: '0.78rem', color: '#64748B', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '2px' }}>
+                                                            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '2px' }}>
                                                                 <Mail size={12} />
                                                                 {user.email}
                                                             </div>
@@ -460,7 +460,7 @@ export default async function AdminUsersPage({
                                                                 fontWeight: 700,
                                                                 padding: '0.3rem 0.55rem',
                                                                 borderRadius: '6px',
-                                                                border: user.role === 'ADMIN' ? '1px solid #DDD6FE' : '1px solid #CBD5E1',
+                                                                border: user.role === 'ADMIN' ? '1px solid #DDD6FE' : '1px solid var(--border-strong)',
                                                                 background: user.role === 'ADMIN' ? '#F5F3FF' : '#F8FAFC',
                                                                 color: user.role === 'ADMIN' ? '#7C3AED' : '#334155',
                                                                 cursor: 'pointer',
@@ -492,7 +492,7 @@ export default async function AdminUsersPage({
                                                 </td>
 
                                                 <td style={{ padding: '1rem 1.5rem' }}>
-                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', fontSize: '0.8rem', color: '#64748B' }}>
+                                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                                                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }} title="Submitted Applications">
                                                             <Briefcase size={13} color="#94A3B8" />
                                                             {user._count?.applications ?? 0}
@@ -504,7 +504,7 @@ export default async function AdminUsersPage({
                                                     </div>
                                                 </td>
 
-                                                <td style={{ padding: '1rem 1.5rem', color: '#64748B', fontSize: '0.82rem' }}>
+                                                <td style={{ padding: '1rem 1.5rem', color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
                                                     {new Date(user.createdAt).toLocaleDateString()}
                                                 </td>
 
@@ -555,10 +555,10 @@ export default async function AdminUsersPage({
                                 display: 'flex',
                                 justifyContent: 'space-between',
                                 alignItems: 'center',
-                                borderTop: '1px solid #E2E8F0',
-                                background: '#F8FAFC',
+                                borderTop: '1px solid var(--border-subtle)',
+                                background: 'var(--bg-subtle)',
                                 fontSize: '0.85rem',
-                                color: '#64748B',
+                                color: 'var(--text-secondary)',
                             }}
                         >
                             <div>
@@ -576,9 +576,9 @@ export default async function AdminUsersPage({
                                             gap: '0.25rem',
                                             padding: '0.35rem 0.75rem',
                                             borderRadius: '6px',
-                                            border: '1px solid #CBD5E1',
-                                            background: '#FFFFFF',
-                                            color: '#334155',
+                                            border: '1px solid var(--border-strong)',
+                                            background: 'var(--bg-card)',
+                                            color: 'var(--text-secondary)',
                                             textDecoration: 'none',
                                         }}
                                     >
@@ -597,9 +597,9 @@ export default async function AdminUsersPage({
                                             gap: '0.25rem',
                                             padding: '0.35rem 0.75rem',
                                             borderRadius: '6px',
-                                            border: '1px solid #CBD5E1',
-                                            background: '#FFFFFF',
-                                            color: '#334155',
+                                            border: '1px solid var(--border-strong)',
+                                            background: 'var(--bg-card)',
+                                            color: 'var(--text-secondary)',
                                             textDecoration: 'none',
                                         }}
                                     >

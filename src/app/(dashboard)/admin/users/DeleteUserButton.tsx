@@ -65,13 +65,13 @@ export default function DeleteUserButton({ userId, userName, userEmail, onDelete
                 >
                     <div
                         style={{
-                            background: '#FFFFFF',
+                            background: 'var(--bg-card)',
                             borderRadius: '20px',
                             maxWidth: '460px',
                             width: '100%',
                             padding: '2rem',
                             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-                            border: '1px solid #E2E8F0',
+                            border: '1px solid var(--border-subtle)',
                         }}
                     >
                         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
@@ -95,7 +95,7 @@ export default function DeleteUserButton({ userId, userName, userEmail, onDelete
                                 style={{
                                     background: 'transparent',
                                     border: 'none',
-                                    color: '#94A3B8',
+                                    color: 'var(--text-muted)',
                                     cursor: 'pointer',
                                     padding: '0.25rem',
                                 }}
@@ -104,23 +104,23 @@ export default function DeleteUserButton({ userId, userName, userEmail, onDelete
                             </button>
                         </div>
 
-                        <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.5rem 0' }}>
                             Confirm Account Deletion
                         </h3>
 
-                        <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
-                            Are you sure you want to permanently remove <strong style={{ color: '#0F172A' }}>{userName}</strong>? All their applications and saved records will be permanently purged.
+                        <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
+                            Are you sure you want to permanently remove <strong style={{ color: 'var(--text-primary)' }}>{userName}</strong>? All their applications and saved records will be permanently purged.
                         </p>
 
                         <div
                             style={{
                                 marginTop: '1.25rem',
                                 padding: '0.85rem 1rem',
-                                background: '#F8FAFC',
+                                background: 'var(--bg-subtle)',
                                 borderRadius: '10px',
-                                border: '1px solid #E2E8F0',
+                                border: '1px solid var(--border-subtle)',
                                 fontSize: '0.82rem',
-                                color: '#475569',
+                                color: 'var(--text-secondary)',
                             }}
                         >
                             Email: <strong>{userEmail}</strong>
@@ -133,9 +133,9 @@ export default function DeleteUserButton({ userId, userName, userEmail, onDelete
                                 style={{
                                     padding: '0.65rem 1.25rem',
                                     borderRadius: '10px',
-                                    background: '#FFFFFF',
-                                    border: '1px solid #CBD5E1',
-                                    color: '#475569',
+                                    background: 'var(--bg-card)',
+                                    border: '1px solid var(--border-strong)',
+                                    color: 'var(--text-secondary)',
                                     fontSize: '0.88rem',
                                     fontWeight: 600,
                                     cursor: 'pointer',

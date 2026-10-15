@@ -36,13 +36,17 @@ export default function CircularCard({
   const bookmarked = isBookmarked !== undefined ? isBookmarked : !!circular.isSaved;
 
   return (
-    <div className="glass-card-interactive" style={{
+    <div className="glass-card-interactive circular-card" style={{
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'space-between',
       padding: '1.5rem',
       position: 'relative',
       height: '100%',
+      background: 'var(--bg-card)',
+      border: '1px solid var(--border-subtle)',
+      borderRadius: 'var(--radius-lg)',
+      boxShadow: 'var(--shadow-md)',
     }}>
       {/* Top Meta Bar */}
       <div>
@@ -54,14 +58,14 @@ export default function CircularCard({
           marginBottom: '1rem',
         }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-            <span className={`badge ${orgBadge.className}`}>
+            <span className={`badge circular-card__badge ${orgBadge.className}`}>
               {isGovt && <ShieldCheck size={12} />} {orgBadge.label}
             </span>
-            <span className="badge badge-neutral" style={{ fontSize: '0.75rem' }}>
+            <span className="badge circular-card__badge badge-neutral" style={{ fontSize: '0.75rem' }}>
               {primaryCategory}
             </span>
             {circular.featured && (
-              <span className="badge badge-tech" style={{ fontSize: '0.75rem', background: 'rgba(56, 189, 248, 0.15)', color: '#38BDF8', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
+              <span className="badge circular-card__badge badge-featured" style={{ fontSize: '0.75rem' }}>
                 Featured
               </span>
             )}
@@ -112,7 +116,8 @@ export default function CircularCard({
           display: 'grid',
           gridTemplateColumns: 'repeat(2, 1fr)',
           gap: '0.65rem',
-          background: 'rgba(0, 0, 0, 0.25)',
+          background: 'var(--bg-subtle)',
+          border: '1px solid var(--border-subtle)',
           padding: '0.75rem 1rem',
           borderRadius: 'var(--radius-md)',
           marginBottom: '1.25rem',
@@ -168,9 +173,9 @@ export default function CircularCard({
           <span style={{
             fontWeight: 600,
             color: deadlineInfo.isExpired
-              ? '#F43F5E'
+              ? 'var(--deadline-danger)'
               : deadlineInfo.days <= 3
-              ? '#FBBF24'
+              ? 'var(--deadline-warning)'
               : 'var(--text-secondary)',
           }}>
             {deadlineInfo.label}

@@ -74,7 +74,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
           left: 0,
           width: '100%',
           zIndex: 9999,
-          background: '#FFFFFF',
+          background: 'var(--bg-card)',
           display: 'flex',
           flexDirection: 'column',
         }}
@@ -83,8 +83,8 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
 
         <header
           style={{
-            background: '#FFFFFF',
-            borderBottom: '1px solid #E2E8F0',
+            background: 'var(--bg-card)',
+            borderBottom: '1px solid var(--border-subtle)',
             boxShadow: '0 2px 4px rgba(15, 23, 42, 0.03)',
             width: '100%',
           }}
@@ -118,9 +118,9 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                 alignItems: 'center',
                 gap: '0.4rem',
                 padding: '0.25rem 0.35rem',
-                background: '#F8FAFC',
+                background: 'var(--bg-subtle)',
                 borderRadius: '999px',
-                border: '1px solid #E2E8F0',
+                border: '1px solid var(--border-subtle)',
               }}
               className="desktop-nav"
             >
@@ -133,7 +133,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                     style={{
                       fontSize: '0.85rem',
                       fontWeight: isActive ? 700 : 500,
-                      color: isActive ? '#FFFFFF' : '#475569',
+                      color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
                       background: isActive
                         ? 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)'
                         : 'transparent',
@@ -163,11 +163,11 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                   display: 'none',
                   alignItems: 'center',
                   gap: '0.45rem',
-                  color: '#475569',
+                  color: 'var(--text-secondary)',
                   fontSize: '0.825rem',
                   fontWeight: 500,
-                  background: '#F8FAFC',
-                  border: '1px solid #E2E8F0',
+                  background: 'var(--bg-subtle)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '6px',
                   padding: '0.45rem 0.85rem',
                   textDecoration: 'none',
@@ -179,10 +179,10 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                 <kbd
                   style={{
                     fontSize: '0.68rem',
-                    background: '#E2E8F0',
+                    background: 'var(--bg-subtle)',
                     padding: '1px 5px',
                     borderRadius: '4px',
-                    color: '#334155',
+                    color: 'var(--text-secondary)',
                     marginLeft: '0.2rem',
                   }}
                 >
@@ -200,8 +200,8 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                       alignItems: 'center',
                       gap: '0.6rem',
                       padding: '0.4rem 0.75rem 0.4rem 0.5rem',
-                      background: '#F8FAFC',
-                      border: '1px solid #E2E8F0',
+                      background: 'var(--bg-subtle)',
+                      border: '1px solid var(--border-subtle)',
                       borderRadius: '999px',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
@@ -225,7 +225,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                     </div>
 
                     <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ fontSize: '0.825rem', fontWeight: 700, color: '#0F172A', lineHeight: 1.2 }}>
+                      <span style={{ fontSize: '0.825rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2 }}>
                         {currentUser.name?.split(' ')[0] || 'Account'}
                       </span>
                       <span style={{ fontSize: '0.68rem', fontWeight: 600, color: '#2563EB' }}>
@@ -233,7 +233,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                       </span>
                     </div>
 
-                    <ChevronDown size={14} style={{ color: '#64748B', marginLeft: '0.2rem' }} />
+                    <ChevronDown size={14} style={{ color: 'var(--text-secondary)', marginLeft: '0.2rem' }} />
                   </button>
 
                   {userDropdownOpen && (
@@ -243,9 +243,9 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                         right: 0,
                         top: 'calc(100% + 0.6rem)',
                         width: '230px',
-                        background: '#FFFFFF',
+                        background: 'var(--bg-card)',
                         borderRadius: '12px',
-                        border: '1px solid #E2E8F0',
+                        border: '1px solid var(--border-subtle)',
                         boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05)',
                         padding: '0.5rem',
                         display: 'flex',
@@ -257,14 +257,14 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                       <div
                         style={{
                           padding: '0.6rem 0.75rem',
-                          borderBottom: '1px solid #F1F5F9',
+                          borderBottom: '1px solid var(--border-subtle)',
                           marginBottom: '0.25rem',
                         }}
                       >
-                        <div style={{ fontSize: '0.825rem', fontWeight: 700, color: '#0F172A' }}>
+                        <div style={{ fontSize: '0.825rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                           {currentUser.name}
                         </div>
-                        <div style={{ fontSize: '0.72rem', color: '#64748B', wordBreak: 'break-all' }}>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', wordBreak: 'break-all' }}>
                           {currentUser.email || 'Authorized Account'}
                         </div>
                       </div>
@@ -279,10 +279,10 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                           padding: '0.55rem 0.75rem',
                           fontSize: '0.825rem',
                           fontWeight: 600,
-                          color: '#0F172A',
+                          color: 'var(--text-primary)',
                           textDecoration: 'none',
                           borderRadius: '8px',
-                          background: '#EFF6FF',
+                          background: 'var(--secondary-light)',
                         }}
                       >
                         {currentUser.role === 'ADMIN' || currentUser.role === 'PUBLISHER' ? (
@@ -303,7 +303,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                           padding: '0.55rem 0.75rem',
                           fontSize: '0.825rem',
                           fontWeight: 500,
-                          color: '#334155',
+                          color: 'var(--text-secondary)',
                           textDecoration: 'none',
                           borderRadius: '8px',
                         }}
@@ -312,7 +312,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                         <span>Saved Notices</span>
                       </Link>
 
-                      <div style={{ height: '1px', background: '#F1F5F9', margin: '0.25rem 0' }} />
+                      <div style={{ height: '1px', background: 'var(--bg-subtle)', margin: '0.25rem 0' }} />
 
                       <button
                         type="button"
@@ -366,9 +366,9 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 style={{
                   padding: '0.45rem',
-                  color: '#0F172A',
-                  background: '#F8FAFC',
-                  border: '1px solid #E2E8F0',
+                  color: 'var(--text-primary)',
+                  background: 'var(--bg-subtle)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '6px',
                   cursor: 'pointer',
                   display: 'flex',
@@ -387,8 +387,8 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
         {mobileMenuOpen && (
           <div
             style={{
-              background: '#FFFFFF',
-              borderBottom: '1px solid #E2E8F0',
+              background: 'var(--bg-card)',
+              borderBottom: '1px solid var(--border-subtle)',
               padding: '1.25rem 1.5rem',
               display: 'flex',
               flexDirection: 'column',
@@ -420,7 +420,7 @@ export default function Navbar({ currentUser }: { currentUser?: UserSession | nu
             })}
 
             {currentUser && (
-              <div style={{ borderTop: '1px solid #E2E8F0', marginTop: '0.5rem', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div style={{ borderTop: '1px solid var(--border-subtle)', marginTop: '0.5rem', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <Link
                   href={dashboardHref}
                   onClick={() => setMobileMenuOpen(false)}

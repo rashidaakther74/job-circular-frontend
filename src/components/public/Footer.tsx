@@ -5,10 +5,10 @@ import { ShieldCheck, ArrowRight } from '@/components/common/Icons';
 export default function Footer() {
   return (
     <footer style={{
-      background: '#FFFFFF',
-      borderTop: '1px solid #E2E8F0',
+      background: 'var(--bg-card)',
+      borderTop: '1px solid var(--border-subtle)',
       padding: '4rem 1.5rem 2rem 1.5rem',
-      color: '#0F172A',
+      color: 'var(--text-primary)',
     }}>
       <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
 
@@ -18,7 +18,7 @@ export default function Footer() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '3rem',
           paddingBottom: '3rem',
-          borderBottom: '1px solid #F1F5F9',
+          borderBottom: '1px solid var(--border-subtle)',
         }}>
           {/* Col 1: Brand & Identity */}
           <div style={{ maxWidth: '340px' }}>
@@ -28,7 +28,7 @@ export default function Footer() {
 
             <p style={{
               fontSize: '0.86rem',
-              color: '#64748B',
+              color: 'var(--text-secondary)',
               lineHeight: 1.6,
               marginBottom: '1.25rem',
             }}>
@@ -39,7 +39,7 @@ export default function Footer() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: '#EFF6FF',
+              background: 'var(--secondary-light)',
               border: '1px solid #DBEAFE',
               padding: '0.35rem 0.75rem',
               fontSize: '0.75rem',
@@ -57,7 +57,7 @@ export default function Footer() {
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
-              color: '#0F172A',
+              color: 'var(--text-primary)',
               marginBottom: '1.25rem',
             }}>
               Job Disciplines
@@ -73,7 +73,7 @@ export default function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    style={{ color: '#64748B', textDecoration: 'none', transition: 'color 0.15s ease' }}
+                    style={{ color: 'var(--text-secondary)', textDecoration: 'none', transition: 'color 0.15s ease' }}
                     className="hover:text-blue-600"
                   >
                     {item.name}
@@ -90,7 +90,7 @@ export default function Footer() {
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
-              color: '#0F172A',
+              color: 'var(--text-primary)',
               marginBottom: '1.25rem',
             }}>
               Candidate Suite
@@ -107,7 +107,7 @@ export default function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    style={{ color: '#64748B', textDecoration: 'none', transition: 'color 0.15s ease' }}
+                    style={{ color: 'var(--text-secondary)', textDecoration: 'none', transition: 'color 0.15s ease' }}
                     className="hover:text-blue-600"
                   >
                     {item.name}
@@ -124,14 +124,14 @@ export default function Footer() {
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
-              color: '#0F172A',
+              color: 'var(--text-primary)',
               marginBottom: '1.25rem',
             }}>
               Compliance & Contact
             </div>
             <p style={{
               fontSize: '0.82rem',
-              color: '#64748B',
+              color: 'var(--text-secondary)',
               lineHeight: 1.55,
               marginBottom: '1rem',
             }}>
@@ -144,10 +144,10 @@ export default function Footer() {
               <Link href="/team-inbox" style={{ color: '#2563EB', fontWeight: 600, textDecoration: 'none' }}>
                 Contact Engineering Inbox &rarr;
               </Link>
-              <Link href="/privacy" style={{ color: '#64748B', textDecoration: 'none' }}>
+              <Link href="/privacy" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>
                 Privacy Policy & Candidate Rights &rarr;
               </Link>
-              <Link href="/terms" style={{ color: '#64748B', textDecoration: 'none' }}>
+              <Link href="/terms" style={{ color: 'var(--text-secondary)', textDecoration: 'none' }}>
                 Terms of Service & Aggregation &rarr;
               </Link>
             </div>
@@ -163,7 +163,7 @@ export default function Footer() {
           alignItems: 'center',
           gap: '1rem',
           fontSize: '0.8rem',
-          color: '#64748B',
+          color: 'var(--text-secondary)',
         }}>
           <div>
             &copy; 2026 CareerPulse Bangladesh. Official Recruitment Repository.
@@ -177,7 +177,7 @@ export default function Footer() {
               borderRadius: '0px',
               display: 'inline-block',
             }} />
-            <span style={{ fontWeight: 600, color: '#334155' }}>
+            <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>
               Official Application Gateways Active
             </span>
           </div>

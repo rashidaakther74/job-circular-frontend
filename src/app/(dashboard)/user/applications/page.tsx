@@ -41,7 +41,7 @@ export default async function UserApplicationsPage() {
         justifyContent: 'space-between',
         gap: '1rem',
         paddingBottom: '1.25rem',
-        borderBottom: '1px solid #E2E8F0',
+        borderBottom: '1px solid var(--border-subtle)',
       }}>
         <div>
           <div style={{
@@ -54,10 +54,10 @@ export default async function UserApplicationsPage() {
           }}>
             Candidate Tracking Workspace
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0F172A', margin: 0, letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.02em' }}>
             Application Diary
           </h1>
-          <p style={{ color: '#64748B', fontSize: '0.88rem', margin: '0.3rem 0 0 0' }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', margin: '0.3rem 0 0 0' }}>
             Manage submission dates, scheduled exam venues, and personal application credentials.
           </p>
         </div>
@@ -87,8 +87,8 @@ export default async function UserApplicationsPage() {
       {applications.length === 0 ? (
         /* Clean Minimal Empty State */
         <div style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           borderRadius: '12px',
           padding: '4rem 2rem',
           textAlign: 'center',
@@ -97,7 +97,7 @@ export default async function UserApplicationsPage() {
           <div style={{
             width: '3.5rem',
             height: '3.5rem',
-            background: '#EFF6FF',
+            background: 'var(--secondary-light)',
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
@@ -107,10 +107,10 @@ export default async function UserApplicationsPage() {
           }}>
             <FileText size={26} />
           </div>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
+          <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.5rem 0' }}>
             No circulars recorded yet
           </h3>
-          <p style={{ color: '#64748B', fontSize: '0.9rem', maxWidth: '440px', margin: '0 auto 1.75rem auto', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', maxWidth: '440px', margin: '0 auto 1.75rem auto', lineHeight: 1.6 }}>
             Whenever you submit an application on a government, bank, or private portal, track your tracking ID and status right here.
           </p>
           <Link
@@ -140,8 +140,8 @@ export default async function UserApplicationsPage() {
               <div
                 key={app.id}
                 style={{
-                  background: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '10px',
                   padding: '1.25rem 1.5rem',
                   boxShadow: '0 1px 3px rgba(0, 0, 0, 0.03)',
@@ -168,25 +168,25 @@ export default async function UserApplicationsPage() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.3rem',
-                          background: '#F8FAFC',
-                          border: '1px solid #E2E8F0',
+                          background: 'var(--bg-subtle)',
+                          border: '1px solid var(--border-subtle)',
                           padding: '0.2rem 0.6rem',
                           borderRadius: '4px',
                           fontSize: '0.74rem',
                           fontWeight: 600,
-                          color: '#475569',
+                          color: 'var(--text-secondary)',
                         }}>
                           <Building2 size={12} color="#2563EB" />
                           <span>{app.job.organization.name}</span>
                         </span>
                       )}
 
-                      <span style={{ fontSize: '0.74rem', color: '#94A3B8' }}>
+                      <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
                         Recorded: {formatDate(app.createdAt)}
                       </span>
                     </div>
 
-                    <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0F172A', margin: 0 }}>
+                    <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                       {app.job?.title || 'Job Circular Position'}
                     </h2>
                   </div>
@@ -204,9 +204,9 @@ export default async function UserApplicationsPage() {
                           padding: '0.45rem 0.8rem',
                           fontSize: '0.78rem',
                           fontWeight: 600,
-                          color: '#475569',
-                          background: '#FFFFFF',
-                          border: '1px solid #CBD5E1',
+                          color: 'var(--text-secondary)',
+                          background: 'var(--bg-card)',
+                          border: '1px solid var(--border-strong)',
                           borderRadius: '6px',
                           textDecoration: 'none',
                         }}
@@ -267,22 +267,22 @@ export default async function UserApplicationsPage() {
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
                   gap: '0.75rem',
-                  background: '#F8FAFC',
+                  background: 'var(--bg-subtle)',
                   borderRadius: '6px',
                   padding: '0.85rem 1rem',
-                  border: '1px solid #F1F5F9',
+                  border: '1px solid var(--border-subtle)',
                 }}>
                   <div>
-                    <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700, textTransform: 'uppercase' }}>
                       Status
                     </div>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0F172A', marginTop: '0.15rem' }}>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                       {app.status}
                     </div>
                   </div>
 
                   <div>
-                    <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700, textTransform: 'uppercase' }}>
                       Exam Schedule
                     </div>
                     <div style={{ fontSize: '0.88rem', fontWeight: 700, color: app.examDate ? '#D97706' : '#64748B', marginTop: '0.15rem' }}>
@@ -291,10 +291,10 @@ export default async function UserApplicationsPage() {
                   </div>
 
                   <div>
-                    <div style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700, textTransform: 'uppercase' }}>
                       Deadline
                     </div>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0F172A', marginTop: '0.15rem' }}>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
                       {app.job?.deadline ? formatDate(app.job.deadline) : 'N/A'}
                     </div>
                   </div>
@@ -303,13 +303,13 @@ export default async function UserApplicationsPage() {
                 {app.notes && (
                   <div style={{
                     fontSize: '0.82rem',
-                    color: '#334155',
-                    background: '#F1F5F9',
+                    color: 'var(--text-secondary)',
+                    background: 'var(--bg-subtle)',
                     padding: '0.65rem 0.9rem',
                     borderRadius: '6px',
                     borderLeft: '3px solid #2563EB',
                   }}>
-                    <strong style={{ color: '#0F172A', marginRight: '0.35rem' }}>Diary Notes:</strong>
+                    <strong style={{ color: 'var(--text-primary)', marginRight: '0.35rem' }}>Diary Notes:</strong>
                     {app.notes}
                   </div>
                 )}

@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { FileText, Download, ExternalLink, X, Printer, ZoomIn, ShieldCheck } from '@/components/common/Icons';
+import { useEffect, useState } from 'react';
+import { FileText, Download, ExternalLink, X, ShieldCheck } from '@/components/common/Icons';
 
 export default function OfficialNoticeModal({
   circularTitle,
@@ -14,12 +14,30 @@ export default function OfficialNoticeModal({
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsOpen(false);
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
   return (
     <>
       <button
         onClick={() => setIsOpen(true)}
         className="btn btn-outline"
         style={{ width: '100%', gap: '0.5rem', borderColor: 'rgba(255, 255, 255, 0.2)' }}
+        aria-haspopup="dialog"
       >
         <FileText size={17} /> View Official Circular Notice (PDF)
       </button>
@@ -38,18 +56,30 @@ export default function OfficialNoticeModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '1.5rem',
-        }}>
-          <div className="glass-card animate-fade-in" style={{
+          padding: '1rem',
+        }}
+          className="modal-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsOpen(false);
+          }}
+        >
+          <div style={{
             width: '100%',
-            maxWidth: '850px',
-            maxHeight: '90vh',
+            maxWidth: '1100px',
+            height: 'min(90dvh, 900px)',
             display: 'flex',
             flexDirection: 'column',
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-strong)',
+            borderRadius: 'var(--radius-xl)',
             overflow: 'hidden',
-          }}>
+          }}
+            className="glass-card animate-fade-in official-notice-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="official-notice-modal-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
             {/* Header */}
             <div style={{
               padding: '1.25rem 1.5rem',
@@ -71,94 +101,68 @@ export default function OfficialNoticeModal({
                 }}>
                   <ShieldCheck size={14} /> Official Verified Notice Document
                 </div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                  {organizationName} — Notice Preview
+                <h3 id="official-notice-modal-title" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  {organizationName} — Official Notice
                 </h3>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 {officialNoticeUrl && (
-                  <a
-                    href={officialNoticeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline btn-sm"
-                    download
-                  >
-                    <Download size={14} /> Download PDF
-                  </a>
+                  <>
+                    <a
+                      href={officialNoticeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-sm official-notice-modal__download"
+                      download
+                    >
+                      <Download size={14} /> Download PDF
+                    </a>
+                    <a
+                      href={officialNoticeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-sm official-notice-modal__open"
+                      aria-label="Open official notice in a new tab"
+                    >
+                      <ExternalLink size={15} />
+                    </a>
+                  </>
                 )}
                 <button
                   onClick={() => setIsOpen(false)}
                   className="btn btn-ghost btn-sm"
                   style={{ padding: '0.4rem' }}
+                  aria-label="Close official notice"
+                  title="Close notice"
                 >
                   <X size={20} />
                 </button>
               </div>
             </div>
 
-            {/* Document Body / Mock High-Fidelity Notice Viewer */}
+            {/* Preview the linked file instead of showing a generated sample notice. */}
             <div style={{
               flex: 1,
-              overflowY: 'auto',
-              padding: '2rem',
-              background: '#0D1117',
+              minHeight: 0,
+              background: 'var(--bg-main)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
             }}>
-              <div style={{
-                width: '100%',
-                maxWidth: '680px',
-                background: '#FFFFFF',
-                color: '#1F2937',
-                padding: '3rem 2.5rem',
-                borderRadius: 'var(--radius-sm)',
-                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
-                fontFamily: 'serif',
-                lineHeight: 1.8,
-              }}>
-                <div style={{ textAlign: 'center', borderBottom: '2px solid #111827', paddingBottom: '1.5rem', marginBottom: '1.5rem' }}>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#111827', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
-                    {organizationName}
-                  </h2>
-                  <p style={{ fontSize: '0.9rem', color: '#4B5563', margin: '0.25rem 0' }}>
-                    Government & Autonomous Recruitment Notice Board
-                  </p>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#059669', marginTop: '0.5rem' }}>
-                    MEMO NO: CP-CIRCULAR/2026/SEC-4 • OFFICIAL PUBLICATION
-                  </div>
+              {officialNoticeUrl ? (
+                <iframe
+                  src={officialNoticeUrl}
+                  title={`Official notice PDF for ${circularTitle}`}
+                  className="official-notice-modal__viewer"
+                />
+              ) : (
+                <div className="official-notice-modal__empty">
+                  <FileText size={32} />
+                  <strong>Official notice file unavailable</strong>
+                  <span>No PDF or notice URL has been provided for this circular.</span>
                 </div>
-
-                <div style={{ marginBottom: '1.5rem' }}>
-                  <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#111827', marginBottom: '0.75rem', textDecoration: 'underline' }}>
-                    {circularTitle}
-                  </h4>
-                  <p style={{ fontSize: '0.925rem', color: '#374151', textAlign: 'justify' }}>
-                    Applications are hereby invited from qualified and eligible Bangladeshi citizens for appointment to the declared vacant positions under standard recruitment guidelines. Candidates must fulfill all criteria regarding age limits, educational qualifications, and quota allocations specified herein.
-                  </p>
-                </div>
-
-                <div style={{
-                  background: '#F3F4F6',
-                  padding: '1rem',
-                  borderRadius: '6px',
-                  fontSize: '0.85rem',
-                  color: '#1F2937',
-                  marginBottom: '1.5rem',
-                  border: '1px solid #E5E7EB',
-                }}>
-                  <div><strong>1. Application Window:</strong> Online form submission is open until official deadline.</div>
-                  <div><strong>2. Verification:</strong> Incomplete or falsified documents will result in disqualification.</div>
-                  <div><strong>3. Official Gateway:</strong> Form submission only via the designated online portal.</div>
-                </div>
-
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: '1.5rem', fontSize: '0.8rem', color: '#6B7280' }}>
-                  <span>Official Notice Seal: Verified & Published</span>
-                  <span>By Order of the Appointing Authority</span>
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Footer */}
@@ -172,9 +176,9 @@ export default function OfficialNoticeModal({
               fontSize: '0.85rem',
               color: 'var(--text-muted)',
             }}>
-              <span>Official notice published for public career guidance.</span>
-              <button onClick={() => window.print()} className="btn btn-ghost btn-sm">
-                <Printer size={14} /> Print Notice
+              <span>{circularTitle}</span>
+              <button onClick={() => setIsOpen(false)} className="btn btn-outline btn-sm">
+                Done
               </button>
             </div>
           </div>

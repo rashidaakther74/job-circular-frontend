@@ -26,7 +26,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#F8FAFC', color: '#0F172A' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-subtle)', color: 'var(--text-primary)' }}>
       {/* সাইডবার */}
       <aside
         style={{
@@ -122,7 +122,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               gap: '0.65rem',
               padding: '0.7rem 0.85rem',
               borderRadius: '8px',
-              color: '#94A3B8',
+              color: 'var(--text-muted)',
               textDecoration: 'none',
               fontSize: '0.85rem',
               fontWeight: 500,

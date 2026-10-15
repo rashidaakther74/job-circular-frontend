@@ -134,9 +134,9 @@ export default function CategoriesPage() {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '1rem',
-          background: '#FFFFFF',
+          background: 'var(--bg-card)',
           padding: '1.75rem 2rem',
-          border: '1px solid #E2E8F0',
+          border: '1px solid var(--border-subtle)',
           marginBottom: '2rem',
           boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.03)',
         }}
@@ -148,7 +148,7 @@ export default function CategoriesPage() {
               fontWeight: 700,
               textTransform: 'uppercase',
               color: '#2563EB',
-              background: '#EFF6FF',
+              background: 'var(--secondary-light)',
               padding: '0.25rem 0.6rem',
               borderRadius: '4px',
               display: 'inline-block',
@@ -157,10 +157,10 @@ export default function CategoriesPage() {
           >
             Taxonomy Management
           </span>
-          <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0F172A', margin: '0 0 0.35rem 0' }}>
+          <h1 style={{ fontSize: '1.65rem', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 0.35rem 0' }}>
             Job Categories
           </h1>
-          <p style={{ color: '#64748B', fontSize: '0.85rem', margin: 0 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: 0 }}>
             Create and organize taxonomy classifications for all published circulars.
           </p>
         </div>
@@ -190,18 +190,18 @@ export default function CategoriesPage() {
       {/* ক্রিয়েট ও এডিট ফর্ম কার্ড */}
       <div
         style={{
-          background: '#FFFFFF',
-          border: '1px solid #E2E8F0',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--border-subtle)',
           padding: '2rem',
           boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.03)',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid #F1F5F9' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-subtle)' }}>
           <div>
-            <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0F172A', margin: '0 0 0.25rem 0' }}>
+            <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.25rem 0' }}>
               {editingId ? 'Update Category' : 'Create New Category'}
             </h2>
-            <p style={{ fontSize: '0.8rem', color: '#64748B', margin: 0 }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
               {editingId ? 'Modify category parameters and save changes.' : 'Define a new taxonomy category for circular filtering.'}
             </p>
           </div>
@@ -229,7 +229,7 @@ export default function CategoriesPage() {
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
               Category Name *
             </label>
             <input
@@ -241,9 +241,9 @@ export default function CategoriesPage() {
               style={{
                 width: '100%',
                 padding: '0.8rem 1rem',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--border-strong)',
                 fontSize: '0.9rem',
-                color: '#0F172A',
+                color: 'var(--text-primary)',
                 outline: 'none',
                 boxSizing: 'border-box',
               }}
@@ -251,7 +251,7 @@ export default function CategoriesPage() {
           </div>
 
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
               Description (Optional)
             </label>
             <textarea
@@ -262,9 +262,9 @@ export default function CategoriesPage() {
               style={{
                 width: '100%',
                 padding: '0.8rem 1rem',
-                border: '1px solid #CBD5E1',
+                border: '1px solid var(--border-strong)',
                 fontSize: '0.9rem',
-                color: '#0F172A',
+                color: 'var(--text-primary)',
                 outline: 'none',
                 boxSizing: 'border-box',
                 resize: 'vertical',
@@ -296,9 +296,9 @@ export default function CategoriesPage() {
                 onClick={resetForm}
                 style={{
                   padding: '0.8rem 1.5rem',
-                  background: '#F8FAFC',
-                  color: '#475569',
-                  border: '1px solid #CBD5E1',
+                  background: 'var(--bg-subtle)',
+                  color: 'var(--text-secondary)',
+                  border: '1px solid var(--border-strong)',
                   fontWeight: 600,
                   fontSize: '0.85rem',
                   cursor: 'pointer',
@@ -330,7 +330,7 @@ export default function CategoriesPage() {
               width: '100%',
               maxWidth: '850px',
               maxHeight: '85vh',
-              background: '#FFFFFF',
+              background: 'var(--bg-card)',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
               display: 'flex',
               flexDirection: 'column',
@@ -341,17 +341,17 @@ export default function CategoriesPage() {
             <div
               style={{
                 padding: '1.25rem 1.75rem',
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid var(--border-subtle)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
               }}
             >
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0F172A' }}>
+                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   All Categories ({categories.length})
                 </h3>
-                <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: '#64748B' }}>
+                <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                   Search, review, edit, or delete existing categories.
                 </p>
               </div>
@@ -363,7 +363,7 @@ export default function CategoriesPage() {
                   border: 'none',
                   fontSize: '1.25rem',
                   fontWeight: 700,
-                  color: '#64748B',
+                  color: 'var(--text-secondary)',
                   cursor: 'pointer',
                 }}
               >
@@ -372,7 +372,7 @@ export default function CategoriesPage() {
             </div>
 
             {/* সার্চ বক্স */}
-            <div style={{ padding: '1rem 1.75rem', background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
+            <div style={{ padding: '1rem 1.75rem', background: 'var(--bg-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
               <input
                 type="text"
                 placeholder="🔍 Search category by name..."
@@ -381,7 +381,7 @@ export default function CategoriesPage() {
                 style={{
                   width: '100%',
                   padding: '0.65rem 1rem',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid var(--border-strong)',
                   fontSize: '0.85rem',
                   outline: 'none',
                   boxSizing: 'border-box',
@@ -392,17 +392,17 @@ export default function CategoriesPage() {
             {/* ক্যাটাগরি টেবিল */}
             <div style={{ overflowY: 'auto', flex: 1, padding: '0 1.75rem' }}>
               {loading ? (
-                <div style={{ padding: '3rem', textAlign: 'center', color: '#64748B' }}>Loading categories...</div>
+                <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-secondary)' }}>Loading categories...</div>
               ) : error ? (
                 <div style={{ padding: '3rem', textAlign: 'center', color: '#EF4444' }}>{error}</div>
               ) : filteredCategories.length === 0 ? (
-                <div style={{ padding: '3rem', textAlign: 'center', color: '#64748B' }}>
+                <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
                   No matching categories found.
                 </div>
               ) : (
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
                   <thead>
-                    <tr style={{ borderBottom: '1px solid #CBD5E1', color: '#475569' }}>
+                    <tr style={{ borderBottom: '1px solid var(--border-strong)', color: 'var(--text-secondary)' }}>
                       <th style={{ padding: '0.85rem 0.5rem', fontWeight: 700 }}>Name</th>
                       <th style={{ padding: '0.85rem 0.5rem', fontWeight: 700 }}>Description</th>
                       <th style={{ padding: '0.85rem 0.5rem', textAlign: 'right', fontWeight: 700 }}>Actions</th>
@@ -410,11 +410,11 @@ export default function CategoriesPage() {
                   </thead>
                   <tbody>
                     {filteredCategories.map((cat) => (
-                      <tr key={cat.id} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                        <td style={{ padding: '0.85rem 0.5rem', fontWeight: 700, color: '#0F172A' }}>
+                      <tr key={cat.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+                        <td style={{ padding: '0.85rem 0.5rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                           {cat.name}
                         </td>
-                        <td style={{ padding: '0.85rem 0.5rem', color: '#64748B' }}>
+                        <td style={{ padding: '0.85rem 0.5rem', color: 'var(--text-secondary)' }}>
                           {cat.description || '-'}
                         </td>
                         <td style={{ padding: '0.85rem 0.5rem', textAlign: 'right' }}>
@@ -423,7 +423,7 @@ export default function CategoriesPage() {
                             style={{
                               marginRight: '0.5rem',
                               padding: '0.35rem 0.7rem',
-                              background: '#EFF6FF',
+                              background: 'var(--secondary-light)',
                               color: '#2563EB',
                               border: '1px solid #DBEAFE',
                               cursor: 'pointer',
@@ -456,15 +456,15 @@ export default function CategoriesPage() {
             </div>
 
             {/* মডাল ক্লোজ ফুটার */}
-            <div style={{ padding: '1rem 1.75rem', borderTop: '1px solid #E2E8F0', textAlign: 'right', background: '#F8FAFC' }}>
+            <div style={{ padding: '1rem 1.75rem', borderTop: '1px solid var(--border-subtle)', textAlign: 'right', background: 'var(--bg-subtle)' }}>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
                 style={{
                   padding: '0.6rem 1.25rem',
-                  background: '#FFFFFF',
-                  border: '1px solid #CBD5E1',
-                  color: '#475569',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--text-secondary)',
                   fontWeight: 600,
                   fontSize: '0.82rem',
                   cursor: 'pointer',
