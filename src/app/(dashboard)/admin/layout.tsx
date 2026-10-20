@@ -11,10 +11,21 @@ import {
   ShieldCheck,
   LockKeyhole,
   ArrowLeft,
+  LogOut,
 } from 'lucide-react';
+import { logoutAction } from '@/actions/authActions';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+
+  const handleLogout = async () => {
+    try {
+      await logoutAction();
+    } catch {
+    } finally {
+      window.location.href = '/login';
+    }
+  };
 
   const navItems = [
     { label: 'Users', href: '/admin/users', icon: Users },
@@ -109,6 +120,32 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 </Link>
               );
             })}
+
+            {/* মেনুর সাথে সুন্দরভাবে সাজানো সাইন আউট বাটন */}
+            <button
+              type="button"
+              onClick={handleLogout}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                padding: '0.75rem 1rem',
+                borderRadius: '10px',
+                fontSize: '0.88rem',
+                fontWeight: 600,
+                color: '#F87171',
+                background: 'rgba(239, 68, 68, 0.08)',
+                border: '1px solid rgba(239, 68, 68, 0.18)',
+                cursor: 'pointer',
+                textAlign: 'left',
+                width: '100%',
+                marginTop: '0.5rem',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <LogOut size={18} color="#F87171" />
+              <span>Sign Out</span>
+            </button>
           </nav>
         </div>
 
