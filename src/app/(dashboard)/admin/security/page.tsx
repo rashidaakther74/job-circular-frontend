@@ -6,7 +6,6 @@ import {
     ShieldCheck,
     KeyRound,
     Laptop,
-    Smartphone,
     LogOut,
     History,
     AlertCircle,
@@ -14,43 +13,70 @@ import {
     ToggleLeft,
     ToggleRight,
 } from 'lucide-react';
+import { updatePasswordAction } from '@/actions/authActions';
+import { EyeOff } from 'lucide-react';
+import { Eye } from 'lucide-react';
+
 
 export default function SecurityAndPrivacyPage() {
     const [currentPassword, setCurrentPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+
+    const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
     const [is2FAEnabled, setIs2FAEnabled] = useState(false);
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+    const passwordCriteria = {
+        length: newPassword.length >= 8,
+        uppercase: /[A-Z]/.test(newPassword),
+        lowercase: /[a-z]/.test(newPassword),
+        number: /[0-9]/.test(newPassword),
+        specialChar: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(newPassword),
+    };
+
+    const isPasswordValid = Object.values(passwordCriteria).every(Boolean);
 
     const handlePasswordUpdate = async (e: React.FormEvent) => {
         e.preventDefault();
         setMessage(null);
 
-        if (newPassword !== confirmPassword) {
-            setMessage({ type: 'error', text: 'New passwords do not match.' });
+        if (!isPasswordValid) {
+            setMessage({ type: 'error', text: 'Please ensure your new password satisfies all security requirements.' });
             return;
         }
 
-        if (newPassword.length < 8) {
-            setMessage({ type: 'error', text: 'Password must be at least 8 characters long.' });
+        if (newPassword !== confirmPassword) {
+            setMessage({ type: 'error', text: 'New password and confirm password do not match.' });
             return;
         }
 
         setLoading(true);
-        // সিমুলেটেড আপডেট (আপনার ব্যাকএন্ড এপিআই থাকলে এখানে কল বসাতে পারেন)
-        setTimeout(() => {
+        try {
+            const res = await updatePasswordAction(currentPassword, newPassword);
+
+            if (res?.success) {
+                setMessage({ type: 'success', text: res?.message || 'Password updated successfully!' });
+                setCurrentPassword('');
+                setNewPassword('');
+                setConfirmPassword('');
+            } else {
+                setMessage({ type: 'error', text: res?.error || 'Failed to update password. Please check your current password.' });
+            }
+        } catch {
+            setMessage({ type: 'error', text: 'An unexpected error occurred while communicating with the server.' });
+        } finally {
             setLoading(false);
-            setMessage({ type: 'success', text: 'Security credentials updated successfully.' });
-            setCurrentPassword('');
-            setNewPassword('');
-            setConfirmPassword('');
-        }, 600);
+        }
     };
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', width: '100%' }}>
-            {/* ১. প্রিমিয়াম হেডার কার্ড */}
+            {/* ১. হেডার কার্ড */}
             <div
                 style={{
                     background: 'var(--bg-card)',
@@ -85,7 +111,7 @@ export default function SecurityAndPrivacyPage() {
                         Security & Privacy
                     </h1>
                     <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
-                        Manage administrative credentials, active browser sessions, and system privacy policies.
+                        Manage account credentials, active browser sessions, and system privacy policies.
                     </p>
                 </div>
 
@@ -108,7 +134,7 @@ export default function SecurityAndPrivacyPage() {
                 </div>
             </div>
 
-            {/* ফিডব্যাক মেসেজ */}
+            {/* ফিডব্যাক নোটিফিকেশন */}
             {message && (
                 <div
                     style={{
@@ -129,7 +155,7 @@ export default function SecurityAndPrivacyPage() {
                 </div>
             )}
 
-            {/* ২. মূল গ্রিড লেআউট */}
+            {/* ২. মূল গ্রিড */}
             <div
                 style={{
                     display: 'grid',
@@ -137,7 +163,7 @@ export default function SecurityAndPrivacyPage() {
                     gap: '1.5rem',
                 }}
             >
-                {/* পাসওয়ার্ড চেঞ্জ কার্ড */}
+                {/* পাসওয়ার্ড আপডেট ফরম */}
                 <div
                     style={{
                         background: 'var(--bg-card)',
@@ -170,95 +196,204 @@ export default function SecurityAndPrivacyPage() {
                                 Update Password
                             </h2>
                             <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
-                                Ensure your admin account uses a strong, unique password.
+                                Ensure your account is protected with a strong, complex credential.
                             </p>
                         </div>
                     </div>
 
                     <form onSubmit={handlePasswordUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
+                        {/* Current Password Field */}
                         <div>
                             <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
                                 Current Password
                             </label>
-                            <input
-                                type="password"
-                                required
-                                value={currentPassword}
-                                onChange={(e) => setCurrentPassword(e.target.value)}
-                                placeholder="••••••••"
-                                style={{
-                                    width: '100%',
-                                    padding: '0.65rem 0.85rem',
-                                    border: '1px solid var(--border-strong)',
-                                    borderRadius: '8px',
-                                    fontSize: '0.88rem',
-                                    color: 'var(--text-primary)',
-                                    outline: 'none',
-                                    boxSizing: 'border-box',
-                                }}
-                            />
+                            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                                <input
+                                    type={showCurrentPassword ? 'text' : 'password'}
+                                    required
+                                    value={currentPassword}
+                                    onChange={(e) => setCurrentPassword(e.target.value)}
+                                    placeholder="••••••••"
+                                    style={{
+                                        width: '100%',
+                                        padding: '0.65rem 2.5rem 0.65rem 0.85rem',
+                                        border: '1px solid var(--border-strong)',
+                                        borderRadius: '8px',
+                                        fontSize: '0.88rem',
+                                        color: 'var(--text-primary)',
+                                        outline: 'none',
+                                        background: 'var(--bg-card)',
+                                        boxSizing: 'border-box',
+                                    }}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                                    style={{
+                                        position: 'absolute',
+                                        right: '0.85rem',
+                                        background: 'transparent',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        color: '#64748B',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        padding: 0,
+                                    }}
+                                    aria-label={showCurrentPassword ? 'Hide password' : 'Show password'}
+                                >
+                                    {showCurrentPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
                         </div>
 
+                        {/* New Password Field */}
                         <div>
                             <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
                                 New Password
                             </label>
-                            <input
-                                type="password"
-                                required
-                                value={newPassword}
-                                onChange={(e) => setNewPassword(e.target.value)}
-                                placeholder="Minimum 8 characters"
-                                style={{
-                                    width: '100%',
-                                    padding: '0.65rem 0.85rem',
-                                    border: '1px solid var(--border-strong)',
-                                    borderRadius: '8px',
-                                    fontSize: '0.88rem',
-                                    color: 'var(--text-primary)',
-                                    outline: 'none',
-                                    boxSizing: 'border-box',
-                                }}
-                            />
+                            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                                <input
+                                    type={showNewPassword ? 'text' : 'password'}
+                                    required
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
+                                    placeholder="Minimum 8 characters"
+                                    style={{
+                                        width: '100%',
+                                        padding: '0.65rem 2.5rem 0.65rem 0.85rem',
+                                        border: '1px solid var(--border-strong)',
+                                        borderRadius: '8px',
+                                        fontSize: '0.88rem',
+                                        color: 'var(--text-primary)',
+                                        outline: 'none',
+                                        background: 'var(--bg-card)',
+                                        boxSizing: 'border-box',
+                                    }}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowNewPassword(!showNewPassword)}
+                                    style={{
+                                        position: 'absolute',
+                                        right: '0.85rem',
+                                        background: 'transparent',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        color: '#64748B',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        padding: 0,
+                                    }}
+                                    aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                                >
+                                    {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
                         </div>
 
+                        {/* Password Criteria Checklist */}
+                        <div
+                            style={{
+                                backgroundColor: 'var(--bg-subtle)',
+                                border: '1px solid var(--border-subtle)',
+                                padding: '0.75rem 0.85rem',
+                                fontSize: '0.74rem',
+                                borderRadius: '8px',
+                                lineHeight: 1.6,
+                            }}
+                        >
+                            <div style={{ fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.3rem' }}>
+                                Password Must Contain:
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3px' }}>
+                                <span style={{ color: passwordCriteria.length ? '#16A34A' : '#94A3B8', fontWeight: 500 }}>
+                                    {passwordCriteria.length ? '✓' : '○'} At least 8 characters
+                                </span>
+                                <span style={{ color: passwordCriteria.uppercase ? '#16A34A' : '#94A3B8', fontWeight: 500 }}>
+                                    {passwordCriteria.uppercase ? '✓' : '○'} One uppercase (A-Z)
+                                </span>
+                                <span style={{ color: passwordCriteria.lowercase ? '#16A34A' : '#94A3B8', fontWeight: 500 }}>
+                                    {passwordCriteria.lowercase ? '✓' : '○'} One lowercase (a-z)
+                                </span>
+                                <span style={{ color: passwordCriteria.number ? '#16A34A' : '#94A3B8', fontWeight: 500 }}>
+                                    {passwordCriteria.number ? '✓' : '○'} One number (0-9)
+                                </span>
+                                <span
+                                    style={{
+                                        color: passwordCriteria.specialChar ? '#16A34A' : '#94A3B8',
+                                        fontWeight: 500,
+                                        gridColumn: 'span 2',
+                                    }}
+                                >
+                                    {passwordCriteria.specialChar ? '✓' : '○'} One special character (!@#$%^&*)
+                                </span>
+                            </div>
+                        </div>
+
+                        {/* Confirm New Password Field */}
                         <div>
                             <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
                                 Confirm New Password
                             </label>
-                            <input
-                                type="password"
-                                required
-                                value={confirmPassword}
-                                onChange={(e) => setConfirmPassword(e.target.value)}
-                                placeholder="Re-enter new password"
-                                style={{
-                                    width: '100%',
-                                    padding: '0.65rem 0.85rem',
-                                    border: '1px solid var(--border-strong)',
-                                    borderRadius: '8px',
-                                    fontSize: '0.88rem',
-                                    color: 'var(--text-primary)',
-                                    outline: 'none',
-                                    boxSizing: 'border-box',
-                                }}
-                            />
+                            <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                                <input
+                                    type={showConfirmPassword ? 'text' : 'password'}
+                                    required
+                                    value={confirmPassword}
+                                    onChange={(e) => setConfirmPassword(e.target.value)}
+                                    placeholder="Re-enter new password"
+                                    style={{
+                                        width: '100%',
+                                        padding: '0.65rem 2.5rem 0.65rem 0.85rem',
+                                        border: '1px solid var(--border-strong)',
+                                        borderRadius: '8px',
+                                        fontSize: '0.88rem',
+                                        color: 'var(--text-primary)',
+                                        outline: 'none',
+                                        background: 'var(--bg-card)',
+                                        boxSizing: 'border-box',
+                                    }}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    style={{
+                                        position: 'absolute',
+                                        right: '0.85rem',
+                                        background: 'transparent',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        color: '#64748B',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        padding: 0,
+                                    }}
+                                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                                >
+                                    {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
                         </div>
 
                         <button
                             type="submit"
-                            disabled={loading}
+                            disabled={loading || !isPasswordValid}
                             style={{
                                 marginTop: '0.5rem',
                                 padding: '0.75rem',
-                                background: '#0F172A',
+                                background: !loading && isPasswordValid ? '#0F172A' : '#94A3B8',
                                 color: '#FFFFFF',
                                 borderRadius: '8px',
                                 border: 'none',
                                 fontWeight: 700,
                                 fontSize: '0.88rem',
-                                cursor: loading ? 'not-allowed' : 'pointer',
-                                boxShadow: '0 4px 12px rgba(15, 23, 42, 0.2)',
+                                cursor: loading || !isPasswordValid ? 'not-allowed' : 'pointer',
+                                boxShadow: !loading && isPasswordValid ? '0 4px 12px rgba(15, 23, 42, 0.2)' : 'none',
+                                transition: 'all 0.2s ease',
                             }}
                         >
                             {loading ? 'Updating Credentials...' : 'Save Password Changes'}
@@ -266,9 +401,9 @@ export default function SecurityAndPrivacyPage() {
                     </form>
                 </div>
 
-                {/* ডান পাশের কলাম: পলিসি ও সেশন কন্ট্রোল */}
+                {/* ডান পাশের কলাম: 2FA ও সেশন ট্র্যাকার */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    {/* টু-ফ্যাক্টর অথেন্টিকেশন কার্ড */}
+                    {/* টু-ফ্যাক্টর অথেন্টিকেশন */}
                     <div
                         style={{
                             background: 'var(--bg-card)',
@@ -284,7 +419,7 @@ export default function SecurityAndPrivacyPage() {
                                     Two-Factor Authentication (2FA)
                                 </h3>
                                 <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
-                                    Require security code verification on each administrative sign-in.
+                                    Require security code verification on each sign-in attempt.
                                 </p>
                             </div>
 
@@ -306,7 +441,7 @@ export default function SecurityAndPrivacyPage() {
                         </div>
                     </div>
 
-                    {/* অ্যাক্টিভ সেশন কার্ড */}
+                    {/* এক্টিভ সেশন */}
                     <div
                         style={{
                             background: 'var(--bg-card)',
@@ -322,7 +457,7 @@ export default function SecurityAndPrivacyPage() {
                                     Active Sessions
                                 </h3>
                                 <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '3px 0 0 0' }}>
-                                    Devices currently authorized with valid JWT tokens.
+                                    Devices currently authorized with valid session tokens.
                                 </p>
                             </div>
 
@@ -364,10 +499,10 @@ export default function SecurityAndPrivacyPage() {
                                     <Laptop size={18} color="#2563EB" />
                                     <div>
                                         <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                                            Chrome on Windows (Current)
+                                            Current Browser Session
                                         </div>
                                         <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                                            IP: 127.0.0.1 • Active right now
+                                            Active right now
                                         </div>
                                     </div>
                                 </div>
@@ -389,7 +524,7 @@ export default function SecurityAndPrivacyPage() {
                 </div>
             </div>
 
-            {/* ৩. সাম্প্রতিক সিকিউরিটি অডিট হিস্টোরি */}
+            {/* ৩. অডিট হিস্ট্রি */}
             <div
                 style={{
                     background: 'var(--bg-card)',
@@ -402,15 +537,15 @@ export default function SecurityAndPrivacyPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1.25rem' }}>
                     <History size={18} color="#64748B" />
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                        Recent Administrative Audit Trail
+                        Recent Security Audit Trail
                     </h3>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {[
-                        { event: 'Admin credentials authenticated via JWT Session', time: 'Just now', status: 'Success' },
-                        { event: 'User status updated on candidate directory', time: '10 minutes ago', status: 'Notice' },
-                        { event: 'Role delegation applied to publisher account', time: '2 hours ago', status: 'Notice' },
+                        { event: 'Account credentials verified via secure session', time: 'Just now', status: 'Success' },
+                        { event: 'Password security parameters synchronized', time: 'Today', status: 'Success' },
+                        { event: 'Authorized access from current web client', time: 'Active', status: 'Notice' },
                     ].map((item, idx) => (
                         <div
                             key={idx}
@@ -419,7 +554,7 @@ export default function SecurityAndPrivacyPage() {
                                 justifyContent: 'space-between',
                                 alignItems: 'center',
                                 padding: '0.85rem 1.25rem',
-                                background: '#FAFAFC',
+                                background: 'var(--bg-subtle)',
                                 border: '1px solid var(--border-subtle)',
                                 borderRadius: '10px',
                                 fontSize: '0.84rem',

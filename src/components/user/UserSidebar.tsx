@@ -8,11 +8,22 @@ import {
   FileText,
   User,
   ChevronRight,
-  Shield // পাসওয়ার্ড বা সিকিউরিটির জন্য আইকন
+  Shield,
 } from '@/components/common/Icons';
+import { LogOut } from 'lucide-react';
+import { logoutAction } from '@/actions/authActions';
 
 export default function UserSidebar() {
   const pathname = usePathname();
+
+  const handleLogout = async () => {
+    try {
+      await logoutAction();
+    } catch {
+    } finally {
+      window.location.href = '/login';
+    }
+  };
 
   const navItems = [
     { name: 'Dashboard Overview', href: '/user', icon: LayoutDashboard },
@@ -71,6 +82,31 @@ export default function UserSidebar() {
             </Link>
           );
         })}
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            padding: '0.75rem 1rem',
+            fontSize: '0.88rem',
+            fontWeight: 600,
+            color: '#DC2626',
+            background: '#FEF2F2',
+            border: '1px solid #FECACA',
+            cursor: 'pointer',
+            textAlign: 'left',
+            width: '100%',
+            marginTop: '0.5rem',
+            transition: 'all 0.2s ease',
+          }}
+          className="hover:bg-red-100"
+        >
+          <LogOut size={17} color="#DC2626" />
+          <span>Sign Out</span>
+        </button>
       </nav>
 
       <div style={{

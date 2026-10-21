@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Mail, Lock, RefreshCw, CheckCircle2 } from '@/components/common/Icons';
+import { Eye, EyeOff, Clock } from 'lucide-react';
 import { Logo } from '@/utils/logo';
 import { apiClient } from '@/lib/api-client';
 
@@ -12,14 +13,30 @@ export default function ForgotPasswordPage() {
   const [step, setStep] = useState<Step>('EMAIL');
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
+  const [resetToken, setResetToken] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Live Password Criteria Checker
+  const [countdown, setCountdown] = useState(60);
+  const [canResend, setCanResend] = useState(false);
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (step === 'OTP' && countdown > 0) {
+      timer = setInterval(() => {
+        setCountdown((prev) => prev - 1);
+      }, 1000);
+    } else if (countdown === 0) {
+      setCanResend(true);
+    }
+    return () => clearInterval(timer);
+  }, [step, countdown]);
+
   const passwordCriteria = {
     length: newPassword.length >= 8,
     uppercase: /[A-Z]/.test(newPassword),
@@ -30,7 +47,6 @@ export default function ForgotPasswordPage() {
 
   const isPasswordValid = Object.values(passwordCriteria).every(Boolean);
 
-  // Step 1: Request OTP
   const handleRequestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -46,9 +62,15 @@ export default function ForgotPasswordPage() {
       const res = await apiClient.forgotPassword(email.trim());
       setSuccess(res?.message || `A 6-digit verification code has been sent to ${email}`);
       setStep('OTP');
+      setCountdown(60);
+      setCanResend(false);
     } catch (err: any) {
-      if (err?.message?.toLowerCase().includes('not found') || err?.statusCode === 404) {
-        setError('No account found with this email address.');
+      if (
+        err?.message?.toLowerCase().includes('no account found') ||
+        err?.message?.toLowerCase().includes('not found') ||
+        err?.statusCode === 404
+      ) {
+        setError('No registered account was found with this email address.');
       } else {
         setError(err?.message || 'Unable to send verification code. Please try again.');
       }
@@ -57,7 +79,6 @@ export default function ForgotPasswordPage() {
     }
   };
 
-  // Step 2: Verify OTP
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -70,7 +91,11 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
     try {
-      await apiClient.verifyOtp(email.trim(), otp.trim());
+      const res: any = await apiClient.verifyOtp(email.trim(), otp.trim());
+      const token = res?.data?.resetToken || res?.resetToken || res?.data?.registrationToken;
+      if (token) {
+        setResetToken(token);
+      }
       setSuccess('OTP verified successfully! Please set your new password.');
       setStep('NEW_PASSWORD');
     } catch (err: any) {
@@ -85,7 +110,6 @@ export default function ForgotPasswordPage() {
     }
   };
 
-  // Step 3: Reset Password
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -103,24 +127,27 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
     try {
-      const res = await apiClient.resetPassword(email.trim(), otp.trim(), newPassword);
+      const tokenToUse = resetToken || otp.trim();
+      const res = await apiClient.resetPassword(email.trim(), tokenToUse, newPassword);
       setSuccess(res?.message || 'Password reset successfully!');
       setStep('SUCCESS');
     } catch (err: any) {
-      setError(err?.message || 'Failed to reset password. Please start over or try again.');
+      setError(err?.message || 'Failed to reset password. Please check requirements and try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  // Resend OTP handler
   const handleResendOtp = async () => {
+    if (!canResend || loading) return;
     setError('');
     setSuccess('');
     setLoading(true);
     try {
       await apiClient.forgotPassword(email.trim());
       setSuccess('A new verification code has been resent to your email.');
+      setCountdown(60);
+      setCanResend(false);
     } catch (err: any) {
       setError(err?.message || 'Failed to resend code. Please try again.');
     } finally {
@@ -128,11 +155,11 @@ export default function ForgotPasswordPage() {
     }
   };
 
-  // Reset flow
   const handleResetFlow = () => {
     setStep('EMAIL');
     setEmail('');
     setOtp('');
+    setResetToken('');
     setNewPassword('');
     setConfirmPassword('');
     setError('');
@@ -153,7 +180,7 @@ export default function ForgotPasswordPage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'var(--bg-subtle)',
+        background: '#F8FAFC',
         padding: '2.5rem 1.25rem',
         fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
       }}
@@ -162,14 +189,13 @@ export default function ForgotPasswordPage() {
         style={{
           width: '100%',
           maxWidth: '460px',
-          background: 'var(--bg-card)',
-          border: '1px solid var(--border-subtle)',
+          background: '#FFFFFF',
+          border: '1px solid #E2E8F0',
           boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
           padding: '2.5rem 2rem',
           boxSizing: 'border-box',
         }}
       >
-        {/* Brand Header */}
         <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
           <div style={{ display: 'inline-flex', justifyContent: 'center', marginBottom: '1.25rem' }}>
             <Link href="/" style={{ textDecoration: 'none' }}>
@@ -180,7 +206,7 @@ export default function ForgotPasswordPage() {
             style={{
               fontSize: '1.45rem',
               fontWeight: 800,
-              color: 'var(--text-primary)',
+              color: '#0F172A',
               letterSpacing: '-0.025em',
               margin: 0,
             }}
@@ -189,7 +215,7 @@ export default function ForgotPasswordPage() {
           </h2>
           <p
             style={{
-              color: 'var(--text-secondary)',
+              color: '#64748B',
               fontSize: '0.86rem',
               marginTop: '0.4rem',
               lineHeight: 1.4,
@@ -198,14 +224,13 @@ export default function ForgotPasswordPage() {
             {step === 'EMAIL'
               ? 'Enter your email to receive a 6-digit security code'
               : step === 'OTP'
-              ? `Enter the 6-digit security code sent to ${email}`
-              : step === 'NEW_PASSWORD'
-              ? 'Your new password must be different from previous passwords'
-              : 'Your password has been successfully reset'}
+                ? `Enter the 6-digit security code sent to ${email}`
+                : step === 'NEW_PASSWORD'
+                  ? 'Your new password must be different from previous passwords'
+                  : 'Your password has been successfully reset'}
           </p>
         </div>
 
-        {/* Step Progress Bar */}
         <div
           style={{
             display: 'flex',
@@ -213,7 +238,7 @@ export default function ForgotPasswordPage() {
             justifyContent: 'space-between',
             marginBottom: '1.75rem',
             paddingBottom: '1rem',
-            borderBottom: '1px solid var(--border-subtle)',
+            borderBottom: '1px solid #E2E8F0',
           }}
         >
           {Object.entries(stepLabels).map(([key, value], index) => {
@@ -282,7 +307,6 @@ export default function ForgotPasswordPage() {
           })}
         </div>
 
-        {/* Status Alerts */}
         {error && (
           <div
             style={{
@@ -317,7 +341,6 @@ export default function ForgotPasswordPage() {
           </div>
         )}
 
-        {/* STEP 1: Email Input */}
         {step === 'EMAIL' && (
           <form onSubmit={handleRequestOtp}>
             <div style={{ marginBottom: '1.5rem' }}>
@@ -326,7 +349,7 @@ export default function ForgotPasswordPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: 'var(--text-secondary)',
+                  color: '#334155',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -337,7 +360,7 @@ export default function ForgotPasswordPage() {
                   style={{
                     position: 'absolute',
                     left: '0.9rem',
-                    color: 'var(--text-muted)',
+                    color: '#94A3B8',
                     display: 'flex',
                     pointerEvents: 'none',
                   }}
@@ -353,19 +376,19 @@ export default function ForgotPasswordPage() {
                   style={{
                     width: '100%',
                     padding: '0.7rem 0.85rem 0.7rem 2.4rem',
-                    border: '1px solid var(--border-strong)',
+                    border: '1px solid #CBD5E1',
                     fontSize: '0.875rem',
-                    color: 'var(--text-primary)',
+                    color: '#0F172A',
                     outline: 'none',
-                    background: 'var(--bg-card)',
+                    background: '#FFFFFF',
                     boxSizing: 'border-box',
                   }}
                   onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
                   onBlur={(e) => (e.target.style.borderColor = '#CBD5E1')}
                 />
               </div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'block', marginTop: '0.4rem' }}>
-                We'll send a 6-digit security code to this email address.
+              <span style={{ fontSize: '0.75rem', color: '#64748B', display: 'block', marginTop: '0.4rem' }}>
+                We will send a 6-digit security code to this email address.
               </span>
             </div>
 
@@ -390,7 +413,6 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        {/* STEP 2: OTP Verification */}
         {step === 'OTP' && (
           <form onSubmit={handleVerifyOtp}>
             <div style={{ marginBottom: '1.25rem' }}>
@@ -399,7 +421,7 @@ export default function ForgotPasswordPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: 'var(--text-secondary)',
+                  color: '#334155',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -415,14 +437,14 @@ export default function ForgotPasswordPage() {
                 style={{
                   width: '100%',
                   padding: '0.75rem',
-                  border: '1px solid var(--border-strong)',
+                  border: '1px solid #CBD5E1',
                   fontSize: '1.25rem',
                   fontWeight: 700,
                   textAlign: 'center',
                   letterSpacing: '6px',
-                  color: 'var(--text-primary)',
+                  color: '#0F172A',
                   outline: 'none',
-                  background: 'var(--bg-card)',
+                  background: '#FFFFFF',
                   boxSizing: 'border-box',
                 }}
                 onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
@@ -435,27 +457,36 @@ export default function ForgotPasswordPage() {
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   fontSize: '0.78rem',
-                  color: 'var(--text-secondary)',
+                  color: '#64748B',
                   marginTop: '0.6rem',
                 }}
               >
-                <span>Valid for 10 minutes</span>
-                <button
-                  type="button"
-                  onClick={handleResendOtp}
-                  disabled={loading}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: '#2563EB',
-                    fontWeight: 600,
-                    cursor: loading ? 'not-allowed' : 'pointer',
-                    padding: 0,
-                    opacity: loading ? 0.6 : 1,
-                  }}
-                >
-                  Resend Code
-                </button>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <Clock size={13} color="#64748B" />
+                  <span>Valid for 10 minutes</span>
+                </span>
+
+                {canResend ? (
+                  <button
+                    type="button"
+                    onClick={handleResendOtp}
+                    disabled={loading}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#2563EB',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  >
+                    Resend Code
+                  </button>
+                ) : (
+                  <span style={{ color: '#94A3B8', fontWeight: 600 }}>
+                    Resend in <span style={{ color: '#2563EB' }}>{countdown}s</span>
+                  </span>
+                )}
               </div>
             </div>
 
@@ -488,9 +519,9 @@ export default function ForgotPasswordPage() {
                 padding: '0.65rem',
                 fontSize: '0.82rem',
                 fontWeight: 600,
-                color: 'var(--text-secondary)',
+                color: '#64748B',
                 background: 'transparent',
-                border: '1px solid var(--border-subtle)',
+                border: '1px solid #E2E8F0',
                 cursor: loading ? 'not-allowed' : 'pointer',
               }}
             >
@@ -500,7 +531,6 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        {/* STEP 3: New Password */}
         {step === 'NEW_PASSWORD' && (
           <form onSubmit={handleResetPassword}>
             <div style={{ marginBottom: '1rem' }}>
@@ -509,7 +539,7 @@ export default function ForgotPasswordPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: 'var(--text-secondary)',
+                  color: '#334155',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -520,7 +550,7 @@ export default function ForgotPasswordPage() {
                   style={{
                     position: 'absolute',
                     left: '0.9rem',
-                    color: 'var(--text-muted)',
+                    color: '#94A3B8',
                     display: 'flex',
                     pointerEvents: 'none',
                   }}
@@ -536,11 +566,11 @@ export default function ForgotPasswordPage() {
                   style={{
                     width: '100%',
                     padding: '0.7rem 2.5rem 0.7rem 2.4rem',
-                    border: '1px solid var(--border-strong)',
+                    border: '1px solid #CBD5E1',
                     fontSize: '0.875rem',
-                    color: 'var(--text-primary)',
+                    color: '#0F172A',
                     outline: 'none',
-                    background: 'var(--bg-card)',
+                    background: '#FFFFFF',
                     boxSizing: 'border-box',
                   }}
                   onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
@@ -555,7 +585,7 @@ export default function ForgotPasswordPage() {
                     background: 'transparent',
                     border: 'none',
                     cursor: 'pointer',
-                    color: 'var(--text-secondary)',
+                    color: '#64748B',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -563,17 +593,7 @@ export default function ForgotPasswordPage() {
                   }}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? (
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
-                      <line x1="1" y1="1" x2="23" y2="23" />
-                    </svg>
-                  ) : (
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z" />
-                      <circle cx="12" cy="12" r="3" />
-                    </svg>
-                  )}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
@@ -584,7 +604,7 @@ export default function ForgotPasswordPage() {
                   display: 'block',
                   fontSize: '0.82rem',
                   fontWeight: 600,
-                  color: 'var(--text-secondary)',
+                  color: '#334155',
                   marginBottom: '0.45rem',
                 }}
               >
@@ -595,7 +615,7 @@ export default function ForgotPasswordPage() {
                   style={{
                     position: 'absolute',
                     left: '0.9rem',
-                    color: 'var(--text-muted)',
+                    color: '#94A3B8',
                     display: 'flex',
                     pointerEvents: 'none',
                   }}
@@ -603,7 +623,7 @@ export default function ForgotPasswordPage() {
                   <Lock size={16} />
                 </span>
                 <input
-                  type="password"
+                  type={showConfirmPassword ? 'text' : 'password'}
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -611,31 +631,49 @@ export default function ForgotPasswordPage() {
                   style={{
                     width: '100%',
                     padding: '0.7rem 2.5rem 0.7rem 2.4rem',
-                    border: '1px solid var(--border-strong)',
+                    border: '1px solid #CBD5E1',
                     fontSize: '0.875rem',
-                    color: 'var(--text-primary)',
+                    color: '#0F172A',
                     outline: 'none',
-                    background: 'var(--bg-card)',
+                    background: '#FFFFFF',
                     boxSizing: 'border-box',
                   }}
                   onFocus={(e) => (e.target.style.borderColor = '#2563EB')}
                   onBlur={(e) => (e.target.style.borderColor = '#CBD5E1')}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  style={{
+                    position: 'absolute',
+                    right: '0.85rem',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    color: '#64748B',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: 0,
+                  }}
+                  aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
               </div>
             </div>
 
-            {/* Password Requirements Checklist */}
             <div
               style={{
-                backgroundColor: 'var(--bg-subtle)',
-                border: '1px solid var(--border-subtle)',
+                backgroundColor: '#F8FAFC',
+                border: '1px solid #E2E8F0',
                 padding: '0.75rem 0.85rem',
                 fontSize: '0.75rem',
                 marginBottom: '1.5rem',
                 lineHeight: 1.6,
               }}
             >
-              <div style={{ fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.3rem' }}>
+              <div style={{ fontWeight: 600, color: '#334155', marginBottom: '0.3rem' }}>
                 Password Must Contain:
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
@@ -695,9 +733,9 @@ export default function ForgotPasswordPage() {
                 padding: '0.65rem',
                 fontSize: '0.82rem',
                 fontWeight: 600,
-                color: 'var(--text-secondary)',
+                color: '#64748B',
                 background: 'transparent',
-                border: '1px solid var(--border-subtle)',
+                border: '1px solid #E2E8F0',
                 cursor: loading ? 'not-allowed' : 'pointer',
               }}
             >
@@ -707,7 +745,6 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        {/* STEP 4: Success */}
         {step === 'SUCCESS' && (
           <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
             <div
@@ -727,10 +764,10 @@ export default function ForgotPasswordPage() {
             >
               <CheckCircle2 size={28} />
             </div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 0.5rem 0' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0F172A', margin: '0 0 0.5rem 0' }}>
               Password Reset Complete!
             </h2>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: '0 0 1.5rem 0' }}>
+            <p style={{ fontSize: '0.85rem', color: '#64748B', margin: '0 0 1.5rem 0' }}>
               Your account password has been updated successfully. You can now sign in with your new password.
             </p>
             <Link
@@ -750,19 +787,18 @@ export default function ForgotPasswordPage() {
             >
               Sign In Now
             </Link>
-            <p style={{ marginTop: '1.25rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <p style={{ marginTop: '1.25rem', fontSize: '0.8rem', color: '#64748B' }}>
               Or <button onClick={handleResetFlow} style={{ background: 'none', border: 'none', color: '#2563EB', fontWeight: 600, cursor: 'pointer', padding: 0, fontSize: '0.8rem' }}>Reset Another Password</button>
             </p>
           </div>
         )}
 
-        {/* Footer */}
         <div
           style={{
             textAlign: 'center',
             marginTop: '1.75rem',
             fontSize: '0.85rem',
-            color: 'var(--text-secondary)',
+            color: '#64748B',
           }}
         >
           Remember your password?{' '}

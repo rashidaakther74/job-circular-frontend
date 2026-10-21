@@ -123,3 +123,31 @@ export async function logoutAction() {
     await clearSessionCookie();
   }
 }
+
+export async function updatePasswordAction(oldPassword: string, newPassword: string) {
+  try {
+    const token = await getAccessToken();
+    if (!token) {
+      return { success: false, error: 'Authentication session expired. Please sign in again.' };
+    }
+
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1'}/users/me/password`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ oldPassword, newPassword }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || data.success === false) {
+      return { success: false, error: data.message || 'Failed to update password.' };
+    }
+
+    return { success: true, message: data.message || 'Password updated successfully!' };
+  } catch (error: any) {
+    return { success: false, error: error?.message || 'Server connection error.' };
+  }
+}
