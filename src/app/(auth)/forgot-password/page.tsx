@@ -125,10 +125,15 @@ export default function ForgotPasswordPage() {
       return;
     }
 
+    if (!resetToken) {
+      setError('Verification session expired. Please enter the OTP code again.');
+      setStep('OTP');
+      return;
+    }
+
     setLoading(true);
     try {
-      const tokenToUse = resetToken || otp.trim();
-      const res = await apiClient.resetPassword(email.trim(), tokenToUse, newPassword);
+      const res = await apiClient.resetPassword(resetToken, newPassword);
       setSuccess(res?.message || 'Password reset successfully!');
       setStep('SUCCESS');
     } catch (err: any) {

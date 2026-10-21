@@ -300,16 +300,50 @@ export const apiClient = {
   },
 
   async verifyOtp(email: string, otp: string) {
-    return request<ApiResponse<{ message: string }>>('/auth/verify-otp', {
+    return request<
+      ApiResponse<{
+        message?: string;
+        resetToken?: string;
+        registrationToken?: string;
+        verified: boolean;
+      }>
+    >('/auth/verify-otp', {
       method: 'POST',
       body: JSON.stringify({ email, otp }),
     });
   },
 
-  async resetPassword(email: string, otp: string, newPassword: string) {
+  async resetPassword(
+    tokenOrEmail: string | { resetToken: string; newPassword: string; email?: string },
+    tokenOrPasswordArg?: string,
+    newPasswordArg?: string
+  ) {
+    let payload: { resetToken: string; newPassword: string; email?: string };
+
+    if (typeof tokenOrEmail === 'object' && tokenOrEmail !== null) {
+      payload = {
+        resetToken: tokenOrEmail.resetToken,
+        newPassword: tokenOrEmail.newPassword,
+        email: tokenOrEmail.email,
+      };
+    } else if (newPasswordArg !== undefined) {
+      // Called as: apiClient.resetPassword(email, resetToken, newPassword)
+      payload = {
+        email: tokenOrEmail,
+        resetToken: tokenOrPasswordArg!,
+        newPassword: newPasswordArg,
+      };
+    } else {
+      // Called as: apiClient.resetPassword(resetToken, newPassword)
+      payload = {
+        resetToken: tokenOrEmail,
+        newPassword: tokenOrPasswordArg!,
+      };
+    }
+
     return request<ApiResponse<{ message: string }>>('/auth/reset-password', {
       method: 'POST',
-      body: JSON.stringify({ email, otp, newPassword }),
+      body: JSON.stringify(payload),
     });
   },
 
