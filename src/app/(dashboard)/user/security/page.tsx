@@ -9,6 +9,7 @@ export default function SecurityClientPage() {
     const [step, setStep] = useState<Step>('REQUEST_OTP');
     const [email, setEmail] = useState('');
     const [otp, setOtp] = useState('');
+    const [resetToken, setResetToken] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -33,6 +34,7 @@ export default function SecurityClientPage() {
         e.preventDefault();
         setError(null);
         setSuccessMsg(null);
+        setResetToken('');
         setLoading(true);
 
         try {
@@ -59,7 +61,11 @@ export default function SecurityClientPage() {
 
         setLoading(true);
         try {
-            const res = await apiClient.verifyOtp(email.trim(), otp.trim());
+            const res: any = await apiClient.verifyOtp(email.trim(), otp.trim());
+            const token = res?.data?.resetToken || res?.resetToken || res?.data?.registrationToken;
+            if (token) {
+                setResetToken(token);
+            }
             setSuccessMsg(res?.message || 'OTP verified successfully! Please set your new password.');
             setStep('RESET_PASSWORD');
         } catch (err: any) {
@@ -85,9 +91,15 @@ export default function SecurityClientPage() {
             return;
         }
 
+        if (!resetToken) {
+            setError('Verification session expired. Please verify your OTP code again.');
+            setStep('VERIFY_OTP');
+            return;
+        }
+
         setLoading(true);
         try {
-            const res = await apiClient.resetPassword(email.trim(), otp.trim(), newPassword);
+            const res = await apiClient.resetPassword(resetToken, newPassword);
             setSuccessMsg(res?.message || 'Password reset successfully!');
             setStep('SUCCESS');
         } catch (err: any) {
@@ -101,6 +113,7 @@ export default function SecurityClientPage() {
         setStep('REQUEST_OTP');
         setEmail('');
         setOtp('');
+        setResetToken('');
         setNewPassword('');
         setConfirmPassword('');
         setError(null);
