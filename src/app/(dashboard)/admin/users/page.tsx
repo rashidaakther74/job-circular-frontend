@@ -60,10 +60,20 @@ async function changeUserRoleAction(userId: string, newRole: string) {
 // সার্ভার অ্যাকশন: ইউজার পার্মানেন্ট ডিলিট
 export async function deleteUserAction(userId: string) {
     'use server';
+    console.log("👉 [Server Action] Triggered delete for ID:", userId);
+
+    if (!userId || typeof userId !== 'string') {
+        console.error("❌ [Server Action] Invalid User ID passed:", userId);
+        throw new Error('Valid User ID is required for deletion');
+    }
+
     const token = await getAccessToken();
     const backendUrl = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
-    const res = await fetch(`${backendUrl}/admin/users/${userId}`, {
+    const targetUrl = `${backendUrl}/admin/users/${userId}`;
+    console.log("👉 [Server Action] Requesting URL:", targetUrl);
+
+    const res = await fetch(targetUrl, {
         method: 'DELETE',
         headers: {
             'Content-Type': 'application/json',
@@ -71,8 +81,12 @@ export async function deleteUserAction(userId: string) {
         },
     });
 
+    const resData = await res.json().catch(() => null);
+    console.log("👉 [Server Action] Response Status:", res.status);
+    console.log("👉 [Server Action] Response Body:", resData);
+
     if (!res.ok) {
-        throw new Error('Failed to delete user');
+        throw new Error(resData?.message || `Failed to delete user (Status: ${res.status})`);
     }
 
     revalidatePath('/admin/users');
@@ -109,7 +123,7 @@ export default async function AdminUsersPage({
                 'Content-Type': 'application/json',
                 ...(token && { Authorization: `Bearer ${token}` }),
             },
-            next: { revalidate: 15 },
+            next: { revalidate: 0 },
         });
 
         const data = await res.json();
@@ -165,7 +179,7 @@ export default async function AdminUsersPage({
                     </p>
                 </div>
 
-                {/* View All / Hide Users বাটন (Next.js Link দিয়ে চটপট প্রিফেচ হবে) */}
+                {/* View All / Hide Users বাটন */}
                 <div>
                     <Link
                         href={isTableView ? '/admin/users' : '/admin/users?view=all'}
@@ -268,7 +282,7 @@ export default async function AdminUsersPage({
                 </div>
             )}
 
-            {/* ৩. ইউজার টেবিল (টগল অন হলে বা সার্চ/ফিল্টার করলে ওপেন হবে) */}
+            {/* ৩. ইউজার টেবিল */}
             {(isTableView || searchTerm || selectedRole) && (
                 <div
                     style={{
@@ -453,8 +467,6 @@ export default async function AdminUsersPage({
                                                         <select
                                                             name="role"
                                                             defaultValue={user.role}
-                                                            // @ts-ignore
-                                                            onChange="this.form.requestSubmit()"
                                                             style={{
                                                                 fontSize: '0.78rem',
                                                                 fontWeight: 700,
@@ -547,7 +559,7 @@ export default async function AdminUsersPage({
                         </table>
                     </div>
 
-                    {/* পেজিনেশন (Next.js Link দিয়ে চটপট রাউটিং) */}
+                    {/* পেজিনেশন */}
                     {pagination.totalPages > 1 && (
                         <div
                             style={{

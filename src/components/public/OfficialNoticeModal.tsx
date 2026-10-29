@@ -34,12 +34,29 @@ export default function OfficialNoticeModal({
   return (
     <>
       <button
+        type="button"
         onClick={() => setIsOpen(true)}
-        className="btn btn-outline"
-        style={{ width: '100%', gap: '0.5rem', borderColor: 'rgba(255, 255, 255, 0.2)' }}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '0.6rem',
+          width: '100%',
+          background: '#F8FAFC',
+          border: '1.5px solid #CBD5E1',
+          color: '#334155',
+          padding: '0.85rem 1.25rem',
+          borderRadius: '10px',
+          fontWeight: 700,
+          fontSize: '0.92rem',
+          cursor: 'pointer',
+          boxSizing: 'border-box',
+          transition: 'all 0.2s ease',
+        }}
         aria-haspopup="dialog"
       >
-        <FileText size={17} /> View Official Circular Notice (PDF)
+        <FileText size={18} color="#2563EB" />
+        <span>View Official Circular Notice (PDF)</span>
       </button>
 
       {isOpen && (
@@ -101,7 +118,7 @@ export default function OfficialNoticeModal({
                 }}>
                   <ShieldCheck size={14} /> Official Verified Notice Document
                 </div>
-                <h3 id="official-notice-modal-title" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                <h3 id="official-notice-modal-title" style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0.2rem 0 0 0' }}>
                   {organizationName} — Official Notice
                 </h3>
               </div>
@@ -141,7 +158,7 @@ export default function OfficialNoticeModal({
               </div>
             </div>
 
-            {/* Preview the linked file instead of showing a generated sample notice. */}
+            {/* Viewer */}
             <div style={{
               flex: 1,
               minHeight: 0,

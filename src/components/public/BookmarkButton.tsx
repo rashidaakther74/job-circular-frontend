@@ -58,20 +58,32 @@ export default function BookmarkButton({
   if (variant === 'full') {
     return (
       <button
+        type="button"
         onClick={handleToggle}
         disabled={loading}
-        className={`btn ${isBookmarked ? 'btn-primary' : 'btn-outline'}`}
         style={{
-          display: 'inline-flex',
+          display: 'flex',
           alignItems: 'center',
-          gap: '0.5rem',
+          justifyContent: 'center',
+          gap: '0.6rem',
+          width: '100%',
+          background: isBookmarked ? '#FEF3C7' : '#FFFFFF',
+          border: isBookmarked ? '1.5px solid #F59E0B' : '1.5px solid #CBD5E1',
+          color: isBookmarked ? '#92400E' : '#334155',
+          padding: '0.85rem 1.25rem',
+          borderRadius: '10px',
+          fontWeight: 700,
+          fontSize: '0.92rem',
+          cursor: loading ? 'not-allowed' : 'pointer',
+          boxSizing: 'border-box',
+          transition: 'all 0.2s ease',
         }}
         aria-label={isBookmarked ? 'Saved to bookmarks' : 'Save circular'}
       >
         <Bookmark
-          size={16}
-          fill={isBookmarked ? '#FFFFFF' : 'none'}
-          color={isBookmarked ? '#FFFFFF' : 'currentColor'}
+          size={18}
+          fill={isBookmarked ? '#F59E0B' : 'none'}
+          color={isBookmarked ? '#F59E0B' : '#64748B'}
         />
         <span>{isBookmarked ? 'Saved in Bookmarks' : 'Bookmark Circular'}</span>
       </button>
@@ -80,23 +92,28 @@ export default function BookmarkButton({
 
   return (
     <button
+      type="button"
       onClick={handleToggle}
       disabled={loading}
-      className="btn btn-ghost btn-sm"
       style={{
-        padding: '0.45rem',
-        borderRadius: 'var(--radius-md)',
-        background: isBookmarked ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-        border: `1px solid ${isBookmarked ? 'rgba(16, 185, 129, 0.4)' : 'var(--border-subtle)'}`,
-        color: isBookmarked ? '#10B981' : 'var(--text-secondary)',
+        padding: '0.5rem',
+        borderRadius: '8px',
+        background: isBookmarked ? '#FEF3C7' : '#F1F5F9',
+        border: isBookmarked ? '1px solid #FCD34D' : '1px solid #E2E8F0',
+        color: isBookmarked ? '#D97706' : '#64748B',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        cursor: loading ? 'not-allowed' : 'pointer',
+        transition: 'all 0.2s ease',
       }}
       title={isBookmarked ? 'Remove Bookmark' : 'Bookmark this Circular'}
       aria-label="Bookmark"
     >
       <Bookmark
         size={17}
-        fill={isBookmarked ? '#10B981' : 'none'}
-        color={isBookmarked ? '#10B981' : 'currentColor'}
+        fill={isBookmarked ? '#D97706' : 'none'}
+        color={isBookmarked ? '#D97706' : '#64748B'}
       />
     </button>
   );
