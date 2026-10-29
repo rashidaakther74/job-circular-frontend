@@ -10,8 +10,9 @@ import { getCurrentUser, getAccessToken } from '@/lib/auth';
 import { apiClient } from '@/lib/api-client';
 import { formatDate, getStatusBadge } from '@/lib/utils';
 import { redirect } from 'next/navigation';
-import { Hash, CreditCard, Key, User, Download, MapPin } from 'lucide-react';
+import { Hash, CreditCard, Key, User, Download } from 'lucide-react';
 import DeleteTrackingButton from '@/components/user/DeleteTrackingButton';
+import EditApplicationModal from '@/components/user/EditApplicationModal';
 
 export const revalidate = 0;
 
@@ -187,7 +188,7 @@ export default async function UserApplicationsPage() {
                     </h2>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                     {/* Admit Card Download Button */}
                     {app.admitCardUrl && (
                       <a
@@ -248,7 +249,7 @@ export default async function UserApplicationsPage() {
                           fontSize: '0.78rem',
                           fontWeight: 700,
                           color: '#FFFFFF',
-                          background: '#2563EB',
+                          background: '#0F172A',
                           borderRadius: '6px',
                           textDecoration: 'none',
                         }}
@@ -258,7 +259,10 @@ export default async function UserApplicationsPage() {
                       </Link>
                     )}
 
-                    {/* Safe Client Delete Button with Confirmation Modal */}
+                    {/* Edit Application Modal Trigger */}
+                    <EditApplicationModal application={app} token={token} />
+
+                    {/* Safe Client Delete Button */}
                     <DeleteTrackingButton applicationId={app.id} />
                   </div>
                 </div>

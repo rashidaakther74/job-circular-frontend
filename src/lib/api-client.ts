@@ -610,6 +610,67 @@ export const apiClient = {
   },
 
   // ==========================================
+  // === NOTIFICATIONS & IN-APP ALERTS ===
+  // ==========================================
+  async getNotifications(token: string) {
+    return request<ApiResponse<{ notifications: any[]; unreadCount: number }>>(
+      '/notifications',
+      { token }
+    );
+  },
+
+  async markNotificationAsRead(id: string, token: string) {
+    return request<ApiResponse<{ success: boolean }>>(
+      `/notifications/${id}/read`,
+      {
+        method: 'PATCH',
+        token,
+      }
+    );
+  },
+
+  async markAllNotificationsAsRead(token: string) {
+    return request<ApiResponse<{ success: boolean }>>(
+      '/notifications/read-all',
+      {
+        method: 'PATCH',
+        token,
+      }
+    );
+  },
+
+  // ==========================================
+  // === WEB PUSH NOTIFICATIONS ===
+  // ==========================================
+  async getVapidPublicKey(token: string) {
+    return request<ApiResponse<{ publicKey: string }>>(
+      '/notifications/vapid-public-key',
+      { token }
+    );
+  },
+
+  async subscribePushNotification(subscription: PushSubscriptionJSON, token: string) {
+    return request<ApiResponse<{ success: boolean }>>(
+      '/notifications/push/subscribe',
+      {
+        method: 'POST',
+        body: JSON.stringify(subscription),
+        token,
+      }
+    );
+  },
+
+  async unsubscribePushNotification(token: string) {
+    return request<ApiResponse<{ success: boolean }>>(
+      '/notifications/push/unsubscribe',
+      {
+        method: 'POST',
+        token,
+      }
+    );
+  },
+  
+  // ==========================================
   // === ADMIN: USER MANAGEMENT ===
   // ==========================================
   async getAllUsers(params?: { page?: number; limit?: number; search?: string }, token?: string) {

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Briefcase, LogOut, ExternalLink } from '@/components/common/Icons';
 import { UserSession } from '@/lib/auth';
 import { logoutAction } from '@/actions/authActions';
+import NotificationBell from '@/components/user/NotificationBell';
 
 export default function UserHeader({ currentUser }: { currentUser: UserSession }) {
   return (
@@ -26,7 +27,7 @@ export default function UserHeader({ currentUser }: { currentUser: UserSession }
           alignItems: 'center',
           justifyContent: 'space-between',
           minHeight: '4.5rem',
-          padding: '0.85rem 1.5rem', // উপরে ও নিচে পর্যাপ্ত প্যাডিং নিশ্চিত করা হলো যাতে কন্টেন্ট কেটে না যায়
+          padding: '0.85rem 1.5rem',
           boxSizing: 'border-box',
           width: '100%',
         }}
@@ -100,8 +101,11 @@ export default function UserHeader({ currentUser }: { currentUser: UserSession }
           </Link>
         </div>
 
-        {/* Right Side: User Name, Email & Logout Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        {/* Right Side: Notification Bell, User Name, Email & Logout Button */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
+          {/* Notification Bell Component */}
+          <NotificationBell token={currentUser?.accessToken || ''} />
+
           <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column' }}>
             <div
               style={{
