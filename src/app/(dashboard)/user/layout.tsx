@@ -1,13 +1,19 @@
-import { getCurrentUser } from '@/lib/auth';
+import { getCurrentUser, getAccessToken } from '@/lib/auth';
 import UserHeader from '@/components/user/UserHeader';
 import UserSidebar from '@/components/user/UserSidebar';
+import PushNotificationSubscriber from '@/components/common/PushNotificationSubscriber';
 
 export default async function UserDashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const currentUser = (await getCurrentUser()) || {
+  const [currentUser, token] = await Promise.all([
+    getCurrentUser(),
+    getAccessToken(),
+  ]);
+
+  const user = currentUser || {
     id: 'user-demo',
     name: 'Rahim Ahmed',
     email: 'seeker@careerpulse.com',
@@ -24,7 +30,7 @@ export default async function UserDashboardLayout({
         background: 'var(--bg-subtle, #F8FAFC)',
       }}
     >
-      <UserHeader currentUser={currentUser} />
+      <UserHeader currentUser={user} />
 
       {/* Grid Container */}
       <div
@@ -35,7 +41,7 @@ export default async function UserDashboardLayout({
           gridTemplateColumns: '270px minmax(0, 1fr)',
           gap: '2rem',
           padding: '2rem 1.5rem 4rem 1.5rem',
-          alignItems: 'start', // এটি নিশ্চিত করে সাইডবার পুরো গ্রিডের সমান লম্বা হবে না
+          alignItems: 'start',
           boxSizing: 'border-box',
           width: '100%',
         }}
@@ -46,6 +52,9 @@ export default async function UserDashboardLayout({
           {children}
         </main>
       </div>
+
+      {/* Web Push Notification Subscriber */}
+      {token && <PushNotificationSubscriber token={token} />}
     </div>
   );
 }
