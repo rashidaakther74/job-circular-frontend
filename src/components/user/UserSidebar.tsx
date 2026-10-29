@@ -10,7 +10,7 @@ import {
   ChevronRight,
   Shield,
 } from '@/components/common/Icons';
-import { LogOut } from 'lucide-react';
+import { LogOut, SlidersHorizontal } from 'lucide-react';
 import { logoutAction } from '@/actions/authActions';
 
 export default function UserSidebar() {
@@ -29,32 +29,43 @@ export default function UserSidebar() {
     { name: 'Dashboard Overview', href: '/user', icon: LayoutDashboard },
     { name: 'My Application Diary', href: '/user/applications', icon: FileText },
     { name: 'Saved Circulars', href: '/user/bookmarks', icon: Bookmark },
+    { name: 'Job Preferences', href: '/user/preferences', icon: SlidersHorizontal },
     { name: 'Candidate Profile', href: '/user/profile', icon: User },
     { name: 'Security & Password', href: '/user/security', icon: Shield },
   ];
 
   return (
-    <aside style={{
-      background: 'var(--bg-card)',
-      border: '1px solid var(--border-subtle)',
-      padding: '1.25rem',
-      height: 'fit-content',
-      position: 'sticky',
-      top: '6rem',
-      boxShadow: '0 4px 20px rgba(15, 23, 42, 0.03)',
-    }}>
-      <div style={{
-        fontSize: '0.74rem',
-        fontWeight: 800,
-        textTransform: 'uppercase',
-        color: 'var(--text-secondary)',
-        padding: '0.5rem 0.75rem',
-        letterSpacing: '0.06em',
-      }}>
+    <aside
+      style={{
+        background: 'var(--bg-card, #FFFFFF)',
+        border: '1px solid var(--border-subtle, #E2E8F0)',
+        borderRadius: '12px',
+        padding: '1.25rem',
+        position: 'sticky',
+        top: '5.5rem', // হেডার থেকে সঠিক দূরত্বে স্ক্রিনে আটকে থাকবে
+        alignSelf: 'start',
+        height: 'fit-content',
+        boxShadow: '0 2px 12px rgba(15, 23, 42, 0.03)',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1rem',
+      }}
+    >
+      <div
+        style={{
+          fontSize: '0.72rem',
+          fontWeight: 800,
+          textTransform: 'uppercase',
+          color: 'var(--text-secondary, #64748B)',
+          padding: '0.25rem 0.75rem',
+          letterSpacing: '0.06em',
+        }}
+      >
         Candidate Navigation
       </div>
 
-      <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', marginTop: '0.5rem' }}>
+      <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href;
@@ -72,8 +83,9 @@ export default function UserSidebar() {
                 color: isActive ? '#2563EB' : '#475569',
                 background: isActive ? '#EFF6FF' : 'transparent',
                 border: isActive ? '1px solid #DBEAFE' : '1px solid transparent',
+                borderRadius: '8px',
                 textDecoration: 'none',
-                transition: 'all 0.2s ease',
+                transition: 'all 0.15s ease',
               }}
               className="hover:text-blue-600 hover:bg-slate-50"
             >
@@ -96,11 +108,12 @@ export default function UserSidebar() {
             color: '#DC2626',
             background: '#FEF2F2',
             border: '1px solid #FECACA',
+            borderRadius: '8px',
             cursor: 'pointer',
             textAlign: 'left',
             width: '100%',
             marginTop: '0.5rem',
-            transition: 'all 0.2s ease',
+            transition: 'all 0.15s ease',
           }}
           className="hover:bg-red-100"
         >
@@ -109,11 +122,13 @@ export default function UserSidebar() {
         </button>
       </nav>
 
-      <div style={{
-        borderTop: '1px solid var(--border-subtle)',
-        paddingTop: '1rem',
-        marginTop: '1.5rem',
-      }}>
+      <div
+        style={{
+          borderTop: '1px solid var(--border-subtle, #E2E8F0)',
+          paddingTop: '1rem',
+          marginTop: '0.5rem',
+        }}
+      >
         <Link
           href="/circulars"
           style={{
@@ -122,14 +137,16 @@ export default function UserSidebar() {
             alignItems: 'center',
             justifyContent: 'center',
             gap: '0.4rem',
-            padding: '0.65rem 1rem',
+            padding: '0.7rem 1rem',
             fontSize: '0.84rem',
             fontWeight: 700,
             color: '#FFFFFF',
             background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+            borderRadius: '8px',
             border: 'none',
             textDecoration: 'none',
             boxShadow: '0 4px 12px rgba(37, 99, 235, 0.2)',
+            boxSizing: 'border-box',
           }}
           className="hover:opacity-95 transition-opacity"
         >

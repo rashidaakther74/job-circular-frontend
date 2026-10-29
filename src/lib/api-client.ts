@@ -187,12 +187,23 @@ export const apiClient = {
     });
   },
 
+  async getApplicationById(id: string, token: string) {
+    return request<ApiResponse<ApplicationTracker>>(`/applications/${id}`, {
+      token,
+    });
+  },
+
   async createApplication(
     data: {
       jobId: string;
-      status?: string;
-      notes?: string;
+      applicationUsername?: string;
+      applicationPassword?: string;
+      rollNumber?: string;
+      admitCardUrl?: string;
+      paymentTrxId?: string;
       examDate?: string;
+      notes?: string;
+      status?: string;
     },
     token: string
   ) {
@@ -206,9 +217,14 @@ export const apiClient = {
   async updateApplication(
     id: string,
     data: {
-      status?: string;
-      notes?: string;
+      applicationUsername?: string;
+      applicationPassword?: string;
+      rollNumber?: string;
+      admitCardUrl?: string;
+      paymentTrxId?: string;
       examDate?: string;
+      notes?: string;
+      status?: string;
     },
     token: string
   ) {
@@ -224,6 +240,56 @@ export const apiClient = {
       method: 'DELETE',
       token,
     });
+  },
+
+  // ==========================================
+  // === USER PERSONALIZATION & PREFERENCES ===
+  // ==========================================
+  async getUserPreferences(token: string) {
+    return request<ApiResponse<{ categoryIds: string[]; keywords: string[] }>>(
+      '/users/me/preferences',
+      { token }
+    );
+  },
+
+  async updateUserPreferences(
+    data: { categoryIds: string[]; keywords: string[] },
+    token: string
+  ) {
+    return request<ApiResponse<{ categoryIds: string[]; keywords: string[] }>>(
+      '/users/me/preferences',
+      {
+        method: 'PUT',
+        body: JSON.stringify(data),
+        token,
+      }
+    );
+  },
+
+  async addKeyword(keyword: string, token: string) {
+    return request<ApiResponse<{ keywords: string[] }>>('/users/me/keywords', {
+      method: 'POST',
+      body: JSON.stringify({ keyword }),
+      token,
+    });
+  },
+
+  async removeKeyword(keyword: string, token: string) {
+    return request<ApiResponse<{ keywords: string[] }>>('/users/me/keywords', {
+      method: 'DELETE',
+      body: JSON.stringify({ keyword }),
+      token,
+    });
+  },
+
+  async getPersonalizedJobs(params?: { page?: number; limit?: number }, token?: string) {
+    return request<ApiResponse<{ jobs: Job[]; hasPreferences: boolean; total: number }>>(
+      '/users/me/personalized-jobs',
+      {
+        params,
+        token,
+      }
+    );
   },
 
   // ==========================================
@@ -327,14 +393,12 @@ export const apiClient = {
         email: tokenOrEmail.email,
       };
     } else if (newPasswordArg !== undefined) {
-      // Called as: apiClient.resetPassword(email, resetToken, newPassword)
       payload = {
         email: tokenOrEmail,
         resetToken: tokenOrPasswordArg!,
         newPassword: newPasswordArg,
       };
     } else {
-      // Called as: apiClient.resetPassword(resetToken, newPassword)
       payload = {
         resetToken: tokenOrEmail,
         newPassword: tokenOrPasswordArg!,
@@ -442,8 +506,6 @@ export const apiClient = {
   // ==========================================
   // === ADMIN: TAXONOMY & MASTER DATA (CRUD) ===
   // ==========================================
-
-  // --- Categories ---
   async createCategory(data: { name: string; slug?: string; description?: string }, token: string) {
     return request<ApiResponse<Category>>('/admin/categories', {
       method: 'POST',
@@ -471,7 +533,6 @@ export const apiClient = {
     });
   },
 
-  // --- Organizations ---
   async createOrganization(
     data: { name: string; slug?: string; description?: string; logo?: string; website?: string },
     token: string
@@ -502,7 +563,6 @@ export const apiClient = {
     });
   },
 
-  // --- Education Levels ---
   async createEducationLevel(data: { name: string }, token: string) {
     return request<ApiResponse<EducationLevel>>('/admin/education-levels', {
       method: 'POST',
@@ -526,7 +586,6 @@ export const apiClient = {
     });
   },
 
-  // --- Locations ---
   async createLocation(data: { name: string }, token: string) {
     return request<ApiResponse<Location>>('/admin/locations', {
       method: 'POST',

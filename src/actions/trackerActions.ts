@@ -11,8 +11,12 @@ export async function markAsAppliedAction(formData: FormData) {
       return { success: false, error: 'Please log in to track your job application.' };
     }
 
-    const jobId = formData.get('circularId') as string || formData.get('jobId') as string;
+    const jobId = (formData.get('circularId') as string) || (formData.get('jobId') as string);
+    const applicationUsername = (formData.get('applicationUsername') as string) || '';
+    const applicationPassword = (formData.get('applicationPassword') as string) || '';
     const rollNumber = (formData.get('rollNumber') as string) || '';
+    const paymentTrxId = (formData.get('paymentTrxId') as string) || '';
+    const examVenue = (formData.get('examVenue') as string) || '';
     const trackingNotes = (formData.get('trackingNotes') as string) || '';
     const status = (formData.get('status') as string) || 'APPLIED';
     const examDateStr = (formData.get('examDate') as string) || '';
@@ -22,22 +26,24 @@ export async function markAsAppliedAction(formData: FormData) {
       return { success: false, error: 'Job circular ID is required.' };
     }
 
-    const notesWithExtra = [
-      rollNumber ? `Roll / User ID: ${rollNumber}` : '',
-      admitCardUrl ? `Admit Card URL: ${admitCardUrl}` : '',
-      trackingNotes,
-    ]
-      .filter(Boolean)
-      .join(' | ');
+    const finalNotes = [
+      examVenue ? `Venue: ${examVenue}` : '',
+      trackingNotes
+    ].filter(Boolean).join(' | ');
 
     const examDate = examDateStr ? new Date(examDateStr).toISOString() : undefined;
 
     await apiClient.createApplication(
       {
         jobId,
-        status,
-        notes: notesWithExtra || undefined,
+        applicationUsername: applicationUsername || undefined,
+        applicationPassword: applicationPassword || undefined,
+        rollNumber: rollNumber || undefined,
+        admitCardUrl: admitCardUrl || undefined,
+        paymentTrxId: paymentTrxId || undefined,
         examDate,
+        notes: finalNotes || undefined,
+        status,
       },
       token
     );
@@ -51,24 +57,34 @@ export async function markAsAppliedAction(formData: FormData) {
   }
 }
 
-export async function updateTrackingStatusAction(
-  applicationId: string,
-  status: string,
-  notes?: string,
-  examDate?: string
-) {
+export async function updateTrackingStatusAction(formData: FormData) {
   try {
     const token = await getAccessToken();
     if (!token) {
       return { success: false, error: 'Authentication required.' };
     }
 
+    const applicationId = formData.get('applicationId') as string;
+    const applicationUsername = formData.get('applicationUsername') as string;
+    const applicationPassword = formData.get('applicationPassword') as string;
+    const rollNumber = formData.get('rollNumber') as string;
+    const paymentTrxId = formData.get('paymentTrxId') as string;
+    const admitCardUrl = formData.get('admitCardUrl') as string;
+    const status = formData.get('status') as string;
+    const notes = formData.get('notes') as string;
+    const examDateStr = formData.get('examDate') as string;
+
     await apiClient.updateApplication(
       applicationId,
       {
-        status,
-        notes,
-        examDate: examDate ? new Date(examDate).toISOString() : undefined,
+        applicationUsername: applicationUsername || undefined,
+        applicationPassword: applicationPassword || undefined,
+        rollNumber: rollNumber || undefined,
+        paymentTrxId: paymentTrxId || undefined,
+        admitCardUrl: admitCardUrl || undefined,
+        status: status || undefined,
+        notes: notes || undefined,
+        examDate: examDateStr ? new Date(examDateStr).toISOString() : undefined,
       },
       token
     );
@@ -77,7 +93,7 @@ export async function updateTrackingStatusAction(
     revalidatePath('/user/applications');
     return { success: true };
   } catch (error: any) {
-    return { success: false, error: error.message || 'Failed to update tracking status.' };
+    return { success: false, error: error.message || 'Failed to update tracking details.' };
   }
 }
 
