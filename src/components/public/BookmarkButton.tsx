@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Bookmark } from '@/components/common/Icons';
+import { Bookmark,} from '@/components/common/Icons';
 import { toggleBookmarkAction } from '@/actions/bookmarkActions';
 import confetti from 'canvas-confetti';
+import { Loader2 } from 'lucide-react';
 
 export default function BookmarkButton({
   circularId,
@@ -28,11 +29,11 @@ export default function BookmarkButton({
     if (loading) return;
 
     setLoading(true);
-    const prevStatus = isBookmarked;
-    const newStatus = !prevStatus;
-    setIsBookmarked(newStatus);
+    const previousState = isBookmarked;
+    const optimisticState = !previousState;
+    setIsBookmarked(optimisticState);
 
-    if (newStatus && typeof window !== 'undefined') {
+    if (optimisticState && typeof window !== 'undefined') {
       confetti({
         particleCount: 25,
         spread: 40,
@@ -41,15 +42,18 @@ export default function BookmarkButton({
     }
 
     try {
-      const res = await toggleBookmarkAction(circularId, prevStatus);
-      if (!res.success) {
-        setIsBookmarked(prevStatus); // rollback
+      const res = await toggleBookmarkAction(circularId);
+
+      if (res.success && typeof res.isBookmarked === 'boolean') {
+        setIsBookmarked(res.isBookmarked);
+      } else {
+        setIsBookmarked(previousState);
         if (res.error?.toLowerCase().includes('log in')) {
           alert('Please log in to save circulars to your bookmarks.');
         }
       }
     } catch {
-      setIsBookmarked(prevStatus); // rollback
+      setIsBookmarked(previousState);
     } finally {
       setLoading(false);
     }
@@ -80,11 +84,15 @@ export default function BookmarkButton({
         }}
         aria-label={isBookmarked ? 'Saved to bookmarks' : 'Save circular'}
       >
-        <Bookmark
-          size={18}
-          fill={isBookmarked ? '#F59E0B' : 'none'}
-          color={isBookmarked ? '#F59E0B' : '#64748B'}
-        />
+        {loading ? (
+          <Loader2 size={18} className="animate-spin" color={isBookmarked ? '#F59E0B' : '#64748B'} />
+        ) : (
+          <Bookmark
+            size={18}
+            fill={isBookmarked ? '#F59E0B' : 'none'}
+            color={isBookmarked ? '#F59E0B' : '#64748B'}
+          />
+        )}
         <span>{isBookmarked ? 'Saved in Bookmarks' : 'Bookmark Circular'}</span>
       </button>
     );
@@ -110,11 +118,15 @@ export default function BookmarkButton({
       title={isBookmarked ? 'Remove Bookmark' : 'Bookmark this Circular'}
       aria-label="Bookmark"
     >
-      <Bookmark
-        size={17}
-        fill={isBookmarked ? '#D97706' : 'none'}
-        color={isBookmarked ? '#D97706' : '#64748B'}
-      />
+      {loading ? (
+        <Loader2 size={17} className="animate-spin" color={isBookmarked ? '#D97706' : '#64748B'} />
+      ) : (
+        <Bookmark
+          size={17}
+          fill={isBookmarked ? '#D97706' : 'none'}
+          color={isBookmarked ? '#D97706' : '#64748B'}
+        />
+      )}
     </button>
   );
 }
