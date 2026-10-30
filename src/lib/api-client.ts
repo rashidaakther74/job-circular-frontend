@@ -701,4 +701,35 @@ export const apiClient = {
       token,
     });
   },
+
+  // ==========================================
+  // === ATOMIC BOOKMARK TOGGLE ===
+  // ==========================================
+  async toggleBookmark(jobId: string, token: string) {
+    return request<ApiResponse<{ jobId: string; isBookmarked: boolean; action: 'SAVED' | 'REMOVED' }>>(
+      `/jobs/${jobId}/bookmark/toggle`,
+      {
+        method: 'POST',
+        token,
+      }
+    );
+  },
+
+  async getSavedJobs(
+    params: { search?: string; status?: string; page?: number; limit?: number },
+    token: string
+  ) {
+    const query = new URLSearchParams();
+    if (params?.search) query.set('search', params.search);
+    if (params?.status) query.set('status', params.status);
+    if (params?.page) query.set('page', params.page.toString());
+    if (params?.limit) query.set('limit', params.limit.toString());
+
+    return request<ApiResponse<{ jobs: any[]; total: number }>>(
+      `/users/me/saved-jobs?${query.toString()}`,
+      { token }
+    );
+  },
+  
 };
+

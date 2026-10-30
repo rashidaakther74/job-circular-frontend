@@ -17,10 +17,11 @@ import { apiClient } from '@/lib/api-client';
 import { getAccessToken } from '@/lib/auth';
 import { formatDate, getDaysRemaining, getOrgTypeBadge } from '@/lib/utils';
 import { Job } from '@/types';
-import BookmarkButton from '@/components/public/BookmarkButton';
+
 import PersonalTrackerModal from '@/components/public/PersonalTrackerModal';
 import OfficialNoticeModal from '@/components/public/OfficialNoticeModal';
 import CircularCard from '@/components/public/CircularCard';
+import BookmarkButton from '@/components/public/BookmarkButton';
 
 export const revalidate = 0;
 
@@ -219,7 +220,7 @@ export default async function CircularDetailPage({
               </div>
             </div>
 
-            {/* Description & Responsibilities */}
+            {/* Description & Rich Text Formatted Sections */}
             <div style={{
               background: '#FFFFFF',
               borderRadius: '16px',
@@ -230,23 +231,23 @@ export default async function CircularDetailPage({
               <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0F172A', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Briefcase size={22} color="#2563EB" /> Job Overview & Description
               </h2>
-              <div style={{
-                color: '#334155',
-                lineHeight: 1.8,
-                fontSize: '0.96rem',
-                whiteSpace: 'pre-line'
-              }}>
-                {circular.description}
-              </div>
+
+              <div
+                className="prose max-w-none text-slate-700 dark:text-slate-300 overflow-x-auto [&>table]:w-full [&>table]:min-w-[500px] [&>table]:border-collapse [&>table]:border [&>table]:border-slate-300 [&>table_th]:border [&>table_th]:border-slate-300 [&>table_th]:bg-slate-50 [&>table_th]:p-2.5 [&>table_th]:text-left [&>table_td]:border [&>table_td]:border-slate-300 [&>table_td]:p-2.5"
+                style={{ lineHeight: 1.8, fontSize: '0.96rem' }}
+                dangerouslySetInnerHTML={{ __html: circular.description || '' }}
+              />
 
               {circular.responsibilities && (
                 <>
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginTop: '2rem', marginBottom: '0.75rem', color: '#0F172A' }}>
                     Key Responsibilities
                   </h3>
-                  <div style={{ color: '#334155', lineHeight: 1.7, fontSize: '0.95rem', whiteSpace: 'pre-line' }}>
-                    {circular.responsibilities}
-                  </div>
+                  <div
+                    className="prose max-w-none text-slate-700 dark:text-slate-300 overflow-x-auto [&>table]:w-full [&>table]:border-collapse [&>table]:border [&>table]:border-slate-300 [&>table_th]:border [&>table_th]:p-2 [&>table_td]:border [&>table_td]:p-2"
+                    style={{ lineHeight: 1.7, fontSize: '0.95rem' }}
+                    dangerouslySetInnerHTML={{ __html: circular.responsibilities }}
+                  />
                 </>
               )}
 
@@ -255,9 +256,11 @@ export default async function CircularDetailPage({
                   <h3 style={{ fontSize: '1.15rem', fontWeight: 700, marginTop: '2rem', marginBottom: '0.75rem', color: '#0F172A' }}>
                     Requirements & Qualifications
                   </h3>
-                  <div style={{ color: '#334155', lineHeight: 1.7, fontSize: '0.95rem', whiteSpace: 'pre-line' }}>
-                    {circular.requirements}
-                  </div>
+                  <div
+                    className="prose max-w-none text-slate-700 dark:text-slate-300 overflow-x-auto [&>table]:w-full [&>table]:border-collapse [&>table]:border [&>table]:border-slate-300 [&>table_th]:border [&>table_th]:p-2 [&>table_td]:border [&>table_td]:p-2"
+                    style={{ lineHeight: 1.7, fontSize: '0.95rem' }}
+                    dangerouslySetInnerHTML={{ __html: circular.requirements }}
+                  />
                 </>
               )}
             </div>

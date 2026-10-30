@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Sparkles, Building2, Calendar, FileText, CheckCircle2 } from '@/components/common/Icons';
+import { Sparkles } from '@/components/common/Icons';
 import { createCircularAction } from '@/actions/circularActions';
 import { Organization, Category, EducationLevel, Location } from '@/types';
 import confetti from 'canvas-confetti';
+import RichTextEditor from '@/components/common/RichTextEditor';
 
 export default function CreateCircularForm({
   organizations,
@@ -251,59 +252,54 @@ export default function CreateCircularForm({
         </div>
       </div>
 
-      {/* 4. Full Notice Content */}
+      {/* 4. Full Notice Content (Rich Text Enabled) */}
       <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '2.5rem 0 1.5rem 0', color: '#10B981' }}>
-        4. Detailed Notice Content
+        4. Detailed Notice Content (Rich Text)
       </h2>
 
-      <div className="form-group">
+      <div className="form-group" style={{ marginBottom: '1.5rem' }}>
         <label className="form-label">Job Overview & Circular Description *</label>
-        <textarea
+        <RichTextEditor
           name="description"
-          required
-          rows={4}
           placeholder="Detailed recruitment notice summary, overview of departments, exam terms..."
-          className="form-textarea"
+          minHeight="160px"
+          required
         />
       </div>
 
-      <div className="form-group">
+      <div className="form-group" style={{ marginBottom: '1.5rem' }}>
         <label className="form-label">Key Responsibilities (Optional)</label>
-        <textarea
+        <RichTextEditor
           name="responsibilities"
-          rows={3}
-          placeholder="List job responsibilities..."
-          className="form-textarea"
+          placeholder="List job responsibilities, duties..."
+          minHeight="120px"
         />
       </div>
 
-      <div className="form-group">
+      <div className="form-group" style={{ marginBottom: '1.5rem' }}>
         <label className="form-label">Educational Qualifications & Requirements (Optional)</label>
-        <textarea
+        <RichTextEditor
           name="requirements"
-          rows={3}
           placeholder="Degrees, minimum divisions/CGPA, certifications..."
-          className="form-textarea"
+          minHeight="120px"
         />
       </div>
 
-      <div className="form-group">
+      <div className="form-group" style={{ marginBottom: '1.5rem' }}>
         <label className="form-label">Eligibility, Quota & Age Terms (Optional)</label>
-        <textarea
+        <RichTextEditor
           name="eligibility"
-          rows={3}
           placeholder="District quotas, physical criteria, freedom fighter quota rules..."
-          className="form-textarea"
+          minHeight="120px"
         />
       </div>
 
-      <div className="form-group">
+      <div className="form-group" style={{ marginBottom: '1.5rem' }}>
         <label className="form-label">Application Process & Payment Rules (Optional)</label>
-        <textarea
+        <RichTextEditor
           name="applicationProcess"
-          rows={3}
           placeholder="SMS payment format, photo dimensions (300x300), signature (300x80)..."
-          className="form-textarea"
+          minHeight="120px"
         />
       </div>
 

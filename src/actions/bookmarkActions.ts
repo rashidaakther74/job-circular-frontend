@@ -1,30 +1,36 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
-import { getAccessToken } from '@/lib/auth';
 import { apiClient } from '@/lib/api-client';
+import { getAccessToken } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
 
-export async function toggleBookmarkAction(jobId: string, currentlyBookmarked = false) {
+export async function toggleBookmarkAction(jobId: string) {
+  const token = await getAccessToken();
+
+  if (!token) {
+    return {
+      success: false,
+      error: 'Please log in to save circulars to your bookmarks.',
+      isBookmarked: false,
+    };
+  }
+
   try {
-    const token = await getAccessToken();
+    const res: any = await apiClient.toggleBookmark(jobId, token);
+    const data = res?.data || res;
 
-    if (!token) {
-      return { success: false, error: 'Please log in to save bookmarks.' };
-    }
-
-    if (currentlyBookmarked) {
-      await apiClient.removeJobBookmark(jobId, token);
-    } else {
-      await apiClient.saveJobBookmark(jobId, token);
-    }
-
-    revalidatePath('/user');
     revalidatePath('/user/bookmarks');
-    revalidatePath('/');
     revalidatePath('/circulars');
 
-    return { success: true, isBookmarked: !currentlyBookmarked };
+    return {
+      success: true,
+      isBookmarked: typeof data?.isBookmarked === 'boolean' ? data.isBookmarked : false,
+      action: data?.action,
+    };
   } catch (error: any) {
-    return { success: false, error: error.message || 'Failed to update bookmark.' };
+    return {
+      success: false,
+      error: error?.message || 'Failed to toggle bookmark',
+    };
   }
 }
