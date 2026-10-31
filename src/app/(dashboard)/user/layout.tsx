@@ -22,39 +22,68 @@ export default async function UserDashboardLayout({
   };
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        background: 'var(--bg-subtle, #F8FAFC)',
-      }}
-    >
-      <UserHeader currentUser={user} />
+    <>
+      <style>{`
+        .user-dashboard-grid {
+          display: grid;
+          grid-template-columns: 270px minmax(0, 1fr);
+          gap: 2rem;
+          padding: 2rem 1.5rem 4rem 1.5rem;
+          align-items: start;
+          box-sizing: border-box;
+          width: 100%;
+          max-width: 1240px;
+          margin: 0 auto;
+        }
 
-      {/* Grid Container */}
+        /* ডেস্কটপে সাইডবার স্টিকি রাখার জন্য */
+        .user-sticky-sidebar {
+          position: sticky;
+          top: 2rem;
+          width: 100%;
+          min-width: 0;
+          z-index: 20;
+        }
+
+        /* মোবাইলে স্টিকি বন্ধ হয়ে নরমাল ফ্লো বজায় রাখবে */
+        @media (max-width: 900px) {
+          .user-dashboard-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+            padding: 1.25rem 1rem 3rem 1rem !important;
+          }
+          .user-sticky-sidebar {
+            position: static !important;
+            top: auto !important;
+          }
+        }
+      `}</style>
+
       <div
-        className="container-wide dashboard-layout"
         style={{
-          flex: 1,
-          display: 'grid',
-          gridTemplateColumns: '270px minmax(0, 1fr)',
-          gap: '2rem',
-          padding: '2rem 1.5rem 4rem 1.5rem',
-          alignItems: 'start',
-          boxSizing: 'border-box',
-          width: '100%',
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          backgroundColor: '#F8FAFC',
+          fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
         }}
       >
-        <UserSidebar />
+        <UserHeader currentUser={user} />
 
-        <main style={{ minWidth: 0, width: '100%' }}>
-          {children}
-        </main>
+        {/* স্টিকি গ্রিড কন্টেইনার */}
+        <div className="user-dashboard-grid">
+          <aside className="user-sticky-sidebar">
+            <UserSidebar />
+          </aside>
+
+          <main style={{ minWidth: 0, width: '100%' }}>
+            {children}
+          </main>
+        </div>
+
+        {/* Web Push Notification Subscriber */}
+        {token && <PushNotificationSubscriber token={token} />}
       </div>
-
-      {/* Web Push Notification Subscriber */}
-      {token && <PushNotificationSubscriber token={token} />}
-    </div>
+    </>
   );
 }
