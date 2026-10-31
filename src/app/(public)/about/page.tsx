@@ -12,157 +12,153 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
     return (
-        <div style={{ background: 'var(--bg-card)', minHeight: '100vh', width: '100%' }}>
-            {/* ১. এক্সিকিউটিভ হিরো সেকশন */}
-            <section
-                style={{
-                    background: 'linear-gradient(180deg, #0B132B 0%, #0F172A 100%)',
-                    color: '#FFFFFF',
-                    padding: '5rem 1.25rem 4rem 1.25rem',
-                    borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                }}
-            >
-                <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
-                    <div
-                        style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.45rem',
-                            background: 'rgba(16, 185, 129, 0.1)',
-                            border: '1px solid rgba(16, 185, 129, 0.25)',
-                            padding: '0.35rem 0.9rem',
-                            borderRadius: '999px',
-                            color: '#10B981',
-                            fontSize: '0.75rem',
-                            fontWeight: 800,
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.08em',
-                            marginBottom: '1.25rem',
-                        }}
-                    >
-                        <Terminal size={13} /> Engineering & Core Architecture
+        <div style={{ backgroundColor: '#F8FAFC', minHeight: '100vh', width: '100%', boxSizing: 'border-box' }}>
+
+            {/* ১. হিরো সেকশন - ন্যাভবারের সাথে নিখুঁত দূরত্ব ও স্বাচ্ছন্দ্যপূর্ণ স্পেসিং */}
+            <section style={{
+                background: 'linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%)',
+                borderBottom: '1px solid #E2E8F0',
+                padding: '3rem 1.25rem 3.5rem 1.25rem',
+                textAlign: 'center',
+                width: '100%',
+                boxSizing: 'border-box'
+            }}>
+                <div style={{ maxWidth: '850px', margin: '0 auto' }}>
+
+                    {/* ব্যাজ */}
+                    <div style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.45rem',
+                        backgroundColor: '#EFF6FF',
+                        border: '1px solid #DBEAFE',
+                        color: '#1D4ED8',
+                        padding: '0.35rem 0.9rem',
+                        borderRadius: '9999px',
+                        fontSize: '0.72rem',
+                        fontWeight: 800,
+                        letterSpacing: '0.06em',
+                        textTransform: 'uppercase',
+                        marginBottom: '1.25rem'
+                    }}>
+                        <Terminal size={14} color="#2563EB" />
+                        <span>Engineering & Core Architecture</span>
                     </div>
 
-                    <h1
-                        style={{
-                            fontSize: '2.75rem',
-                            fontWeight: 900,
-                            letterSpacing: '-0.035em',
-                            lineHeight: 1.2,
-                            margin: '0 0 1rem 0',
-                        }}
-                    >
+                    {/* মূল টাইটেল */}
+                    <h1 style={{
+                        fontSize: 'clamp(2rem, 4.5vw, 3rem)',
+                        fontWeight: 900,
+                        color: '#0F172A',
+                        letterSpacing: '-0.03em',
+                        lineHeight: 1.2,
+                        margin: '0 0 1.25rem 0'
+                    }}>
                         Architected for Absolute Verification.
                     </h1>
 
-                    <p
-                        style={{
-                            fontSize: '1.05rem',
-                            color: 'var(--text-muted)',
-                            lineHeight: 1.7,
-                            maxWidth: '680px',
-                            margin: '0 auto',
-                        }}
-                    >
+                    {/* সাব-টাইটেল */}
+                    <p style={{
+                        fontSize: '1.02rem',
+                        color: '#475569',
+                        lineHeight: 1.7,
+                        maxWidth: '660px',
+                        margin: '0 auto 2.25rem auto'
+                    }}>
                         CareerPulse was built from the ground up by a 3-member engineering cohort to combat job scam proliferation and bring verifiable, latency-free career aggregation to Bangladesh.
                     </p>
 
                     {/* টেক স্ট্যাক হাইলাইটস রিবন */}
-                    <div
-                        style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexWrap: 'wrap',
-                            gap: '1.5rem',
-                            marginTop: '2.5rem',
-                            paddingTop: '2rem',
-                            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-                            color: 'var(--text-secondary)',
-                            fontSize: '0.8rem',
-                            fontWeight: 600,
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.05em',
-                        }}
-                    >
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#CBD5E1' }}>
-                            <Layers size={14} color="#38BDF8" /> Next.js App Router
+                    <div style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexWrap: 'wrap',
+                        gap: '1.25rem',
+                        paddingTop: '1.5rem',
+                        borderTop: '1px solid #E2E8F0',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        color: '#64748B'
+                    }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#1E293B' }}>
+                            <Layers size={15} color="#2563EB" /> Next.js App Router
                         </span>
-                        <span style={{ color: 'rgba(255, 255, 255, 0.2)' }}>•</span>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#CBD5E1' }}>
-                            <ShieldCheck size={14} color="#10B981" /> Strict Circular Auditing
+                        <span style={{ color: '#CBD5E1' }}>•</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#1E293B' }}>
+                            <ShieldCheck size={15} color="#059669" /> Strict Circular Auditing
                         </span>
-                        <span style={{ color: 'rgba(255, 255, 255, 0.2)' }}>•</span>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#CBD5E1' }}>
-                            <Terminal size={14} color="#A855F7" /> REST & Edge API Infrastructure
+                        <span style={{ color: '#CBD5E1' }}>•</span>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#1E293B' }}>
+                            <Terminal size={15} color="#9333EA" /> REST & Edge API Infrastructure
                         </span>
                     </div>
+
                 </div>
             </section>
 
-            {/* ২. ৩ জন নির্মাতার মূল গ্রিড */}
-            <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '5rem 1.25rem' }}>
+            {/* ২. টিম মেম্বার্স কার্ড সেকশন */}
+            <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 1.25rem 5rem 1.25rem', boxSizing: 'border-box' }}>
+
+                {/* সেকশন হেডার */}
                 <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-                    <h2
-                        style={{
-                            fontSize: '1.9rem',
-                            fontWeight: 900,
-                            color: 'var(--text-primary)',
-                            letterSpacing: '-0.025em',
-                            margin: '0 0 0.5rem 0',
-                        }}
-                    >
+                    <h2 style={{
+                        fontSize: '2rem',
+                        fontWeight: 800,
+                        color: '#0F172A',
+                        letterSpacing: '-0.025em',
+                        margin: '0 0 0.5rem 0'
+                    }}>
                         The Primary Developers
                     </h2>
-                    <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: 0 }}>
+                    <p style={{ fontSize: '0.92rem', color: '#64748B', margin: 0 }}>
                         The three engineering minds responsible for system deployment, UI/UX integrity, and reliable data channels.
                     </p>
                 </div>
 
-                <div
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                        gap: '2rem',
-                    }}
-                >
+                {/* ৩ জনের রেসপনসিভ গ্রিড */}
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                    gap: '2rem',
+                    alignItems: 'stretch'
+                }}>
                     {teamMembers.map((member) => (
                         <div
                             key={member.id}
                             style={{
-                                background: 'var(--bg-card)',
-                                border: '1px solid var(--border-subtle)',
+                                backgroundColor: '#FFFFFF',
+                                borderRadius: '16px',
+                                border: '1px solid #E2E8F0',
+                                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 justifyContent: 'space-between',
-                                boxShadow: '0 4px 20px rgba(15, 23, 42, 0.04)',
-                                position: 'relative',
+                                overflow: 'hidden'
                             }}
+                            className="transition-all duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg"
                         >
-                            {/* টপ ব্রাইট অ্যাকসেন্ট বার */}
-                            <div
-                                style={{
-                                    height: '4px',
-                                    background: 'linear-gradient(90deg, #0F172A 0%, #2563EB 100%)',
-                                    width: '100%',
-                                }}
-                            />
+                            {/* টপ কালার বার */}
+                            <div style={{ height: '4px', background: 'linear-gradient(90deg, #2563EB 0%, #4F46E5 100%)', width: '100%' }} />
 
-                            <div style={{ padding: '2.5rem 2rem 2rem 2rem', textAlign: 'center' }}>
+                            <div style={{ padding: '2.5rem 2rem 2rem 2rem', textAlign: 'center', flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+
                                 {/* ইমেজ ফ্রেম */}
-                                <div
-                                    style={{
-                                        width: '180px',
-                                        height: '180px',
-                                        margin: '0 auto 1.5rem auto',
-                                        background: 'var(--bg-subtle)',
-                                        border: '1px solid var(--border-subtle)',
-                                        padding: '5px',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                    }}
-                                >
+                                <div style={{
+                                    width: '160px',
+                                    height: '160px',
+                                    borderRadius: '16px',
+                                    backgroundColor: '#F8FAFC',
+                                    border: '1px solid #E2E8F0',
+                                    padding: '4px',
+                                    marginBottom: '1.5rem',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    overflow: 'hidden'
+                                }}>
                                     {member.image ? (
                                         // eslint-disable-next-line @next/next/no-img-element
                                         <img
@@ -173,82 +169,77 @@ export default function AboutPage() {
                                                 height: '100%',
                                                 objectFit: 'cover',
                                                 objectPosition: 'top center',
+                                                borderRadius: '12px'
                                             }}
                                         />
                                     ) : (
-                                        <div
-                                            style={{
-                                                width: '3.5rem',
-                                                height: '3.5rem',
-                                                background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
-                                                color: '#FFFFFF',
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                fontSize: '1.25rem',
-                                                fontWeight: 900,
-                                            }}
-                                        >
+                                        <div style={{
+                                            width: '3.5rem',
+                                            height: '3.5rem',
+                                            borderRadius: '12px',
+                                            background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                                            color: '#FFFFFF',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            fontSize: '1.25rem',
+                                            fontWeight: 800
+                                        }}>
                                             {member.name.slice(0, 2).toUpperCase()}
                                         </div>
                                     )}
                                 </div>
 
-                                <h3
-                                    style={{
-                                        fontSize: '1.3rem',
-                                        fontWeight: 900,
-                                        color: 'var(--text-primary)',
-                                        letterSpacing: '-0.02em',
-                                        margin: '0 0 0.35rem 0',
-                                    }}
-                                >
+                                {/* মেম্বার নাম */}
+                                <h3 style={{
+                                    fontSize: '1.25rem',
+                                    fontWeight: 800,
+                                    color: '#0F172A',
+                                    letterSpacing: '-0.02em',
+                                    margin: '0 0 0.5rem 0'
+                                }}>
                                     {member.name}
                                 </h3>
 
+                                {/* রোল ব্যাজ */}
                                 <div style={{ marginBottom: '1.1rem' }}>
-                                    <span
-                                        style={{
-                                            display: 'inline-block',
-                                            background: 'var(--secondary-light)',
-                                            border: '1px solid #DBEAFE',
-                                            color: '#1D4ED8',
-                                            fontSize: '0.72rem',
-                                            fontWeight: 800,
-                                            letterSpacing: '0.04em',
-                                            textTransform: 'uppercase',
-                                            padding: '0.25rem 0.7rem',
-                                        }}
-                                    >
+                                    <span style={{
+                                        display: 'inline-block',
+                                        backgroundColor: '#EFF6FF',
+                                        border: '1px solid #DBEAFE',
+                                        color: '#1D4ED8',
+                                        fontSize: '0.72rem',
+                                        fontWeight: 800,
+                                        letterSpacing: '0.04em',
+                                        textTransform: 'uppercase',
+                                        padding: '0.25rem 0.75rem',
+                                        borderRadius: '9999px'
+                                    }}>
                                         {member.role}
                                     </span>
                                 </div>
 
-                                <p
-                                    style={{
-                                        fontSize: '0.85rem',
-                                        color: 'var(--text-secondary)',
-                                        lineHeight: 1.6,
-                                        margin: 0,
-                                        minHeight: '2.75rem',
-                                    }}
-                                >
+                                {/* ফোকাস ও রেসপন্সিবিলিটি */}
+                                <p style={{
+                                    fontSize: '0.85rem',
+                                    color: '#64748B',
+                                    lineHeight: 1.6,
+                                    margin: 0
+                                }}>
                                     {member.focus}
                                 </p>
                             </div>
 
                             {/* সোশ্যাল লিঙ্ক বার */}
-                            <div
-                                style={{
-                                    background: 'var(--bg-subtle)',
-                                    borderTop: '1px solid var(--border-subtle)',
-                                    padding: '1rem 1.5rem',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    gap: '0.75rem',
-                                }}
-                            >
+                            <div style={{
+                                backgroundColor: '#F8FAFC',
+                                borderTop: '1px solid #E2E8F0',
+                                padding: '1rem 1.5rem',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: '0.75rem'
+                            }}>
                                 {member.github && (
                                     <a
                                         href={member.github}
@@ -257,13 +248,14 @@ export default function AboutPage() {
                                         style={{
                                             width: '2.25rem',
                                             height: '2.25rem',
-                                            background: 'var(--bg-card)',
-                                            border: '1px solid var(--border-strong)',
+                                            borderRadius: '8px',
+                                            backgroundColor: '#FFFFFF',
+                                            border: '1px solid #CBD5E1',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            color: 'var(--text-primary)',
-                                            textDecoration: 'none',
+                                            color: '#334155',
+                                            textDecoration: 'none'
                                         }}
                                         title="GitHub Profile"
                                     >
@@ -278,13 +270,14 @@ export default function AboutPage() {
                                         style={{
                                             width: '2.25rem',
                                             height: '2.25rem',
-                                            background: 'var(--bg-card)',
-                                            border: '1px solid var(--border-strong)',
+                                            borderRadius: '8px',
+                                            backgroundColor: '#FFFFFF',
+                                            border: '1px solid #CBD5E1',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
-                                            color: 'var(--text-primary)',
-                                            textDecoration: 'none',
+                                            color: '#334155',
+                                            textDecoration: 'none'
                                         }}
                                         title="LinkedIn Profile"
                                     >
@@ -296,39 +289,39 @@ export default function AboutPage() {
                     ))}
                 </div>
 
-                {/* ৩. অফিশিয়াল টিম ইনবক্স ও যোগাযোগ বার */}
-                <div
-                    style={{
-                        marginTop: '3.5rem',
-                        background: 'var(--bg-subtle)',
-                        border: '1px solid var(--border-subtle)',
-                        padding: '1.75rem 2rem',
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '1.25rem',
-                    }}
-                >
+                {/* ৩. অফিশিয়াল টিম ইনবক্স বার */}
+                <div style={{
+                    marginTop: '4rem',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '16px',
+                    padding: '1.75rem 2rem',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '1.25rem',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)'
+                }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                        <div
-                            style={{
-                                width: '2.5rem',
-                                height: '2.5rem',
-                                background: '#0F172A',
-                                color: '#FFFFFF',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}
-                        >
-                            <Mail size={16} />
+                        <div style={{
+                            width: '2.75rem',
+                            height: '2.75rem',
+                            borderRadius: '10px',
+                            backgroundColor: '#EFF6FF',
+                            color: '#2563EB',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0
+                        }}>
+                            <Mail size={18} />
                         </div>
                         <div>
-                            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0F172A' }}>
                                 Need to reach the engineering team?
                             </div>
-                            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                            <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
                                 Direct channel for vulnerability reporting, platform suggestions, and administrative correspondence.
                             </div>
                         </div>
@@ -340,13 +333,14 @@ export default function AboutPage() {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '0.45rem',
-                            padding: '0.65rem 1.4rem',
+                            padding: '0.7rem 1.5rem',
                             fontSize: '0.84rem',
                             fontWeight: 700,
                             color: '#FFFFFF',
-                            background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                            backgroundColor: '#2563EB',
                             textDecoration: 'none',
-                            boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+                            borderRadius: '10px',
+                            boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)'
                         }}
                     >
                         <span>Contact Team Inbox</span>
