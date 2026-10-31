@@ -8,147 +8,212 @@ import NotificationBell from '@/components/user/NotificationBell';
 
 export default function UserHeader({ currentUser }: { currentUser: UserSession }) {
   return (
-    <header
-      style={{
-        borderBottom: '1px solid var(--border-subtle)',
-        background: 'rgba(255, 255, 255, 0.95)',
-        backdropFilter: 'blur(16px)',
-        position: 'sticky',
-        top: 0,
-        zIndex: 40,
-        width: '100%',
-        boxSizing: 'border-box',
-      }}
-    >
-      <div
-        className="container-wide"
+    <>
+      <style jsx global>{`
+        /* রেসপনসিভ হেডার ক্লাস */
+        .user-header-portal-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          color: #64748B;
+          text-decoration: none;
+          font-size: 0.82rem;
+          font-weight: 600;
+          padding: 0.4rem 0.75rem;
+          border-radius: 6px;
+          border: 1px solid #E2E8F0;
+          background: #FFFFFF;
+          transition: all 0.15s ease;
+        }
+
+        .user-header-portal-link:hover {
+          color: #2563EB;
+          border-color: #DBEAFE;
+          background: #EFF6FF;
+        }
+
+        .user-info-text {
+          display: flex;
+          flex-direction: column;
+          text-align: right;
+          min-width: 0;
+        }
+
+        .user-badge-tag {
+          font-size: 0.7rem;
+          color: #2563EB;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+        }
+
+        /* ছোট স্ক্রিন ও মোবাইলের জন্য অপ্টিমাইজেশন (≤ 768px) */
+        @media (max-width: 768px) {
+          .user-header-portal-link {
+            display: none !important;
+          }
+          .user-badge-tag {
+            display: none !important;
+          }
+          .user-info-email {
+            display: none !important;
+          }
+        }
+
+        /* অতি ক্ষুদ্র স্ক্রিন (≤ 480px) */
+        @media (max-width: 480px) {
+          .user-info-text {
+            display: none !important;
+          }
+        }
+      `}</style>
+
+      <header
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          minHeight: '4.5rem',
-          padding: '0.85rem 1.5rem',
-          boxSizing: 'border-box',
+          borderBottom: '1px solid #E2E8F0',
+          backgroundColor: 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: 'blur(16px)',
+          position: 'sticky',
+          top: 0,
+          zIndex: 40,
           width: '100%',
+          maxWidth: '100vw',
+          overflowX: 'clip',
+          boxSizing: 'border-box',
         }}
       >
-        {/* Left Side: Brand Logo & Public Portal Switch */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
-          <Link
-            href="/"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.65rem',
-              textDecoration: 'none',
-            }}
-          >
-            <div
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            minHeight: '4rem',
+            padding: '0.65rem 1rem',
+            maxWidth: '1240px',
+            margin: '0 auto',
+            width: '100%',
+            boxSizing: 'border-box',
+            gap: '0.75rem',
+          }}
+        >
+          {/* Left Side: Brand Logo */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', minWidth: 0, flexShrink: 0 }}>
+            <Link
+              href="/"
               style={{
-                width: '2.4rem',
-                height: '2.4rem',
-                borderRadius: '8px',
-                background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                color: '#FFFFFF',
-                boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)',
-                flexShrink: 0,
+                gap: '0.55rem',
+                textDecoration: 'none',
               }}
             >
-              <Briefcase size={18} />
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
-              <span
+              <div
                 style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.25rem',
-                  fontWeight: 800,
-                  color: 'var(--text-primary)',
-                  letterSpacing: '-0.02em',
+                  width: '2.25rem',
+                  height: '2.25rem',
+                  borderRadius: '8px',
+                  background: 'linear-gradient(135deg, #0F172A 0%, #2563EB 100%)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#FFFFFF',
+                  boxShadow: '0 2px 8px rgba(37, 99, 235, 0.25)',
+                  flexShrink: 0,
                 }}
               >
-                CareerPulse
-              </span>
-              <span
-                style={{
-                  fontSize: '0.7rem',
-                  color: '#2563EB',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                Candidate Hub
-              </span>
-            </div>
-          </Link>
+                <Briefcase size={16} />
+              </div>
 
-          <Link
-            href="/circulars"
-            className="btn btn-ghost btn-sm"
-            id="portal-link"
-            style={{
-              color: 'var(--text-secondary)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-            }}
-          >
-            Browse Public Portal <ExternalLink size={13} />
-          </Link>
-        </div>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                <span
+                  style={{
+                    fontSize: '1.15rem',
+                    fontWeight: 800,
+                    color: '#0F172A',
+                    letterSpacing: '-0.02em',
+                    lineHeight: 1,
+                  }}
+                >
+                  CareerPulse
+                </span>
+                <span className="user-badge-tag">
+                  Candidate Hub
+                </span>
+              </div>
+            </Link>
 
-        {/* Right Side: Notification Bell, User Name, Email & Logout Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
-          {/* Notification Bell Component */}
-          <NotificationBell token={currentUser?.accessToken || ''} />
-
-          <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column' }}>
-            <div
-              style={{
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                color: 'var(--text-primary)',
-                lineHeight: 1.2,
-              }}
+            <Link
+              href="/circulars"
+              className="user-header-portal-link"
             >
-              {currentUser.name}
-            </div>
-            <div
-              style={{
-                fontSize: '0.75rem',
-                color: 'var(--text-secondary)',
-                marginTop: '0.15rem',
-              }}
-            >
-              {currentUser.email}
-            </div>
+              <span>Browse Public Portal</span>
+              <ExternalLink size={12} />
+            </Link>
           </div>
 
-          <form action={logoutAction} style={{ display: 'flex', alignItems: 'center' }}>
-            <button
-              type="submit"
-              className="btn btn-outline btn-sm"
-              title="Sign Out"
-              style={{
-                borderColor: '#E2E8F0',
-                color: 'var(--text-primary)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '0.45rem',
-                borderRadius: '6px',
-                cursor: 'pointer',
-              }}
-            >
-              <LogOut size={15} />
-            </button>
-          </form>
+          {/* Right Side: Notification Bell, Profile/Email & Logout */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
+            {/* Notification Bell */}
+            <NotificationBell token={currentUser?.accessToken || ''} />
+
+            {/* User Name & Email (মোবাইলে বড় ইমেইল হাইড থাকবে) */}
+            <div className="user-info-text">
+              <span
+                style={{
+                  fontSize: '0.84rem',
+                  fontWeight: 700,
+                  color: '#0F172A',
+                  lineHeight: 1.2,
+                  whiteSpace: 'nowrap',
+                  maxWidth: '130px',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {currentUser?.name || 'Candidate'}
+              </span>
+              <span
+                className="user-info-email"
+                style={{
+                  fontSize: '0.72rem',
+                  color: '#64748B',
+                  marginTop: '0.1rem',
+                  whiteSpace: 'nowrap',
+                  maxWidth: '140px',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {currentUser?.email}
+              </span>
+            </div>
+
+            {/* Sign Out Button */}
+            <form action={logoutAction} style={{ display: 'flex', alignItems: 'center', margin: 0 }}>
+              <button
+                type="submit"
+                title="Sign Out"
+                style={{
+                  border: '1px solid #E2E8F0',
+                  color: '#DC2626',
+                  backgroundColor: '#FEF2F2',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                  padding: 0,
+                }}
+              >
+                <LogOut size={15} />
+              </button>
+            </form>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
